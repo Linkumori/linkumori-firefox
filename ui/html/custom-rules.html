@@ -1,0 +1,1089 @@
+<!--
+  ============================================================
+  Linkumori — Custom Rules Editor
+  (i18n with Provider Import Feature and Provider List Modal)
+  ============================================================
+  Copyright (c) 2025 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   File created
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-i18n="linkumori_customRulesEditor_title"></title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Bootstrap CSS -->
+
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/page-custom-rules.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <div class="header">
+        <div class="header-content">
+            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28"
+                       fill="var(--logo-accent)"/>
+            </svg>
+            <div class="header-text">
+                <h1 id="page-title" data-i18n="linkumori_customRulesEditor_pageTitle"></h1>
+                <span class="version-badge" id="version"></span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="faq-btn" id="faq-btn">
+                <span data-linkumori-icon="help" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                <span data-i18n="linkumori_faq_title"></span>
+            </button>
+            <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="" data-i18n-aria="linkumori_themeToggleAriaLabel">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- FAQ Modal -->
+    <div class="modal" id="faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="faq-modal-title" data-i18n="linkumori_faq_title"></h3>
+                <button type="button" class="modal-close" id="faq-modal-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_basics"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="what-is-custom-rules">
+                        <span data-i18n="linkumori_faq_what_is_custom_rules"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_what_is_custom_rules_answer"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_note"></strong> <span data-i18n="linkumori_faq_custom_rules_note"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="how-providers-work">
+                        <span data-i18n="linkumori_faq_how_providers_work"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_providers_explanation"></p>
+                            <p data-i18n="linkumori_faq_provider_example"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="rules-guide-syntax">
+                        <span data-i18n="linkumori_faq_rules_guide_syntax"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_rules_guide_syntax_answer"></p>
+                            <p><a class="btn btn-primary btn-sm" href="guide.html#removeparam-filters" target="_blank" data-i18n="linkumori_faq_rules_guide_open_page" rel="noopener noreferrer"></a></p>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_note"></strong> <span data-i18n="linkumori_faq_rules_guide_syntax_note"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_properties"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="regex-pattern">
+                        <span data-i18n="linkumori_faq_regex_pattern"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_regex_pattern_explanation"></p>
+                            <div class="faq-code">^https?://(?:[a-z0-9-]+\.)*?example\.com</div>
+                            <p data-i18n="linkumori_faq_regex_pattern_structure"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_tip"></strong> <span data-i18n="linkumori_faq_regex_pattern_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="host-hints">
+                        <span data-i18n="linkumori_faq_host_hints"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_host_hints_explanation"></p>
+                            <div class="faq-code">||example.com^</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="domain-patterns">
+                        <span data-i18n="linkumori_faq_domain_patterns"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_domain_patterns_explanation"></p>
+                            <div class="faq-code">example.com
+*.example.com
+subdomain.example.com
+||example.com^
+||*.example.com^
+||example.*^
+||*.example.*^</div>
+                            <p data-i18n="linkumori_faq_regex_patterns_explanation"></p>
+                            <div class="faq-code">^https?://(?:[a-z0-9-]+\.)*?example\.com</div>
+                            <div class="faq-warning">
+                                <strong data-i18n="linkumori_faq_note"></strong> <span data-i18n="linkumori_faq_pattern_exclusive_note"></span>
+                            </div>
+                            <p><strong data-i18n="linkumori_faq_domain_pattern_types"></strong></p>
+                            <ul class="faq-list">
+                                <li><code data-i18n="linkumori_faq_domain_pattern_basic"></code></li>
+                                <li><code data-i18n="linkumori_faq_domain_pattern_wildcard"></code></li>
+                                <li><code data-i18n="linkumori_faq_domain_pattern_adblock"></code></li>
+                                <li><code data-i18n="linkumori_faq_domain_pattern_adblock_wildcard"></code></li>
+                                <li><code data-i18n="linkumori_faq_domain_pattern_tld"></code></li>
+                                <li><code data-i18n="linkumori_faq_domain_pattern_full_wildcard"></code></li>
+                            </ul>
+                            <p><strong data-i18n="linkumori_faq_when_to_use_patterns"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_use_domain_patterns"></li>
+                                <li data-i18n="linkumori_faq_use_regex_patterns"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="block">
+                        <span data-i18n="linkumori_faq_block"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_block_explanation"></p>
+                            <div class="faq-warning">
+                                <strong data-i18n="linkumori_faq_warning"></strong> <span data-i18n="linkumori_faq_block_warning"></span>
+                            </div>
+                            <p data-i18n="linkumori_faq_block_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="rules-vs-raw-rules">
+                        <span data-i18n="linkumori_faq_rules_vs_raw"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p><strong data-i18n="linkumori_faq_rules_title"></strong> <span data-i18n="linkumori_faq_rules_explanation"></span></p>
+                            <div class="faq-code">"rules": ["utm_source", "fbclid", "||example.com^$removeparam=/^utm_/", "@@||example.com^$removeparam=utm_source"]</div>
+                            <p data-i18n="linkumori_faq_rules_converted"></p>
+
+                            <p><strong data-i18n="linkumori_faq_raw_rules_title"></strong> <span data-i18n="linkumori_faq_raw_rules_explanation"></span></p>
+                            <div class="faq-code">"rawRules": ["\\/ref=[^/?]*", { "id": "strip-ref", "matchPattern": "||example.com^/dp/$rawrule=\\/ref=[^/?]*" }]</div>
+                            <p data-i18n="linkumori_faq_raw_rules_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="referral-marketing">
+                        <span data-i18n="linkumori_faq_referral_marketing"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_referral_explanation"></p>
+                            <div class="faq-code">"referral": ["tag", "aff_id"],
+"rules": [{ "id": "referral-ref", "matchPattern": "ref", "referral": true }]</div>
+                            <div class="faq-warning">
+                                <strong data-i18n="linkumori_faq_default_note"></strong> <span data-i18n="linkumori_faq_referral_default"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="exceptions">
+                        <span data-i18n="linkumori_faq_exceptions"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_exceptions_explanation"></p>
+                            <div class="faq-code">"exceptions": ["^https?://example\.com/api/", "example\.com/admin"]</div>
+                            <p data-i18n="linkumori_faq_exceptions_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="redirections">
+                        <span data-i18n="linkumori_faq_redirections"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_redirections_explanation"></p>
+                            <div class="faq-code">"redirections": ["^https?:\\/\\/redirect\\.example\\/.*?url=([^&amp;]+)"],
+"paramRedirects": ["url"]</div>
+                            <p data-i18n="linkumori_faq_redirections_process"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_example"></strong> <span data-i18n="linkumori_faq_redirections_example"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="redirect-tab">
+                        <span data-i18n="linkumori_faq_redirect_tab"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_redirect_tab_explanation"></p>
+                            <p data-i18n="linkumori_faq_redirect_tab_usage"></p>
+                            <div class="faq-warning">
+                                <strong data-i18n="linkumori_faq_caution"></strong> <span data-i18n="linkumori_faq_redirect_tab_warning"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="clean-history">
+                        <span data-i18n="linkumori_faq_clean_history"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_clean_history_explanation"></p>
+                            <div class="faq-code">"rules": ["$removeparam=session_id,clean-history=false"]</div>
+                            <p data-i18n="linkumori_faq_clean_history_provider"></p>
+                            <div class="faq-code">"cleanHistory": false</div>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_default_note"></strong> <span data-i18n="linkumori_faq_clean_history_default"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="resource-types">
+                        <span data-i18n="linkumori_faq_resource_types"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_resource_types_explanation"></p>
+                            <p><strong data-i18n="linkumori_faq_resource_types_common"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_rt_main_frame"></li>
+                                <li data-i18n="linkumori_faq_rt_sub_frame"></li>
+                                <li data-i18n="linkumori_faq_rt_script"></li>
+                                <li data-i18n="linkumori_faq_rt_stylesheet"></li>
+                                <li data-i18n="linkumori_faq_rt_image"></li>
+                                <li data-i18n="linkumori_faq_rt_imageset"></li>
+                                <li data-i18n="linkumori_faq_rt_font"></li>
+                                <li data-i18n="linkumori_faq_rt_media"></li>
+                                <li data-i18n="linkumori_faq_rt_xmlhttprequest"></li>
+                                <li data-i18n="linkumori_faq_rt_websocket"></li>
+                                <li data-i18n="linkumori_faq_rt_object"></li>
+                                <li data-i18n="linkumori_faq_rt_object_subrequest"></li>
+                                <li data-i18n="linkumori_faq_rt_xml_dtd"></li>
+                                <li data-i18n="linkumori_faq_rt_xslt"></li>
+                                <li data-i18n="linkumori_faq_rt_other"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_tip"></strong> <span data-i18n="linkumori_faq_resource_types_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_new_features"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="provider-import">
+                        <span data-i18n="linkumori_faq_provider_import"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_provider_import_explanation"></p>
+                            <p><strong data-i18n="linkumori_faq_provider_import_benefits"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_import_benefit_quick"></li>
+                                <li data-i18n="linkumori_faq_import_benefit_tested"></li>
+                                <li data-i18n="linkumori_faq_import_benefit_updates"></li>
+                                <li data-i18n="linkumori_faq_import_benefit_search"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_tip"></strong> <span data-i18n="linkumori_faq_provider_import_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="provider-list">
+                        <span data-i18n="linkumori_faq_provider_list"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_provider_list_explanation"></p>
+                            <p><strong data-i18n="linkumori_faq_provider_list_features"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_list_feature_overview"></li>
+                                <li data-i18n="linkumori_faq_list_feature_search"></li>
+                                <li data-i18n="linkumori_faq_list_feature_actions"></li>
+                                <li data-i18n="linkumori_faq_list_feature_stats"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_tip"></strong> <span data-i18n="linkumori_faq_provider_list_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_advanced"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="http-methods">
+                        <span data-i18n="linkumori_faq_http_methods"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_http_methods_explanation"></p>
+                            <p><strong data-i18n="linkumori_faq_http_methods_common"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_http_methods_get"></li>
+                                <li data-i18n="linkumori_faq_http_methods_post"></li>
+                                <li data-i18n="linkumori_faq_http_methods_put"></li>
+                                <li data-i18n="linkumori_faq_http_methods_delete"></li>
+                                <li data-i18n="linkumori_faq_http_methods_head"></li>
+                                <li data-i18n="linkumori_faq_http_methods_options"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="linkumori_faq_tip"></strong> <span data-i18n="linkumori_faq_http_methods_tip"></span>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_examples"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="simple-example">
+                        <span data-i18n="linkumori_faq_simple_example"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_simple_example_intro"></p>
+                            <div class="faq-code">{
+  "MyShop": {
+    "domainPatterns": ["||myshop.example^"],
+    "rules": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "fbclid"
+    ],
+    "referral": ["affiliate_id", "ref"]
+  }
+}</div>
+                            <p data-i18n="linkumori_faq_simple_example_explanation"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="complex-example">
+                        <span data-i18n="linkumori_faq_complex_example"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="linkumori_faq_complex_example_intro"></p>
+                            <div class="faq-code">{
+  "ComplexSite": {
+    "domainPatterns": ["||complex.example^"],
+    "rules": [
+      "sessionId",
+      "trackingId",
+      { "id": "token-rewrite", "matchPattern": "token", "replacePattern": "clean-§1§" }
+    ],
+    "rawRules": ["\\/ref=[^/?]*"],
+    "redirections": [
+      "^https?:\\/\\/complex\\.example\\/redirect\\?url=([^&amp;]+)",
+      "||go.complex.example^$redirect=https://complex.example/"
+    ],
+    "paramRedirects": ["dest"],
+    "exceptions": [
+      "||complex.example^/api/",
+      "||complex.example^/login",
+      "||complex.example^/checkout"
+    ]
+  }
+}</div>
+                            <p data-i18n="linkumori_faq_complex_example_explanation"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="linkumori_faq_section_tips"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="testing-tips">
+                        <span data-i18n="linkumori_faq_testing_tips"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_test_regex"></li>
+                                <li data-i18n="linkumori_faq_test_small"></li>
+                                <li data-i18n="linkumori_faq_test_exceptions"></li>
+                                <li data-i18n="linkumori_faq_test_backup"></li>
+                                <li data-i18n="linkumori_faq_test_reload"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="common-mistakes">
+                        <span data-i18n="linkumori_faq_common_mistakes"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_mistake_broad"></li>
+                                <li data-i18n="linkumori_faq_mistake_block"></li>
+                                <li data-i18n="linkumori_faq_mistake_escape"></li>
+                                <li data-i18n="linkumori_faq_mistake_exceptions"></li>
+                                <li data-i18n="linkumori_faq_mistake_testing"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="performance-tips">
+                        <span data-i18n="linkumori_faq_performance_tips"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="linkumori_faq_perf_specific"></li>
+                                <li data-i18n="linkumori_faq_perf_simple"></li>
+                                <li data-i18n="linkumori_faq_perf_combine"></li>
+                                <li data-i18n="linkumori_faq_perf_limit"></li>
+                                <li data-i18n="linkumori_faq_perf_review"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="faq-close-btn" data-i18n="linkumori_button_close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider Import Modal -->
+    <div class="modal" id="provider-import-modal" role="dialog" aria-modal="true" aria-labelledby="provider-import-modal-title">
+        <div class="modal-content modal-xl">
+            <div class="modal-header">
+                <h3 class="modal-title" id="provider-import-modal-title" data-i18n="linkumori_providerImport_title"></h3>
+                <button type="button" class="modal-close" id="provider-import-modal-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="provider-browser" id="provider-browser">
+                <!-- Source Selection Sidebar -->
+                <div class="provider-source-list">
+                    <h4 class="provider-source-title" data-i18n="linkumori_providerImport_sources"></h4>
+                    <div class="provider-source-item active" data-source="bundled">
+                        <span data-i18n="linkumori_providerImport_activeProviderRules"></span>
+                        <span class="provider-source-count" id="active-provider-count"></span>
+                    </div>
+                    <div class="provider-disabled-section provider-import-disabled-section">
+                    <div class="provider-disabled-title-row">
+                            <h5 class="provider-disabled-title" data-i18n="linkumori_providerImport_disabledTitle"></h5>
+                            <button type="button" class="btn btn-sm btn-secondary" id="provider-import-disabled-clear-btn" data-i18n="linkumori_providerImport_disabledClear"></button>
+                        </div>
+                        <p class="provider-disabled-empty" id="provider-import-disabled-empty" data-i18n="linkumori_providerImport_disabledEmpty"></p>
+                        <ul class="provider-disabled-list" id="provider-import-disabled-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Provider Browser Content -->
+                <div class="provider-browser-content">
+                    <div class="selection-controls">
+                        <input type="text" class="provider-search" id="provider-search" data-i18n-placeholder="linkumori_providerImport_searchPlaceholder" data-i18n-aria="linkumori_providerImport_searchPlaceholder">
+                        <button type="button" class="btn btn-sm btn-secondary" id="select-all-btn" data-i18n="linkumori_providerImport_selectAll"></button>
+                        <button type="button" class="btn btn-sm btn-secondary" id="clear-selection-btn" data-i18n="linkumori_providerImport_clearSelection"></button>
+                    <span class="selection-count" id="selection-count" role="status" aria-live="polite" aria-atomic="true"></span>
+                    </div>
+
+                    <div class="provider-grid" id="provider-grid">
+                        <div class="provider-loading">
+                            <span data-i18n="linkumori_providerImport_loading"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="provider-import-cancel" data-i18n="linkumori_button_cancel"></button>
+                <button type="button" class="btn btn-warning" id="provider-import-disable-selected" disabled data-i18n="linkumori_providerImport_disableSelected"></button>
+                <button type="button" class="btn btn-primary" id="provider-import-confirm" disabled data-i18n="linkumori_providerImport_import"></button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" tabindex="-1" class="container">
+        <nav class="view-nav" data-i18n-aria="linkumori_customRulesViewNavAriaLabel" aria-label="Custom rules views">
+            <button type="button" id="nav-custom-rules" class="view-nav-btn active" data-i18n="linkumori_customRulesEditor_nav_rules"></button>
+            <button type="button" id="nav-whitelist" class="view-nav-btn" data-i18n="linkumori_customRulesEditor_nav_whitelist"></button>
+        </nav>
+
+        <div id="custom-rules-view" class="view-panel active">
+        <div class="main-layout">
+            <!-- Sidebar with provider list -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2 data-i18n="linkumori_customRulesEditor_customProviders"></h2>
+                    <span id="provider-count" class="status-indicator status-valid" role="status" aria-live="polite" aria-atomic="true">0</span>
+                </div>
+
+                <!-- Rules Status Display -->
+                <div class="rules-status">
+                    <div class="rules-status-title" data-i18n="linkumori_customRulesEditor_rulesStatus"></div>
+                    <div class="rules-status-content">
+                        <div class="rules-status-group-title" data-i18n="linkumori_linkumoriClearUrlsStatusGroup"></div>
+                        <div class="rules-status-row">
+                            <span data-i18n="linkumori_customRulesEditor_custom"></span>
+                            <span id="custom-count" data-i18n="linkumori_status_loading" role="status" aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                        <div class="rules-status-row">
+                            <span data-i18n="linkumori_customRulesEditor_builtin"></span>
+                        <span id="builtin-count" data-i18n="linkumori_status_loading" role="status" aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                        <div class="rules-status-row">
+                            <span data-i18n="linkumori_customRulesEditor_total"></span>
+                        <span id="total-count" data-i18n="linkumori_status_loading" role="status" aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                        <div class="rules-status-row">
+                            <span data-i18n="linkumori_customRulesEditor_disabled"></span>
+                        <span id="disabled-count" data-i18n="linkumori_status_loading" role="status" aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                        <div class="rules-status-merge" id="merge-status" data-i18n="linkumori_status_loading" role="status" aria-live="polite" aria-atomic="true"></div>
+
+                        <div class="rules-status-group-title" data-i18n="linkumori_customRulesEditor_defaultsTitle"></div>
+                        <div id="rule-defaults-status" role="status" aria-live="polite"></div>
+                        <button type="button" class="btn btn-secondary btn-sm rule-defaults-open-btn" id="open-rule-defaults-btn" data-i18n="linkumori_customRulesEditor_defaultsManage"></button>
+
+                        <div class="rules-status-group-title" data-i18n="linkumori_customRulesEditor_ruleSetsTitle"></div>
+                        <div id="rule-sets-status" role="status" aria-live="polite"></div>
+                        <button type="button" class="btn btn-secondary btn-sm rule-defaults-open-btn" id="open-rule-sets-btn" data-i18n="linkumori_customRulesEditor_ruleSetsManage"></button>
+
+                    </div>
+                </div>
+
+                <!-- Enforce Rule Button -->
+                <button type="button" class="btn btn-info enforce-btn" id="enforce-rules-btn" data-i18n-title="linkumori_customRulesEditor_enforceTooltip">
+                    <span data-i18n="linkumori_customRulesEditor_enforceRules"></span>
+                </button>
+
+<div class="import-export-buttons">
+    <button type="button" class="btn btn-primary btn-sm" id="import-rules-btn" data-i18n="linkumori_customRulesEditor_importTooltip">
+    </button>
+    <button type="button" class="btn btn-success btn-sm" id="export-rules-btn" data-i18n="linkumori_customRulesEditor_exportTooltip">
+    </button>
+    <button type="button" class="btn btn-info btn-sm" id="disabled-rules-btn" data-i18n="linkumori_providerImport_disabledTitle"></button>
+    <button type="button" class="btn btn-warning btn-sm" id="import-from-rules-btn">
+        <span data-i18n="linkumori_providerImport_button"></span>
+    </button>
+    <button class="btn btn-warning btn-sm" id="open-rule-test-lab-btn" type="button" data-i18n="linkumori_customRulesEditor_ruleTestLab_button"></button>
+                </div>
+                <button type="button" class="btn btn-primary add-provider-btn" id="add-provider-btn">
+                    <span data-linkumori-icon="plus" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    <span data-i18n="linkumori_customRulesEditor_addProvider"></span>
+                </button>
+            </div>
+
+            <!-- Main editor panel -->
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <h2 class="editor-title" id="editor-title" data-i18n="linkumori_customRulesEditor_selectProvider"></h2>
+                    <div class="editor-actions">
+                        <span id="editor-status" class="status-indicator status-valid u-hidden" data-i18n="linkumori_status_valid" role="status" aria-live="polite" aria-atomic="true"></span>
+                        <button type="button" class="btn btn-secondary u-hidden" id="exit-editor-btn" data-i18n-title="linkumori_customRulesEditor_exitTooltip">
+                            <span data-linkumori-icon="close-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="linkumori_button_exit"></span>
+                        </button>
+                        <button type="button" class="btn btn-success u-hidden" id="save-provider-btn" data-i18n-title="linkumori_customRulesEditor_saveTooltip">
+                            <span data-linkumori-icon="save-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="linkumori_button_save"></span>
+                        </button>
+                        <button type="button" class="btn btn-warning u-hidden" id="edit-provider-name-btn" data-i18n-title="linkumori_customRulesEditor_editName">
+                            <span data-linkumori-icon="edit" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="linkumori_customRulesEditor_editName"></span>
+                        </button>
+                        <button type="button" class="btn btn-danger u-hidden" id="delete-provider-btn" data-i18n-title="linkumori_customRulesEditor_deleteTooltip">
+                            <span data-linkumori-icon="delete-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="linkumori_button_delete"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="editor-content">
+                    <div class="empty-state">
+                        <h3 data-i18n="linkumori_customRulesEditor_welcome"></h3>
+                        <p data-i18n="linkumori_customRulesEditor_description"></p>
+                        <button type="button" class="btn btn-primary" id="create-first-provider">
+                            <span data-linkumori-icon="plus" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="linkumori_customRulesEditor_createFirst"></span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+        <div id="whitelist-view" class="view-panel">
+            <div class="whitelist-page">
+                <div class="whitelist-section whitelist-section-no-top">
+                    <h2 class="whitelist-section-title" data-i18n="linkumori_whitelist_section_title"></h2>
+                    <p class="whitelist-section-description" data-i18n="linkumori_whitelist_section_description"></p>
+                    <div class="whitelist-input-row">
+                        <input id="customrules-whitelist-input" class="whitelist-input" type="text" data-i18n-placeholder="linkumori_whitelist_input_placeholder" data-i18n-aria="linkumori_whitelist_input_placeholder">
+                        <label class="linkumori-a11y-visually-hidden" for="customrules-whitelist-mode" data-i18n="linkumori_whitelist_mode_label">Whitelist scope</label>
+                        <select id="customrules-whitelist-mode" class="whitelist-mode" data-i18n-aria="linkumori_whitelist_mode_label">
+                            <option value="general" data-i18n="linkumori_whitelist_mode_general">General whitelist</option>
+                            <option value="history" data-i18n="linkumori_whitelist_mode_history_api">History API only</option>
+                        </select>
+                        <button type="button" class="btn btn-primary btn-sm" id="customrules-whitelist-add-btn" data-i18n="linkumori_whitelist_add_button"></button>
+                    </div>
+                    <div class="whitelist-action-row">
+                        <button type="button" class="btn btn-primary btn-sm" id="customrules-whitelist-import-btn" data-i18n="linkumori_whitelist_import_button"></button>
+                        <button type="button" class="btn btn-primary btn-sm" id="customrules-whitelist-export-btn" data-i18n="linkumori_whitelist_export_button"></button>
+                    </div>
+                    <div id="whitelist-examples-text" class="whitelist-examples"></div>
+                    <input id="customrules-whitelist-search" class="whitelist-search" type="text" data-i18n-placeholder="linkumori_whitelist_search_placeholder" data-i18n-aria="linkumori_whitelist_search_placeholder">
+                    <ul id="customrules-whitelist-list" class="whitelist-list"></ul>
+                    <div id="customrules-whitelist-count" class="whitelist-count" role="status" aria-live="polite" aria-atomic="true"></div>
+                    <div id="customrules-whitelist-status" class="whitelist-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                </div>
+            </div>
+        </div>
+        <div id="provider-list-view" class="view-panel">
+            <div class="provider-list-page">
+                <div class="provider-list-page-header">
+                    <h3 class="modal-title" data-i18n="linkumori_providerList_title"></h3>
+                    <button type="button" class="btn btn-secondary btn-sm" id="provider-list-close-btn" data-i18n="linkumori_button_close"></button>
+                </div>
+                <input type="text" class="provider-list-search" id="provider-list-search" data-i18n-placeholder="linkumori_providerList_searchPlaceholder" data-i18n-aria="linkumori_providerList_searchPlaceholder" />
+                <div class="provider-list-modal-content" id="provider-list-modal-content">
+                    <!-- Provider list will be populated here -->
+                </div>
+            </div>
+        </div>
+        <div id="disabled-rules-view" class="view-panel">
+            <div class="provider-list-page">
+                <div class="provider-list-page-header">
+                    <h3 class="modal-title" data-i18n="linkumori_providerImport_disabledTitle"></h3>
+                    <div class="provider-list-page-actions">
+                        <button type="button" class="btn btn-warning btn-sm" id="disabled-rules-page-clear-all-btn" data-i18n="linkumori_providerImport_disabledClearAll"></button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="disabled-rules-page-close-btn" data-i18n="linkumori_button_close"></button>
+                    </div>
+                </div>
+                <div class="provider-list-modal-content" id="disabled-rules-page-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Provider Modal -->
+    <div class="modal" id="provider-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title" data-i18n="linkumori_customRulesEditor_addNewProvider"></h3>
+                <button type="button" class="modal-close" id="modal-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+
+            <form id="provider-form">
+                <div class="form-group">
+                    <label class="form-label" for="provider-name" data-i18n="linkumori_customRulesEditor_providerName"></label>
+                    <input type="text" class="form-input" id="provider-name" required aria-describedby="provider-name-help" data-i18n-placeholder="linkumori_customRulesEditor_providerNamePlaceholder">
+                    <div class="form-help" id="provider-name-help" data-i18n="linkumori_customRulesEditor_providerNameHelp"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="linkumori_customRulesEditor_patternType"></label>
+                    <div class="pattern-type-selector">
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="pattern-type" value="regexPattern" id="pattern-type-url" checked>
+                                <span data-i18n="linkumori_customRulesEditor_regexPatternOption"></span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pattern-type" value="domainPatterns" id="pattern-type-domain">
+                                <span data-i18n="linkumori_customRulesEditor_domainPatternsOption"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-help" data-i18n="linkumori_customRulesEditor_patternTypeHelp"></div>
+                </div>
+
+                <div class="form-group" id="regex-pattern-group">
+                    <label class="form-label" for="regex-pattern" data-i18n="linkumori_customRulesEditor_regexPattern"></label>
+                    <input type="text" class="form-input" id="regex-pattern" aria-describedby="regex-pattern-help" data-i18n-placeholder="linkumori_customRulesEditor_regexPatternPlaceholder">
+                    <div class="form-help" id="regex-pattern-help" data-i18n="linkumori_customRulesEditor_regexPatternHelp"></div>
+                </div>
+
+                <div class="form-group" id="host-hints-group">
+                    <label class="form-label" for="host-hints" data-i18n="linkumori_customRulesEditor_hostHints"></label>
+                    <textarea class="form-input" id="host-hints" rows="3" aria-describedby="host-hints-help" data-i18n-placeholder="linkumori_customRulesEditor_hostHintsPlaceholder"></textarea>
+                    <div class="form-help" id="host-hints-help" data-i18n="linkumori_customRulesEditor_hostHintsHelp"></div>
+                </div>
+
+                <div class="form-group u-hidden" id="domain-patterns-group">                    <label class="form-label" for="domain-patterns" data-i18n="linkumori_customRulesEditor_domainPatterns"></label>
+                    <textarea class="form-input" id="domain-patterns" rows="3" aria-describedby="domain-patterns-help" data-i18n-placeholder="linkumori_customRulesEditor_domainPatternsPlaceholder"></textarea>
+                    <div class="form-help" id="domain-patterns-help" data-i18n="linkumori_customRulesEditor_domainPatternsHelp"></div>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="provider-block">
+                    <label for="provider-block" data-i18n="linkumori_customRulesEditor_block"></label>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="redirect-tab">
+                    <label for="redirect-tab" data-i18n="linkumori_customRulesEditor_redirectTab"></label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-cancel" data-i18n="linkumori_button_cancel"></button>
+                    <button type="submit" class="btn btn-primary" data-i18n="linkumori_customRulesEditor_saveProvider"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rule Defaults Modal -->
+    <div class="modal" id="rule-sets-modal" role="dialog" aria-modal="true" aria-labelledby="rule-sets-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-sets-modal-title" data-i18n="linkumori_customRulesEditor_ruleSetsTitle"></h3>
+                <button type="button" class="modal-close" id="rule-sets-modal-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+            <p class="form-help" data-i18n-html="linkumori_customRulesEditor_ruleSetsIntro"></p>
+            <label class="form-label" for="rule-sets-json" data-i18n="linkumori_customRulesEditor_ruleSetsJsonLabel"></label>
+            <textarea id="rule-sets-json" class="form-input rule-sets-json" rows="16" spellcheck="false" autocomplete="off"></textarea>
+            <ul class="json-lint-list" id="rule-sets-problems" hidden></ul>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="rule-sets-cancel" data-i18n="linkumori_button_cancel"></button>
+                <button type="button" class="btn btn-primary" id="rule-sets-save" data-i18n="linkumori_customRulesEditor_ruleSetsSave"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rule-defaults-modal" role="dialog" aria-modal="true" aria-labelledby="rule-defaults-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-defaults-modal-title" data-i18n="linkumori_customRulesEditor_defaultsTitle"></h3>
+                <button type="button" class="modal-close" id="rule-defaults-modal-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+
+            <form id="rule-defaults-form" novalidate>
+                <p class="form-help rule-defaults-intro" data-i18n="linkumori_customRulesEditor_defaultsIntro"></p>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="linkumori_customRulesEditor_defaultsModeLabel"></legend>
+                    <div class="rule-defaults-modes">
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="source">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="linkumori_customRulesEditor_defaultsModeSource"></span>
+                                <span class="form-help" data-i18n="linkumori_customRulesEditor_defaultsModeSourceNote"></span>
+                            </span>
+                        </label>
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="final">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="linkumori_customRulesEditor_defaultsModeFinal"></span>
+                                <span class="form-help" data-i18n="linkumori_customRulesEditor_defaultsModeFinalNote"></span>
+                            </span>
+                        </label>
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="unified">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="linkumori_customRulesEditor_defaultsModeUnified"></span>
+                                <span class="form-help" data-i18n="linkumori_customRulesEditor_defaultsModeUnifiedNote"></span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="linkumori_customRulesEditor_defaultsEditing"></legend>
+                    <div class="rule-defaults-set-picker">
+                        <label class="form-label" for="rule-defaults-set" data-i18n="linkumori_customRulesEditor_defaultsSetLabel"></label>
+                        <div class="rule-defaults-set-row">
+                            <select class="form-input" id="rule-defaults-set"></select>
+                            <button type="button" class="btn btn-secondary btn-sm u-hidden" id="rule-defaults-reset" data-i18n="linkumori_customRulesEditor_defaultsResetToFile"></button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="rule-defaults-merge-open" data-i18n="linkumori_customRulesEditor_defaultsMergeOpen"></button>
+                        </div>
+                    </div>
+                    <div class="rule-defaults-unused u-hidden" id="rule-defaults-unused" role="note"></div>
+                    <div class="rule-defaults-set-row u-hidden" id="rule-defaults-copy-row">
+                        <label class="form-label" for="rule-defaults-copy-target" data-i18n="linkumori_customRulesEditor_defaultsCopyTo"></label>
+                        <select class="form-input" id="rule-defaults-copy-target"></select>
+                        <button type="button" class="btn btn-primary btn-sm" id="rule-defaults-copy-btn" data-i18n="linkumori_customRulesEditor_defaultsCopyButton"></button>
+                    </div>
+
+                    <div class="rule-defaults-fields" id="rule-defaults-panel" role="group" aria-labelledby="rule-defaults-set">
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rule-defaults-inactive">
+                            <label for="rule-defaults-inactive" data-i18n="linkumori_customRulesEditor_defaultsFieldInactive"></label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rule-defaults-description" data-i18n="linkumori_customRulesEditor_defaultsFieldDescription"></label>
+                            <input type="text" class="form-input" id="rule-defaults-description">
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label" id="rule-defaults-types-label" data-i18n="linkumori_customRulesEditor_defaultsFieldResourceTypes"></span>
+                            <div class="radio-group" role="radiogroup" aria-labelledby="rule-defaults-types-label">
+                                <label class="radio-option">
+                                    <input type="radio" name="rule-defaults-types-mode" value="all" checked>
+                                    <span data-i18n="linkumori_customRulesEditor_defaultsTypesAll"></span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="rule-defaults-types-mode" value="some">
+                                    <span data-i18n="linkumori_customRulesEditor_defaultsTypesSome"></span>
+                                </label>
+                            </div>
+                            <div class="rule-defaults-type-grid u-hidden" id="rule-defaults-types"></div>
+                            <div class="form-help" data-i18n="linkumori_customRulesEditor_defaultsTypesHelp"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rule-defaults-exceptions" data-i18n="linkumori_customRulesEditor_defaultsFieldExceptions"></label>
+                            <textarea class="form-input" id="rule-defaults-exceptions" rows="3" spellcheck="false" aria-describedby="rule-defaults-exceptions-help"></textarea>
+                            <div class="form-help" id="rule-defaults-exceptions-help" data-i18n="linkumori_customRulesEditor_defaultsFieldExceptionsHelp"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label" data-i18n="linkumori_customRulesEditor_defaultsFieldPreprocessors"></span>
+                            <div class="rule-defaults-preprocessor-list" id="rule-defaults-preprocessors"></div>
+                            <button type="button" class="btn btn-secondary btn-sm rule-defaults-add-btn" id="rule-defaults-add-preprocessor" data-i18n="linkumori_customRulesEditor_defaultsAddPreprocessor"></button>
+                            <div class="form-help" data-i18n="linkumori_customRulesEditor_defaultsFieldPreprocessorsHelp"></div>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rule-defaults-history-off">
+                            <label for="rule-defaults-history-off" data-i18n="linkumori_customRulesEditor_defaultsFieldHistoryOff"></label>
+                        </div>
+
+                        <details class="rule-defaults-preview">
+                            <summary data-i18n="linkumori_customRulesEditor_defaultsPreview"></summary>
+                            <pre id="rule-defaults-json"></pre>
+                        </details>
+                    </div>
+                </fieldset>
+
+                <div class="rule-defaults-errors" id="rule-defaults-errors" role="alert"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="rule-defaults-cancel" data-i18n="linkumori_button_cancel"></button>
+                    <button type="submit" class="btn btn-primary" id="rule-defaults-save" data-i18n="linkumori_customRulesEditor_defaultsSave"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rule Defaults Merge Modal (opens over the rule defaults modal) -->
+    <div class="modal" id="rule-defaults-merge-modal" role="dialog" aria-modal="true" aria-labelledby="rule-defaults-merge-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-defaults-merge-title" data-i18n="linkumori_customRulesEditor_defaultsMergeTitle"></h3>
+                <button type="button" class="modal-close" id="rule-defaults-merge-close" data-i18n-aria="linkumori_button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="rule-defaults-merge-body">
+                <p class="form-help rule-defaults-intro" id="rule-defaults-merge-target"></p>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="linkumori_customRulesEditor_defaultsMergeSources"></legend>
+                    <div class="rule-defaults-merge-sources" id="rule-defaults-merge-sources"></div>
+                </fieldset>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="linkumori_customRulesEditor_defaultsMergeConflicts"></legend>
+                    <div class="rule-defaults-merge-conflicts" id="rule-defaults-merge-conflicts"></div>
+                </fieldset>
+
+                <details class="rule-defaults-preview" open>
+                    <summary data-i18n="linkumori_customRulesEditor_defaultsMergeResult"></summary>
+                    <pre id="rule-defaults-merge-json"></pre>
+                </details>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="rule-defaults-merge-cancel" data-i18n="linkumori_button_cancel"></button>
+                <button type="button" class="btn btn-primary" id="rule-defaults-merge-apply" data-i18n="linkumori_customRulesEditor_defaultsMergeApply"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rule Test Lab Modal -->
+    <div class="modal" id="rule-test-modal" role="dialog" aria-modal="true" aria-labelledby="rule-test-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-test-modal-title" data-i18n="linkumori_customRulesEditor_ruleTestLab_title"></h3>
+                <button type="button" class="modal-close" id="rule-test-modal-close" data-i18n-aria="linkumori_customRulesEditor_ruleTestLab_close_aria" aria-label="">&times;</button>
+            </div>
+
+            <div class="rule-test-lab">
+                <p class="form-help" data-i18n="linkumori_customRulesEditor_ruleTestLab_description"></p>
+                <div class="rule-test-controls">
+                    <input id="rule-test-input" class="form-input" type="text" data-i18n-placeholder="linkumori_customRulesEditor_ruleTestLab_input_placeholder" data-i18n-aria="linkumori_customRulesEditor_ruleTestLab_input_placeholder">
+                    <input id="rule-test-param-input" class="form-input" type="text" data-i18n-placeholder="linkumori_customRulesEditor_ruleTestLab_param_placeholder" data-i18n-aria="linkumori_customRulesEditor_ruleTestLab_param_placeholder">
+                    <button id="rule-test-run-btn" class="btn btn-primary" type="button" data-i18n="linkumori_customRulesEditor_ruleTestLab_run"></button>
+                </div>
+                <div id="rule-test-status" class="form-help" role="status" aria-live="polite" aria-atomic="true"></div>
+                <pre id="rule-test-output" class="form-input rule-test-output"></pre>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="rule-test-modal-dismiss" type="button" data-i18n="linkumori_button_close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import file input -->
+    <input type="file" id="import-file-input" class="u-hidden" accept=".json,application/json">
+    <input type="file" id="customrules-whitelist-import-input" class="u-hidden" accept=".json,application/json">
+
+    <!-- Scripts -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script type="module" src="entries/custom-rules.js"></script>
+</body>
+</html>

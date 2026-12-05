@@ -1,0 +1,408 @@
+<!--
+  ============================================================
+  Linkumori — settings.html
+  ============================================================
+  Copyright (c) 2025–2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   HTML only
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-i18n="linkumori_settings_html_page_title"></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/settings.css">
+    <link rel="stylesheet" href="../css/linkumori-color-picker.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+        <link rel="stylesheet" href="../css/page-settings.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+<header class="header" role="banner">
+  <div class="header-content"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+  <path d="M35 50 Q35 35 50 35h15q15 0 15 15t-15 15h-5M65 50q0 15-15 15H35q-15 0-15-15t15-15h5" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+</svg><div class="header-text"><h1 id="page-title"></h1><span id="version" class="version-badge"></span></div></div>
+  <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+    <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;theme-toggle-sun-icon&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+    <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;theme-toggle-moon-icon&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+  </button>
+</header>
+<main id="main-content" class="container" tabindex="-1">
+  <div id="status-message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <section aria-labelledby="general-settings-title">
+    <h2 id="general-settings-title" class="section-header"></h2>
+    <div class="card">
+      <div class="form-group"><label id="language-selector-label" class="form-label" for="language-selector"></label><select id="language-selector" class="form-input language-selector" disabled><option value=""></option></select><div id="language-selector-description" class="field-description"></div></div>
+      <div class="form-group"><div id="theme-selection-label" class="form-label"></div><div class="theme-groups-inline">
+                    <div class="theme-group">
+                        <div class="theme-group-label" id="theme-group-light-label"></div>
+                        <div class="theme-grid" style="min-height: 100px;" role="radiogroup" aria-labelledby="theme-group-light-label" aria-describedby="theme-description">
+                        <div class="theme-card active-light" data-theme="light" data-theme-category="light" role="radio" tabindex="0" aria-checked="true" aria-labelledby="theme-name-light">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#f1f5f9"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#e2e8f0"/>
+                                <rect y="12" width="80" height="48" fill="#ffffff"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#2563eb"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#334155"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#334155"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#334155"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#2563eb"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-light"></span>
+                        </div>
+                        <div class="theme-card" data-theme="icecold" data-theme-category="light" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-icecold">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#d0bdf4"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#a0d2eb"/>
+                                <rect y="12" width="80" height="48" fill="#e5eaf5"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#d0bdf4"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#4f4561"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#4f4561"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#4f4561"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#8458B3"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-icecold"></span>
+                        </div>
+                        <div class="theme-card" data-theme="sunset" data-theme-category="light" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-sunset">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#fffdfb"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#fff6f2"/>
+                                <rect y="12" width="80" height="48" fill="#f5f3f0"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#fffdfb"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#f76f53"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-sunset"></span>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="theme-group">
+                        <div class="theme-group-label" id="theme-group-dark-label"></div>
+                        <div class="theme-grid" style="min-height: 100px;" role="radiogroup" aria-labelledby="theme-group-dark-label" aria-describedby="theme-description">
+                        <div class="theme-card active active-dark" data-theme="dark" data-theme-category="dark" role="radio" tabindex="0" aria-checked="true" aria-labelledby="theme-name-dark">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#161a24"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#232838"/>
+                                <rect y="12" width="80" height="48" fill="#0f111a"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#161a24"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#8ab4e6"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-dark"></span>
+                        </div>
+                        <div class="theme-card" data-theme="midnight" data-theme-category="dark" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-midnight">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#1e293b"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#334155"/>
+                                <rect y="12" width="80" height="48" fill="#0f172a"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#1e293b"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#2563eb"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-midnight"></span>
+                        </div>
+                        </div>
+                    </div>
+                </div><div id="theme-description" class="field-description"></div></div>
+      <div class="form-group"><label id="log-limit-label" class="form-label" for="activity-log-limit"></label><input id="activity-log-limit" name="activityLogLimit" class="form-input" type="number" min="0" max="5000" inputmode="numeric"></div>
+      <div class="remote-rule-source-fields">
+        <div class="form-group"><label id="primary-rule-url-label" class="form-label" for="primary-rule-url"></label><input id="primary-rule-url" name="primaryRuleURL" class="form-input" type="url" autocomplete="url"><div id="primary-rule-url-description" class="field-description"></div></div>
+        <div class="form-group"><label id="primary-hash-url-label" class="form-label" for="primary-hash-url"></label><input id="primary-hash-url" name="primaryHashURL" class="form-input" type="url" autocomplete="url"><div id="primary-hash-url-description" class="field-description"></div></div>
+        <div class="form-group"><label id="remote-rule-sets-label" class="form-label" for="remote-rule-sets"></label><textarea id="remote-rule-sets" name="remoteRuleSets" class="form-input" rows="4" spellcheck="false"></textarea><div id="remote-rule-sets-description" class="field-description"></div></div>
+        <div id="remote-url-transfer-controls" class="button-group remote-url-transfer-controls" style="display:none">
+          <button id="export-remote-urls-btn" class="btn btn-secondary" type="button"><span id="export-remote-urls-btn-text"></span></button>
+          <div class="file-input-wrapper"><button id="import-remote-urls-btn" class="btn btn-secondary" type="button"><span id="import-remote-urls-btn-text"></span></button><input id="import-remote-urls" type="file" accept=".json,.conf" hidden></div>
+        </div>
+      </div>
+      <section id="remote-health-card" class="remote-health-card" aria-labelledby="remote-health-title">
+        <header class="remote-health-header"><strong id="remote-health-title"></strong><button id="refresh-remote-rules-btn" class="btn btn-secondary" type="button"></button></header>
+        <dl class="remote-health-grid">
+          <div><dt id="remote-health-fetch-attempt-label" class="remote-health-label"></dt><dd id="remote-health-fetch-attempt"></dd></div>
+          <div><dt id="remote-health-fetch-success-label" class="remote-health-label"></dt><dd id="remote-health-fetch-success"></dd></div>
+          <div><dt id="remote-health-hash-verification-label" class="remote-health-label"></dt><dd id="remote-health-hash-verification"></dd></div>
+          <div><dt id="remote-health-failure-reason-label" class="remote-health-label"></dt><dd id="remote-health-failure-reason"></dd></div>
+          <div><dt id="remote-health-hash-status-label" class="remote-health-label"></dt><dd id="remote-health-hash-status"></dd></div>
+          <div><dt id="remote-health-rule-collisions-label" class="remote-health-label"></dt><dd id="remote-health-rule-collisions"></dd><ul id="remote-health-rule-collisions-list" class="remote-health-collisions" hidden></ul></div>
+          <div><dt id="remote-health-capabilities-label" class="remote-health-label"></dt><dd id="remote-health-capabilities"></dd><ul id="remote-health-capabilities-list" class="remote-health-collisions" hidden></ul></div>
+          <div><dt id="remote-health-rule-patches-label" class="remote-health-label"></dt><dd id="remote-health-rule-patches"></dd><ul id="remote-health-rule-patches-list" class="remote-health-collisions" hidden></ul></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section aria-labelledby="appearance-settings-title">
+    <h2 id="appearance-settings-title" class="section-header"></h2>
+    <div class="card">
+      <div class="color-picker-section">
+        <div class="color-preview-container"><button id="badged-color-picker" class="color-preview" type="button" title="Choose badge color" aria-label="Toolbar badge color"></button><div class="color-info"><div id="badge-color-label" class="color-label"></div><output id="color-value" class="color-value"></output></div></div>
+        <div class="badge-preview-container"><div id="badge-preview-label" class="badge-preview-label"></div><div class="extension-icon-demo"><div class="icon-placeholder"><svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+  <path d="M35 50 Q35 35 50 35h15q15 0 15 15t-15 15h-5M65 50q0 15-15 15H35q-15 0-15-15t15-15h5" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+</svg></div><div id="badge-demo" class="badge-counter" aria-label="Badge preview">8</div></div></div>
+      </div>
+      <p id="badge-color-description" class="color-description"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="feature-toggles-title">
+    <h2 id="feature-toggles-title" class="section-header"></h2>
+    <div class="card">
+<div class="toggle-container">
+  <div class="toggle-switch" id="provider-blocking-enabled-toggle" aria-labelledby="domain-blocking-enabled" aria-describedby="domain-blocking-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="domain-blocking-enabled"></div><div class="toggle-description" id="domain-blocking-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="skip-local-network-toggle" aria-labelledby="local-hosts-skipping" aria-describedby="local-hosts-skipping-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="local-hosts-skipping"></div><div class="toggle-description" id="local-hosts-skipping-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="history-cleaning-enabled-toggle" aria-labelledby="history-listener-enabled" aria-describedby="history-listener-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="history-listener-enabled"></div><div class="toggle-description" id="history-listener-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="search-link-fix-enabled-toggle" aria-labelledby="search-link-fix-enabled" aria-describedby="search-link-fix-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="search-link-fix-enabled"></div><div class="toggle-description" id="search-link-fix-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="copy-link-menu-enabled-toggle" aria-labelledby="context-menu-enabled" aria-describedby="context-menu-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="context-menu-enabled"></div><div class="toggle-description" id="context-menu-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="allow-referral-marketing-toggle" aria-labelledby="referral-marketing-enabled" aria-describedby="referral-marketing-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="referral-marketing-enabled"></div><div class="toggle-description" id="referral-marketing-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="ping-blocking-enabled-toggle" aria-labelledby="ping-blocking-enabled" aria-describedby="ping-blocking-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="ping-blocking-enabled"></div><div class="toggle-description" id="ping-blocking-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="redirection-enabled-toggle" aria-labelledby="redirection-enabled" aria-describedby="redirection-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="redirection-enabled"></div><div class="toggle-description" id="redirection-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="remote-rules-enabled-toggle" aria-labelledby="remote-rules-enabled" aria-describedby="remote-rules-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="remote-rules-enabled"></div><div class="toggle-description" id="remote-rules-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="disable-gatekeeper-toggle" aria-labelledby="disable-gatekeeper-enabled" aria-describedby="disable-gatekeeper-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="disable-gatekeeper-enabled"></div><div class="toggle-description" id="disable-gatekeeper-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="built-in-rules-enabled-toggle" aria-labelledby="built-in-rules-enabled" aria-describedby="built-in-rules-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="built-in-rules-enabled"></div><div class="toggle-description" id="built-in-rules-enabled-description"></div></div>
+</div>
+      <details class="toggle-details cname-toggle-details" id="cname-toggle-details">
+        <summary class="toggle-container toggle-summary">
+          <div class="toggle-switch" id="linkumori-cname-uncloak-enabled-toggle" aria-labelledby="linkumori-cname-uncloak-enabled" aria-describedby="linkumori-cname-uncloak-enabled-description"></div>
+          <div class="toggle-content"><div class="toggle-title" id="linkumori-cname-uncloak-enabled"></div><div class="toggle-description" id="linkumori-cname-uncloak-enabled-description"></div></div>
+        </summary>
+        <div class="toggle-details-body">
+<div class="toggle-container">
+  <div class="toggle-switch" id="cname-ignore-root-document-toggle" aria-labelledby="cname-ignore-root-document-enabled" aria-describedby="cname-ignore-root-document-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="cname-ignore-root-document-enabled"></div><div class="toggle-description" id="cname-ignore-root-document-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="cname-replay-full-url-toggle" aria-labelledby="cname-replay-full-url-enabled" aria-describedby="cname-replay-full-url-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="cname-replay-full-url-enabled"></div><div class="toggle-description" id="cname-replay-full-url-enabled-description"></div></div>
+</div>
+        </div>
+      </details>
+<div class="toggle-container">
+  <div class="toggle-switch" id="overload-mode-enabled-toggle" aria-labelledby="overload-mode-enabled" aria-describedby="overload-mode-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="overload-mode-enabled"></div><div class="toggle-description" id="overload-mode-enabled-description"></div><div class="toggle-description" id="overload-mode-defaults-note"></div></div>
+</div>
+      <fieldset class="overload-mode-options" id="overload-mode-options" hidden><legend id="overload-mode-strategy-label"></legend>
+        <label class="overload-mode-option" for="overload-mode-patch-only-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-patch-only-input" value="patch-only"><span class="overload-mode-option-content"><span id="overload-mode-patch-only" class="overload-mode-option-title"></span><span id="overload-mode-patch-only-description" class="overload-mode-option-description"></span></span></label>
+        <label class="overload-mode-option" for="overload-mode-patch-merge-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-patch-merge-input" value="patch-and-merge"><span class="overload-mode-option-content"><span id="overload-mode-patch-merge" class="overload-mode-option-title"></span><span id="overload-mode-patch-merge-description" class="overload-mode-option-description"></span></span></label>
+        <label class="overload-mode-option" for="overload-mode-merge-only-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-merge-only-input" value="merge-only"><span class="overload-mode-option-content"><span id="overload-mode-merge-only" class="overload-mode-option-title"></span><span id="overload-mode-merge-only-description" class="overload-mode-option-description"></span></span></label>
+        <div class="overload-mode-suboption" id="overload-mode-merge-order-option" hidden><label for="overload-mode-strip-rule-order"><input type="checkbox" id="overload-mode-strip-rule-order"><span class="overload-mode-option-content"><span id="overload-mode-merge-strip-order" class="overload-mode-option-title"></span><span id="overload-mode-merge-strip-order-description" class="overload-mode-option-description"></span></span></label></div>
+      </fieldset>
+<div class="toggle-container">
+  <div class="toggle-switch" id="unbounded-cycles-enabled-toggle" aria-labelledby="unbounded-cycles-enabled" aria-describedby="unbounded-cycles-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="unbounded-cycles-enabled"></div><div class="toggle-description" id="unbounded-cycles-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="etag-replacement-enabled-toggle" aria-labelledby="etag-filtering-enabled" aria-describedby="etag-filtering-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="etag-filtering-enabled"></div><div class="toggle-description" id="etag-filtering-enabled-description"></div></div>
+</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bundled-rules-section-title">
+    <h2 id="bundled-rules-section-title" class="section-header"></h2>
+    <div class="card"><p id="bundled-rules-description"></p><div id="bundled-rules-status" class="rules-status" role="status"><strong></strong><br><strong id="settings-disabled-rules-fallback-label"></strong> <span id="settings-disabled-rules-fallback-count">0</span></div></div>
+  </section>
+
+  <section aria-labelledby="license-links-title" class="settings-legal-section">
+    <h2 id="license-links-title" class="section-header" data-i18n="linkumori_license_links_title">Legal documents</h2>
+    <div class="card"><p data-i18n="linkumori_licenseDescription">Review Linkumori’s license and privacy policy.</p>
+      <nav class="settings-legal-links" aria-label="Legal documents">
+        <button class="btn btn-secondary" type="button" data-settings-legal-document="license"><span data-i18n="linkumori_licenseSection">License</span></button>
+        <button class="btn btn-secondary" type="button" data-settings-legal-document="privacy"><span data-i18n="linkumori_privacyPolicySection">Privacy policy</span></button>
+      </nav>
+    </div>
+  </section>
+
+  <section class="card settings-actions" aria-label="Settings actions">
+    <div class="button-group">
+      <button type="button" id="save-settings-btn" class="btn btn-primary"><span data-linkumori-icon="settings-save" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="save-settings-btn-text"></span></button>
+      <button type="button" id="export-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="export" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="export-settings-btn-text"></span></button>
+      <div class="file-input-wrapper"><button type="button" id="import-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="upload" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="import-settings-btn-text"></span></button><input id="import-settings" type="file" accept=".json" hidden></div>
+      <button type="button" id="reset-settings-btn" class="btn btn-danger"><span data-linkumori-icon="reset" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="reset-settings-btn-text"></span></button>
+      <a href="#" id="audit-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="description" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="audit-settings-btn-text"></span></a>
+    </div>
+  </section>
+</main>
+
+<section id="security-disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="security-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="security-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="security-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="security-modal-main-warning"></p><p id="security-modal-recommendation"></p>
+        <section class="privacy-notice"><h3 id="security-modal-privacy-title"></h3><p id="security-modal-privacy-text" class="modal-rich-text"></p></section>
+        <section class="risks-notice"><h3 id="security-modal-risks-title"></h3><ul><li id="security-modal-risk-1"></li>
+<li id="security-modal-risk-2"></li>
+<li id="security-modal-risk-3"></li>
+<li id="security-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="security-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="security-modal-cancel-btn" class="btn btn-secondary"><span id="security-modal-cancel"></span></button><button type="button" id="security-modal-continue-btn" class="btn btn-danger"><span id="security-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="disable-gatekeeper-risk-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disable-gatekeeper-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="disable-gatekeeper-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="disable-gatekeeper-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="disable-gatekeeper-modal-main-warning"></p><p id="disable-gatekeeper-modal-gatekeeper-explanation"></p>
+<p id="disable-gatekeeper-modal-recommendation"></p>
+        <section class="privacy-notice"><h3 id="disable-gatekeeper-modal-privacy-title"></h3><p id="disable-gatekeeper-modal-privacy-text" class="modal-rich-text"></p></section>
+        <section class="risks-notice"><h3 id="disable-gatekeeper-modal-risks-title"></h3><ul><li id="disable-gatekeeper-modal-risk-1"></li>
+<li id="disable-gatekeeper-modal-risk-2"></li>
+<li id="disable-gatekeeper-modal-risk-3"></li>
+<li id="disable-gatekeeper-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="disable-gatekeeper-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="disable-gatekeeper-risk-cancel" class="btn btn-secondary"><span id="disable-gatekeeper-modal-cancel"></span></button><button type="button" id="disable-gatekeeper-risk-continue" class="btn btn-danger"><span id="disable-gatekeeper-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="redirection-warning-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="redirection-warning-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="redirection-warning-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="redirection-warning-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="redirection-warning-modal-main-warning"></p><p id="redirection-warning-modal-recommendation"></p>
+
+        <section class="risks-notice"><h3 id="redirection-warning-modal-risks-title"></h3><ul><li id="redirection-warning-modal-risk-1"></li>
+<li id="redirection-warning-modal-risk-2"></li>
+<li id="redirection-warning-modal-risk-3"></li>
+<li id="redirection-warning-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="redirection-warning-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="redirection-warning-cancel" class="btn btn-secondary"><span id="redirection-warning-modal-cancel"></span></button><a href="#" id="redirection-warning-audit" class="btn btn-secondary" target="_blank" rel="noopener"><span id="redirection-warning-modal-audit" data-i18n="linkumori_setting_html_audit_button"></span></a><button type="button" id="redirection-warning-continue" class="btn btn-danger"><span id="redirection-warning-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="confirmation-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmation-modal-title" hidden>
+  <div class="modal-container modal-container-small"><header class="modal-header"><img class="modal-confirm-icon" src="../img/ui/confirm-lock.svg" alt="" aria-hidden="true"><h2 id="confirmation-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content"><p id="confirmation-modal-text"></p><div class="confirmation-phrase-display"><code id="confirmation-phrase-text"></code></div><div class="form-group"><label id="confirmation-input-label" class="form-label" for="confirmation-input"></label><input id="confirmation-input" class="form-input" type="text" autocomplete="off"><div id="confirmation-error" class="confirmation-error" hidden><span id="confirmation-error-text"></span></div></div><div class="final-warning"><p id="confirmation-final-text"></p></div></div>
+    <footer class="modal-actions"><button type="button" id="confirmation-modal-cancel-btn" class="btn btn-secondary"><span id="confirmation-modal-cancel"></span></button><button type="button" id="confirmation-modal-confirm-btn" class="btn btn-danger" disabled><span id="confirmation-modal-confirm"></span></button></footer>
+  </div>
+</section>
+<section id="settings-license-document-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-license-modal-title" hidden><div class="modal-container settings-document-modal-container"><header class="modal-header"><h2 id="settings-license-modal-title" class="modal-title"></h2></header><div class="modal-content"><article class="settings-legal-document"><h3 id="settings-license-modal-license-document-title"></h3><div id="settings-license-modal-license-document" class="settings-legal-document-content"></div></article></div><footer class="modal-actions"><button id="settings-license-document-close" class="btn btn-secondary" type="button" data-i18n="linkumori_button_close">Close</button></footer></div></section>
+<section id="settings-privacy-document-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-privacy-modal-title" hidden><div class="modal-container settings-document-modal-container"><header class="modal-header"><h2 id="settings-privacy-modal-title" class="modal-title"></h2></header><div class="modal-content"><article class="settings-legal-document"><h3 id="settings-privacy-modal-privacy-document-title"></h3><div id="settings-privacy-modal-privacy-version-row" class="settings-privacy-version-row"><label id="settings-privacy-modal-privacy-version-label" for="settings-privacy-modal-privacy-version-selector"></label><select id="settings-privacy-modal-privacy-version-selector" aria-describedby="settings-privacy-modal-privacy-version-help"></select><div id="settings-privacy-modal-privacy-version-help" class="settings-privacy-version-help"></div></div><div id="settings-privacy-modal-privacy-document" class="settings-legal-document-content"></div></article></div><footer class="modal-actions"><button id="settings-privacy-document-close" class="btn btn-secondary" type="button" data-i18n="linkumori_button_close">Close</button></footer></div></section>
+<section id="settings-import-prompt-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-import-prompt-title" hidden><div class="modal-container modal-container-small"><header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="settings-import-prompt-title" class="modal-title"></h2></header><div class="modal-content"><p id="settings-import-prompt-message"></p></div><footer class="modal-actions"><button type="button" id="settings-import-prompt-cancel-btn" class="btn btn-secondary"><span id="settings-import-prompt-cancel"></span></button><button type="button" id="settings-import-prompt-confirm-btn" class="btn btn-danger"><span id="settings-import-prompt-confirm"></span></button></footer></div></section>
+
+<script src="../../src/pages/linkumori-color-picker.js"></script>
+
+
+
+
+
+
+
+    <script type="module" src="entries/settings.js"></script>
+</body>
+</html>

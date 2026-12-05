@@ -1,0 +1,169 @@
+/*
+ * Linkumori shared UI stylesheet.
+ * Copyright (c) 2026 Subham Mahesh
+ * SPDX-License-Identifier: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0
+ *
+ * Licensed under The 21st Century Liberation License, Version 1.0 (the
+ * "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+ * and distribute this work, with or without changes, only in compliance
+ * with the License. You may obtain a copy of the License in the license
+ * file accompanying this work.
+ * Unless required by applicable law or agreed to in writing, this work
+ * is distributed under the License on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+ * the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The "MPL-2.0 Grant" Contributor Variation is set out in
+ * CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+ * If You use this work under the License alone, without this
+ * Contributor Variation and its MPL-2.0 grant, remove these two reference
+ * lines and this instruction. Also remove 'with Contributor Variations
+ * "MPL-2.0 Grant"' above and change any SPDX line to match.
+ */
+
+.audit-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .audit-card-header .toggle-title {
+            margin-bottom: 4px;
+        }
+
+        .audit-meta {
+            color: var(--text-muted);
+            font-size: 12px;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .audit-json {
+            min-height: 60vh;
+            max-height: 70vh;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            line-height: 1.5;
+        }
+
+        .audit-json.is-error {
+            color: var(--button-danger);
+        }
+
+        .audit-toolbar {
+            margin-top: 0;
+        }
+
+        .audit-toolbar .btn {
+            align-self: center;
+        }
+
+        .audit-view-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .audit-view-btn.active {
+            background: var(--button-primary);
+            color: #ffffff;
+        }
+
+        .faq-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 12px 14px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item[open] summary {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .faq-answer {
+            padding: 12px 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .faq-answer p {
+            margin: 0 0 10px;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-code {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            color: var(--text-primary);
+        }
+
+        .audit-faq-button svg,
+        .audit-modal-close svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .audit-modal {
+            display: none;
+        }
+
+        .audit-modal .modal-container {
+            border-color: var(--button-primary);
+            max-width: 920px;
+        }
+
+        .audit-modal .modal-header {
+            background: var(--button-primary);
+            justify-content: space-between;
+        }
+
+        .audit-modal-close {
+            min-height: 32px;
+            padding: 8px 10px;
+        }
+
+        .audit-modal .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 980px) {
+            .audit-card-header {
+                flex-direction: column;
+            }
+
+            .audit-meta {
+                text-align: left;
+                white-space: normal;
+            }
+        }

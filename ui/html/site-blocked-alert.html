@@ -1,0 +1,67 @@
+<!--
+  ============================================================
+  Linkumori — site-blocked-alert.html
+  ============================================================
+  Copyright (c) 2025–2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Replaced with the translated title by linkumori_site_blocked_alert.js -->
+    <title>Site Blocked - Linkumori</title>
+
+
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/site-blocked-alert.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <main id="main-content" class="blocked-page" tabindex="-1">
+        <article class="blocked-card" aria-labelledby="title" aria-describedby="body">
+            <svg class="blocked-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35,50 35 H65 Q80 35,80 50 Q80 65,65 65 H60 M65 50 Q65 65,50 65 H35 Q20 65,20 50 Q20 35,35 35 H40" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+            </svg>
+            <h1 class="blocked-title" id="title"></h1>
+            <p class="blocked-message" id="body"></p>
+            <div class="blocked-actions">
+                <a class="blocked-visit" id="page" hidden></a>
+            </div>
+        </article>
+    </main>
+    <footer class="blocked-footer">
+        <span id="site-blocked-footer-prefix"></span><span id="version"></span>
+    </footer>
+
+
+
+
+
+
+    <script type="module" src="entries/site-blocked-alert.js"></script>
+</body>
+</html>

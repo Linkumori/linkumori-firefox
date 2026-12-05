@@ -1,0 +1,234 @@
+<!--
+  ============================================================
+  Linkumori — report.html
+  ============================================================
+  Copyright (c) 2025-2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-05-16   Subham Mahesh   Modified report page
+  2025-05-16   Subham Mahesh   Modified report page
+  2025-05-16   Subham Mahesh   Modified report page
+  2025-05-16   Subham Mahesh   Modified report page
+  2025-05-25   Subham Mahesh   Modified report page
+  2026-05-21   Subham Mahesh   Adapted report page for Linkumori i18n and themes
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark" />
+    <title data-i18n="linkumori_reportIssueTitle"></title>
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/page-report.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <section>
+        <header class="header">
+            <div class="header-content">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"
+                    focusable="false">
+                    <circle cx="50" cy="50" r="45" fill="var(--logo-bg)" />
+                    <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65" fill="none"
+                        stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round" />
+                    <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35" fill="none"
+                        stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round" />
+                    <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)" />
+                </svg>
+                <h1 data-i18n="linkumori_reportIssueTitle"></h1>
+            </div>
+            <div class="header-buttons">
+                <button type="button" class="theme-toggle-btn" id="theme-toggle"
+                    data-i18n-title="linkumori_popup_theme_toggle_aria" data-i18n-aria="linkumori_popup_theme_toggle_aria">
+                    <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <h2 data-i18n="linkumori_reportIssueHeader"></h2>
+            <p data-i18n="linkumori_reportIssueDescription"></p>
+
+            <div class="supportEntry">
+                <p data-i18n="linkumori_beforeReporting"></p>
+                <div class="consent-container">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="find-existing-consent-checkbox" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span class="consent-text" data-i18n="linkumori_findExistingConsentMessage"></span>
+                    </label>
+                </div>
+                <button type="button" id="find-existing-button" data-i18n="linkumori_find_existing_button"></button>
+            </div>
+
+            <div class="supportEntry">
+                <div class="field-group">
+                    <label for="issue-type-select" data-i18n="linkumori_issueTypeLabel"></label>
+                    <select name="type" id="issue-type-select">
+                        <option value="[unknown]" selected disabled data-i18n="linkumori_issue_type_select"></option>
+                        <option value="tracking-not-removed" data-i18n="linkumori_issueTypeTrackingNotRemoved"></option>
+                        <option value="url-broken" data-i18n="linkumori_issueTypeUrlBroken"></option>
+                        <option value="false-positive" data-i18n="linkumori_issueTypeFalsePositive"></option>
+                        <option value="performance" data-i18n="linkumori_issueTypePerformance"></option>
+                        <option value="ui-issue" data-i18n="linkumori_issueTypeUi"></option>
+                        <option value="feature-request" data-i18n="linkumori_issueTypeFeatureRequest"></option>
+                        <option value="rule-suggestion" data-i18n="linkumori_issueTypeRuleSuggestion"></option>
+                    </select>
+                </div>
+
+                <!-- URL input container with dropdown -->
+                <div class="url-input-container field-group">
+                    <label for="url-select" data-i18n="linkumori_urlLabel"></label>
+                    <select id="url-select" name="urlSelect" class="url-select">
+                        <!-- Options will be populated dynamically -->
+                    </select>
+
+                    <div id="custom-url-container" style="display: none; margin-top: 10px;">
+                        <input type="text" id="custom-url-input" name="customUrlInput"
+                            data-i18n-placeholder="linkumori_customUrlPlaceholder" data-i18n-aria="linkumori_customUrlPlaceholder">
+                    </div>
+                </div>
+
+                <!-- NSFW container -->
+                <div class="nsfw-container field-group">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="is-nsfw" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span data-i18n="linkumori_nsfwLabel"></span>
+                    </label>
+                </div>
+
+                <div class="field-group">
+                    <label for="additional-info" data-i18n="linkumori_additionalInfoLabel"></label>
+                    <textarea id="additional-info" name="additionalInfo" rows="4"
+                        data-i18n-placeholder="linkumori_additionalInfoPlaceholder"></textarea>
+                </div>
+
+                <!-- Consent checkbox -->
+                <div class="consent-container">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="consent-checkbox" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span class="consent-text" data-i18n="linkumori_consentMessage"></span>
+                    </label>
+                </div>
+
+                <button type="button" id="report-issue-button" class="preferred" data-i18n="linkumori_reportOnGitHub"></button>
+            </div>
+
+            <div class="supportEntry" style="font-size: smaller;">
+                <details open>
+                    <summary data-i18n="linkumori_configInformation"></summary>
+                    <div class="config-share-options" id="config-share-options">
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="extension" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="linkumori_report_share_extension_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="settings" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="linkumori_report_share_settings_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="whitelist" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="linkumori_report_share_whitelist_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="customRules" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="linkumori_report_share_custom_rules_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="disabledRules" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="linkumori_report_share_disabled_rules_info"></span>
+                        </label>
+                    </div>
+                    <pre id="config-data" style="user-select: all;"></pre>
+                </details>
+            </div>
+        </main>
+    </section>
+
+
+
+
+
+
+    <script type="module" src="entries/report.js"></script>
+</body>
+
+</html>

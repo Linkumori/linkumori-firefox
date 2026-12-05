@@ -1,0 +1,1219 @@
+{
+  "providers": {},
+  "cases": [
+    {
+      "id": "public suffix unknown endings compare full hosts for third-party rules",
+      "dialect": "providerWebRequest",
+      "input": "https://a.host.internal/?track=x&keep=1",
+      "expectedOutput": "https://a.host.internal/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://b.host.internal/"
+      },
+      "providers": {
+        "demo": {
+          "domainPatterns": ["||a.host.internal^"],
+          "rules": ["$removeparam=track,third-party"]
+        }
+      }
+    },
+    {
+      "id": "public suffix private tenants stay third-party",
+      "dialect": "providerWebRequest",
+      "input": "https://alice.github.io/?track=x&keep=1",
+      "expectedOutput": "https://alice.github.io/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://bob.github.io/"
+      },
+      "providers": {
+        "demo": {
+          "domainPatterns": ["||alice.github.io^"],
+          "rules": ["$removeparam=track,third-party"]
+        }
+      }
+    },
+    {
+      "id": "public suffix wildcard exception keeps sibling subdomains first-party",
+      "dialect": "providerWebRequest",
+      "input": "https://a.city.kawasaki.jp/?track=x&keep=1",
+      "expectedOutput": "https://a.city.kawasaki.jp/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://b.city.kawasaki.jp/"
+      },
+      "providers": {
+        "demo": {
+          "domainPatterns": ["||a.city.kawasaki.jp^"],
+          "rules": ["$removeparam=track,first-party"]
+        }
+      }
+    },
+    {
+      "id": "query rewrite preserves an encoded ampersand in the parameter name",
+      "dialect": "provider",
+      "input": "https://example.com/?a%26b=old&keep=1",
+      "expectedOutput": "https://example.com/?keep=1&a%26b=new-old",
+      "providers": {
+        "demo": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "a&b",
+              "replacePattern": "new-§1§"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "removeparam rewrite preserves an encoded hash in the parameter name",
+      "dialect": "provider",
+      "input": "https://example.com/?x%23y=old&keep=1",
+      "expectedOutput": "https://example.com/?keep=1&x%23y=new-old",
+      "providers": {
+        "demo": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "$removeparam=/^x#y$/",
+              "replacePattern": "new-§1§"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empty query rewrite preserves an encoded equals in the parameter name",
+      "dialect": "provider",
+      "input": "https://example.com/?a%3Db=old&keep=1",
+      "expectedOutput": "https://example.com/?keep=1&a%3Db",
+      "providers": {
+        "demo": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "a=b",
+              "replacePattern": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "query rewrite retains the raw spelling of unrelated names",
+      "dialect": "provider",
+      "input": "https://example.com/?a+b=old&token=x",
+      "expectedOutput": "https://example.com/?a+b=old&token=new-x",
+      "providers": {
+        "demo": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "token",
+              "replacePattern": "new-§1§"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "network redirect stops at a whitelisted destination",
+      "dialect": "providerWebRequest",
+      "input": "https://go.example/?url=https%3A%2F%2Ftarget.example%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://target.example/?token=x&keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||target.example^"
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      },
+      "storage": {
+        "userWhitelist": [
+          "target.example"
+        ]
+      }
+    },
+    {
+      "id": "network redirect cannot block a whitelisted destination",
+      "dialect": "providerWebRequest",
+      "input": "https://go.example/?url=https%3A%2F%2Ftarget.example%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://target.example/?token=x&keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||target.example^"
+          ],
+          "block": true
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true,
+        "providerBlockingEnabled": true
+      },
+      "storage": {
+        "userWhitelist": [
+          "target.example"
+        ]
+      }
+    },
+    {
+      "id": "network redirect stops at a local destination",
+      "dialect": "providerWebRequest",
+      "input": "https://go.example/?url=https%3A%2F%2Flocalhost%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://localhost/?token=x&keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||localhost^"
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true,
+        "skipLocalNetwork": true
+      },
+      "storage": {}
+    },
+    {
+      "id": "network redirect cannot block a local destination",
+      "dialect": "providerWebRequest",
+      "input": "https://go.example/?url=https%3A%2F%2Flocalhost%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://localhost/?token=x&keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||localhost^"
+          ],
+          "block": true
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true,
+        "skipLocalNetwork": true,
+        "providerBlockingEnabled": true
+      },
+      "storage": {}
+    },
+    {
+      "id": "network redirect continues cleaning an unprotected destination",
+      "dialect": "providerWebRequest",
+      "input": "https://go.example/?url=https%3A%2F%2Ftarget.example%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://target.example/?keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||target.example^"
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      },
+      "storage": {}
+    },
+    {
+      "id": "manual rule tester continues to ignore the user whitelist",
+      "dialect": "provider",
+      "input": "https://go.example/?url=https%3A%2F%2Ftarget.example%2F%3Ftoken%3Dx%26keep%3D1",
+      "expectedOutput": "https://target.example/?keep=1",
+      "providers": {
+        "from": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            "url"
+          ]
+        },
+        "target": {
+          "domainPatterns": [
+            "||target.example^"
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      },
+      "storage": {
+        "userWhitelist": [
+          "target.example"
+        ]
+      }
+    },
+    {
+      "id": "history rule opt-in overrides the provider default",
+      "dialect": "provider",
+      "input": "https://example.com/?utm_source=x&other=y&keep=1",
+      "expectedOutput": "https://example.com/?other=y&keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "rules": [
+            {
+              "matchPattern": "utm_source",
+              "cleanHistory": true
+            },
+            "other"
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "history raw rule opt-in overrides the provider default",
+      "dialect": "provider",
+      "input": "https://example.com/tracking/path?token=x&keep=1",
+      "expectedOutput": "https://example.com/path?token=x&keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "rawRules": [
+            {
+              "matchPattern": "/tracking",
+              "cleanHistory": true
+            }
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "history removeparam rule opt-in overrides the provider default",
+      "dialect": "provider",
+      "input": "https://example.com/?token=x&other=y&keep=1",
+      "expectedOutput": "https://example.com/?other=y&keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "rules": [
+            {
+              "matchPattern": "$removeparam=token",
+              "cleanHistory": true
+            },
+            "other"
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "history field redirect opt-in overrides the provider default",
+      "dialect": "provider",
+      "input": "https://example.com/?url=https%3A%2F%2Ftarget.example%2F",
+      "expectedOutput": "https://target.example/",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "paramRedirects": [
+            {
+              "matchPattern": "url",
+              "cleanHistory": true
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "history regex redirect opt-in overrides the provider default",
+      "dialect": "provider",
+      "input": "https://example.com/?url=https%3A%2F%2Ftarget.example%2F",
+      "expectedOutput": "https://target.example/",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "redirections": [
+            {
+              "matchPattern": "[?]url=(.+)$",
+              "cleanHistory": true
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "history blocking provider retains its disabled default",
+      "dialect": "provider",
+      "input": "https://example.com/?keep=1",
+      "expectedOutput": "https://example.com/?keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "block": true
+        }
+      },
+      "preferences": {
+        "providerBlockingEnabled": true
+      }
+    },
+    {
+      "id": "history fixed redirect inherits the disabled provider default",
+      "dialect": "provider",
+      "input": "https://example.com/?keep=1",
+      "expectedOutput": "https://example.com/?keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "redirections": [
+            "||example.com^$redirect=https://target.example/"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "history rule opt-out overrides an enabled provider",
+      "dialect": "provider",
+      "input": "https://example.com/?token=x&other=y&keep=1",
+      "expectedOutput": "https://example.com/?token=x&keep=1",
+      "request": {
+        "type": "history"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": true,
+          "rules": [
+            {
+              "matchPattern": "token",
+              "cleanHistory": false
+            },
+            "other"
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "normal requests still clean with provider history disabled",
+      "dialect": "provider",
+      "input": "https://example.com/?token=x&keep=1",
+      "expectedOutput": "https://example.com/?keep=1",
+      "request": {
+        "type": "main_frame"
+      },
+      "providers": {
+        "history": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "cleanHistory": false,
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "base64UrlDecode reads base64url redirect targets with - or _ and no padding",
+      "dialect": "provider",
+      "input": "https://track.example/r/aHR0cHM6Ly9yZWFsLmV4YW1wbGUvcGFnZT94PTEmeT1-fn4",
+      "expectedOutput": "https://real.example/page?x=1&y=~~~",
+      "providers": {
+        "track": {
+          "domainPatterns": [
+            "||track.example^"
+          ],
+          "redirections": [
+            {
+              "id": "b64",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/r\\/([A-Za-z0-9_-]+)",
+              "preprocessors": [
+                {
+                  "type": "base64UrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "base64Decode cannot read a base64url target, so no redirect happens",
+      "dialect": "provider",
+      "input": "https://track.example/r/aHR0cHM6Ly9yZWFsLmV4YW1wbGUvcGFnZT94PTEmeT1-fn4",
+      "expectedOutput": "https://track.example/r/aHR0cHM6Ly9yZWFsLmV4YW1wbGUvcGFnZT94PTEmeT1-fn4",
+      "providers": {
+        "track": {
+          "domainPatterns": [
+            "||track.example^"
+          ],
+          "redirections": [
+            {
+              "id": "b64",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/r\\/([A-Za-z0-9_-]+)",
+              "preprocessors": [
+                {
+                  "type": "base64Decode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "formDecode runs as a step after base64UrlDecode: + becomes a space, %2B stays a plus",
+      "dialect": "provider",
+      "input": "https://track.example/r/aHR0cHMlM0ElMkYlMkZyZWFsLmV4YW1wbGUlMkYlM0ZxJTNEYSUyQmIlMjZyJTNEYytk",
+      "expectedOutput": "https://real.example/?q=a+b&r=c d",
+      "providers": {
+        "track": {
+          "domainPatterns": [
+            "||track.example^"
+          ],
+          "redirections": [
+            {
+              "id": "b64",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/r\\/([A-Za-z0-9_-]+)",
+              "preprocessors": [
+                {
+                  "type": "base64UrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                },
+                {
+                  "type": "formDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme completes a host/path redirect target",
+      "dialect": "provider",
+      "input": "https://go.example/?u=real.example%2Fpage%3Fa%3D1",
+      "expectedOutput": "https://real.example/page?a=1",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme completes a scheme-relative redirect target",
+      "dialect": "provider",
+      "input": "https://go.example/?u=%2F%2Freal.example%2Fpage",
+      "expectedOutput": "https://real.example/page",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme http completes a host with a port",
+      "dialect": "provider",
+      "input": "https://go.example/?u=real.example%3A8080%2Fpage",
+      "expectedOutput": "http://real.example:8080/page",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "http"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme keeps the escapes inside a completed target",
+      "dialect": "provider",
+      "input": "https://go.example/?u=real.example%2Fp%3Fnext%3Dhttps%253A%252F%252Fother.example%252F",
+      "expectedOutput": "https://real.example/p?next=https%3A%2F%2Fother.example%2F",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "without defaultScheme a host/path target is still refused",
+      "dialect": "provider",
+      "input": "https://go.example/?u=real.example%2Fpage",
+      "expectedOutput": "https://go.example/?u=real.example%2Fpage",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme does not turn a path into a redirect",
+      "dialect": "provider",
+      "input": "https://go.example/?u=%2Flocal%2Fpage",
+      "expectedOutput": "https://go.example/?u=%2Flocal%2Fpage",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme does not complete a target with its own scheme",
+      "dialect": "provider",
+      "input": "https://go.example/?u=javascript%3Aalert(1)",
+      "expectedOutput": "https://go.example/?u=javascript%3Aalert(1)",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "defaultScheme does not complete a bare word",
+      "dialect": "provider",
+      "input": "https://go.example/?u=localhost%2Fpage",
+      "expectedOutput": "https://go.example/?u=localhost%2Fpage",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u",
+              "defaultScheme": "https"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "a redirect target with a decoded control character is refused",
+      "dialect": "provider",
+      "input": "https://go.example/?u=https%3A%2F%2Freal%0A.example%2Fpage",
+      "expectedOutput": "https://go.example/?u=https%3A%2F%2Freal%0A.example%2Fpage",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "a decoded tab in a redirect target is refused too",
+      "dialect": "provider",
+      "input": "https://go.example/?u=https%3A%2F%2Freal.example%2Fpa%09ge",
+      "expectedOutput": "https://go.example/?u=https%3A%2F%2Freal.example%2Fpa%09ge",
+      "providers": {
+        "go": {
+          "domainPatterns": [
+            "||go.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "u",
+              "matchPattern": "u"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "sixteen preprocessors are allowed",
+      "dialect": "provider",
+      "input": "https://many.example/?v=1",
+      "expectedOutput": "https://many.example/?v=x1",
+      "providers": {
+        "many": {
+          "domainPatterns": [
+            "||many.example^"
+          ],
+          "rules": [
+            {
+              "id": "r",
+              "matchPattern": "v",
+              "replacePattern": "x§1§",
+              "preprocessors": [
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "seventeen preprocessors make the rule invalid",
+      "dialect": "provider",
+      "input": "https://many.example/?v=1",
+      "expectedOutput": "https://many.example/?v=1",
+      "providers": {
+        "many": {
+          "domainPatterns": [
+            "||many.example^"
+          ],
+          "rules": [
+            {
+              "id": "r",
+              "matchPattern": "v",
+              "replacePattern": "x§1§",
+              "preprocessors": [
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                },
+                {
+                  "type": "urlDecode",
+                  "inputs": "all"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {}
+    },
+    {
+      "id": "redirections: a base64url target without a scheme is decoded and completed",
+      "dialect": "provider",
+      "input": "https://track.example/r/cmVhbC5leGFtcGxlL3BhZ2U_eD0xJnk9fn5-",
+      "expectedOutput": "https://real.example/page?x=1&y=~~~",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "id": "b64",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/r\\/([A-Za-z0-9_-]+)",
+              "flags": "",
+              "preprocessors": [
+                {
+                  "type": "base64UrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ],
+              "replacePattern": "§1§",
+              "defaultScheme": "https",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirections: with decodeTarget false the target is used as assembled, so its escapes stay",
+      "dialect": "provider",
+      "input": "https://track.example/k?u=https://real.example/?a%3Db",
+      "expectedOutput": "https://real.example/?a%3Db",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "id": "keep",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)",
+              "flags": "",
+              "replacePattern": "§1§",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirections: the same capture is form-decoded once",
+      "dialect": "provider",
+      "input": "https://track.example/k?u=https://real.example/?a%3Db",
+      "expectedOutput": "https://real.example/?a=b",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)"
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirections: flags \"\" makes matching case-sensitive",
+      "dialect": "provider",
+      "input": "https://track.example/K?u=https://real.example/",
+      "expectedOutput": "https://track.example/K?u=https://real.example/",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "id": "keep",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)",
+              "flags": "",
+              "replacePattern": "§1§",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirections: flags \"i\" matches any case",
+      "dialect": "provider",
+      "input": "https://track.example/K?u=https://real.example/",
+      "expectedOutput": "https://real.example/",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "id": "keep",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)",
+              "flags": "i",
+              "replacePattern": "§1§",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirections: formDecode then replacePattern builds the target",
+      "dialect": "provider",
+      "input": "https://track.example/f?to=real.example%2Fsearch&q=a+b",
+      "expectedOutput": "https://real.example/search?q=a b",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "id": "form",
+              "matchPattern": "^https?:\\/\\/track\\.example\\/f\\?to=([^&]+)&q=([^&]+)",
+              "flags": "",
+              "preprocessors": [
+                {
+                  "type": "formDecode"
+                }
+              ],
+              "replacePattern": "§1§?q=§2§",
+              "defaultScheme": "https",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "decodeTarget false on a redirections object keeps escapes",
+      "dialect": "provider",
+      "input": "https://track.example/k?u=https://real.example/?a%3Db",
+      "expectedOutput": "https://real.example/?a%3Db",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "matchPattern": "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)",
+              "decodeTarget": false
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "flags \"\" on a redirections object is case-sensitive",
+      "dialect": "provider",
+      "input": "https://track.example/K?u=https://real.example/",
+      "expectedOutput": "https://track.example/K?u=https://real.example/",
+      "providers": {
+        "track": {
+          "regexPattern": "^https?:\\/\\/track\\.example",
+          "redirections": [
+            {
+              "matchPattern": "^https?:\\/\\/track\\.example\\/k\\?u=(https[^&]+)",
+              "flags": ""
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "redirectionEnabled": true
+      }
+    }
+  ]
+}

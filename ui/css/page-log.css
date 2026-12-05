@@ -1,0 +1,912 @@
+/*
+ * Linkumori shared UI stylesheet.
+ * Copyright (c) 2026 Subham Mahesh
+ * SPDX-License-Identifier: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0
+ *
+ * Licensed under The 21st Century Liberation License, Version 1.0 (the
+ * "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+ * and distribute this work, with or without changes, only in compliance
+ * with the License. You may obtain a copy of the License in the license
+ * file accompanying this work.
+ * Unless required by applicable law or agreed to in writing, this work
+ * is distributed under the License on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+ * the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The "MPL-2.0 Grant" Contributor Variation is set out in
+ * CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+ * If You use this work under the License alone, without this
+ * Contributor Variation and its MPL-2.0 grant, remove these two reference
+ * lines and this instruction. Also remove 'with Contributor Variations
+ * "MPL-2.0 Grant"' above and change any SPDX line to match.
+ */
+
+/* ============================================================
+           FONT
+        ============================================================ */
+
+
+
+/* ============================================================
+           THEMES  (canonical from log.html — full pagination vars)
+        ============================================================ */
+
+        /* Midnight (default dark) */
+        :root[data-theme="midnight"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-quaternary: #475569;
+            --button-primary: #2563eb;
+            --button-hover: #3b82f6;
+            --button-danger: #dc2626;
+            --button-danger-hover: #ef4444;
+            --button-success: #16a34a;
+            --button-success-hover: #22c55e;
+            --logo-bg: #ffffff;
+            --logo-accent: #2563eb;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.25);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --input-focus: #3b82f6;
+            --toggle-bg: rgba(255, 255, 255, 0.2);
+            --toggle-active: #2563eb;
+        }
+
+        /* Light */
+        :root[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #e2e8f0;
+            --bg-quaternary: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --input-border: rgba(0, 0, 0, 0.1);
+            --button-primary: #2563eb;
+            --button-hover: #1e40af;
+            --button-danger: #dc2626;
+            --button-danger-hover: #b91c1c;
+            --button-success: #16a34a;
+            --button-success-hover: #15803d;
+            --input-focus: #1e3a8a;
+            --logo-bg: #2563eb;
+            --logo-accent: #f1f5f9;
+            --toggle-bg: #cbd5e1;
+            --toggle-active: #2563eb;
+        }
+
+        /* Ice Cold */
+        :root[data-theme="icecold"] {
+            --bg-primary: #e5eaf5;
+            --bg-secondary: #f3f7fd;
+            --bg-tertiary: #d7e8f6;
+            --bg-quaternary: #a0d2eb;
+            --button-primary: #8458b3;
+            --button-hover: #a28089;
+            --button-danger: #8458b3;
+            --button-danger-hover: #a28089;
+            --button-success: #8458b3;
+            --button-success-hover: #a28089;
+            --logo-bg: #ffffff;
+            --logo-accent: #8458b3;
+            --text-primary: #1f2937;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --border-color: rgba(148, 163, 184, 0.35);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --input-bg: #ffffff;
+            --input-border: rgba(148, 163, 184, 0.45);
+            --input-focus: #8458b3;
+            --toggle-bg: rgba(132, 88, 179, 0.2);
+            --toggle-active: #8458b3;
+        }
+
+        /* Zen Grey */
+        :root[data-theme="dark"] {
+            --bg-primary: #0f111a;
+            --bg-secondary: #161a24;
+            --bg-tertiary: #232838;
+            --bg-quaternary: #2f3648;
+            --button-primary: #2f3648;
+            --button-hover: #232838;
+            --button-danger: #dc2626;
+            --button-danger-hover: #ef4444;
+            --button-success: #2f3648;
+            --button-success-hover: #232838;
+            --logo-bg: #ffffff;
+            --logo-accent: #2f3648;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --shadow-color: rgba(0, 0, 0, 0.35);
+            --input-bg: rgba(255, 255, 255, 0.06);
+            --input-border: rgba(255, 255, 255, 0.14);
+            --input-focus: #8ab4e6;
+            --toggle-bg: rgba(47, 54, 72, 0.45);
+            --toggle-active: #2f3648;
+        }
+
+        /* Sunset Orange */
+        :root[data-theme="sunset"] {
+            --bg-primary: #f5f3f0;
+            --bg-secondary: #fffdfb;
+            --bg-tertiary: #fff6f2;
+            --bg-quaternary: #f76f53;
+            --button-primary: #f76f53;
+            --button-hover: #c85a3e;
+            --button-danger: #dc2626;
+            --button-danger-hover: #ef4444;
+            --button-success: #f76f53;
+            --button-success-hover: #c85a3e;
+            --logo-bg: #ffffff;
+            --logo-accent: #f76f53;
+            --text-primary: #1a1a1a;
+            --text-secondary: #565656;
+            --text-muted: #565656;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --input-bg: rgba(0, 0, 0, 0.04);
+            --input-border: rgba(0, 0, 0, 0.15);
+            --input-focus: #f76f53;
+            --toggle-bg: rgba(0, 0, 0, 0.06);
+            --toggle-active: #f76f53;
+        }
+
+        /* ============================================================
+           BASE RESET & GLOBAL
+        ============================================================ */
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        body {
+            margin: 0;
+            font-family: "MFB Oldstyle";
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        /* ============================================================
+           HEADER  (from log.html)
+        ============================================================ */
+        .header {
+            background: var(--bg-secondary);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            min-height: 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .header h1 {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin: 0;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .version-badge {
+            background: var(--button-primary);
+            color: #ffffff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 500;
+            align-self: flex-start;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================================
+           LOGGING DISABLED BANNER  (from logger.html — global position)
+        ============================================================ */
+        #logging-banner {
+            display: none;
+            padding: 7px 20px;
+            background: rgba(245, 158, 11, 0.12);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+            color: #b45309;
+            font-size: 12px;
+            text-align: center;
+        }
+        #logging-banner.visible { display: block; }
+
+        /* ============================================================
+           PAGE CONTAINER
+        ============================================================ */
+        .container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 20px 24px;
+        }
+
+        /* ============================================================
+           BUTTONS  (log.html canonical — larger, shimmer effect)
+        ============================================================ */
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: "MFB Oldstyle";
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 38px;
+            position: relative;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover:before { left: 100%; }
+        .btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
+        .btn:active { transform: translateY(0); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 16px;
+            color: currentColor;
+        }
+        .icon-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: currentColor;
+        }
+
+        .btn-primary { background: var(--button-primary); color: #ffffff; }
+        .btn-primary:hover { background: var(--button-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+
+        .btn-success { background: var(--button-success); color: #ffffff; }
+        .btn-success:hover { background: var(--button-success-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(22,163,74,0.3); }
+
+        .btn-danger { background: var(--button-danger); color: #ffffff; }
+        .btn-danger:hover { background: var(--button-danger-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(220,38,38,0.3); }
+
+        /* btn-secondary — used by the logs view (auto-scroll, logging off) */
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { background: var(--bg-quaternary); transform: translateY(-1px); }
+        .btn-secondary.active { background: var(--button-primary); color: #ffffff; border-color: var(--button-primary); }
+
+        /* file upload wrapper (Logs view → Import) */
+        .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; }
+        .file-input-wrapper input[type=file] { position: absolute; left: -9999px; opacity: 0; }
+
+        /* ============================================================
+           VIEW NAVIGATION  (log.html style — now 3 tabs)
+        ============================================================ */
+        .view-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .view-nav-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: "MFB Oldstyle";
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .view-nav-btn:hover { background: var(--bg-quaternary); }
+        .view-nav-btn.active {
+            background: var(--button-primary);
+            border-color: var(--button-primary);
+            color: #ffffff;
+        }
+
+        /* View panels */
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+
+        /* ============================================================
+           DASHBOARD VIEW STYLES  (from log.html — unchanged)
+        ============================================================ */
+        .stats-dashboard { margin-bottom: 20px; }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stats-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .stats-label { color: var(--text-muted); font-size: 12px; }
+        .stats-value { color: var(--text-primary); font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+        .stats-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .chart-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .chart-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; margin-bottom: 10px;
+        }
+        .chart-title { margin: 0; color: var(--text-primary); font-size: 14px; }
+
+        .chart-controls { display: flex; gap: 8px; align-items: center; }
+        .chart-controls label { color: var(--text-secondary); font-size: 12px; }
+
+        .chart-select {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-family: "MFB Oldstyle";
+            font-size: 12px;
+        }
+        .chart-reload-btn { padding: 6px 10px; font-size: 12px; line-height: 1; }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%; height: 280px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .chart-canvas { width: 100%; height: 100%; display: block; }
+        .chart-wrap.is-empty .chart-canvas { opacity: 0.5; }
+
+        .chart-empty {
+            position: absolute; inset: 0;
+            display: none; align-items: center; justify-content: center;
+            text-align: center; padding: 0 12px;
+            color: var(--text-muted); font-size: 13px;
+            font-family: "MFB Oldstyle"; letter-spacing: 0.2px;
+            pointer-events: none; z-index: 1;
+        }
+        .chart-wrap.is-empty .chart-empty { display: flex; }
+
+        .chart-tooltip {
+            position: absolute; pointer-events: none;
+            background: var(--bg-tertiary); color: var(--text-primary);
+            border: 1px solid var(--border-color); border-radius: 6px;
+            padding: 6px 8px; font-size: 12px; line-height: 1.2;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            white-space: nowrap; opacity: 0;
+            transform: translate(-50%, -120%);
+            transition: opacity 0.12s ease; z-index: 2;
+        }
+
+        .stats-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            padding: 12px;
+        }
+        .stats-panel h3 { margin: 0 0 8px 0; font-size: 14px; color: var(--text-primary); }
+
+        .stats-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .stats-mini-table th,
+        .stats-mini-table td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 6px 4px; text-align: left; color: var(--text-primary);
+        }
+        .stats-mini-table th { color: var(--text-secondary); font-weight: 600; }
+
+        /* ============================================================
+           SHARED TABLE / BUTTON / CONTAINER STYLES
+           Used identically by both the Logs tab and the Live Logger tab.
+        ============================================================ */
+        .table-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .button-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .table-responsive {
+            border-radius: 6px;
+            overflow-x: auto;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 0;
+            width: 100%;
+        }
+        .table-responsive td {
+            word-break: break-all;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        /* Log table — shared by Logs tab and Live Logger tab */
+        .log-table {
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            border: none;
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+        .log-table thead th {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 14px 12px;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+        .log-table thead th.sortable { cursor: pointer; user-select: none; }
+        .log-table thead th.sortable:hover { background: var(--bg-quaternary); }
+
+        .log-table tbody td {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 10px;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-size: 13px;
+            line-height: 1.4;
+            vertical-align: top;
+            min-width: 80px;
+        }
+        .log-table tbody tr:hover td { background: var(--bg-tertiary); }
+        .log-table tbody tr.selected td {
+            background: var(--bg-tertiary);
+            outline: 1px solid var(--button-primary);
+        }
+
+        /* Table controls (search + length) */
+        .table-controls {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+        .table-controls .length-control,
+        .table-controls .search-control { display: flex; align-items: center; gap: 8px; }
+        .table-controls label {
+            color: var(--text-primary);
+            font-family: "MFB Oldstyle";
+            font-size: 13px; font-weight: 500; white-space: nowrap;
+        }
+        .table-controls input,
+        .table-controls select {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-family: "MFB Oldstyle";
+            font-size: 13px;
+        }
+        .search-control input { min-width: 200px; }
+        .length-control select { padding: 6px 8px; min-width: 80px; }
+        .table-controls input:focus, .table-controls select:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Pagination */
+        .pagination-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        /* ============================================================
+           LIVE LOGGER — unique additions only
+           Everything else (table, controls, container) is inherited
+           from the shared rules above.
+        ============================================================ */
+
+        /* Live dot */
+        #live-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            flex-shrink: 0;
+            box-shadow: 0 0 6px #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+        #live-dot.paused       { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: none; }
+        #live-dot.disconnected { background: #ef4444; box-shadow: 0 0 6px #ef4444; animation: none; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.4; }
+        }
+
+        /* Let #log-scroll-container be the sole scroll manager;
+           disable the outer .table-responsive overflow so they don't fight */
+        #logger-view .table-responsive {
+            overflow: visible;
+        }
+
+        /* Scrollable live-log area */
+        #log-scroll-container {
+            max-height: calc(100vh - 420px);
+            min-height: 240px;
+            overflow-x: auto;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-muted) transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+        /* ── Logger table: content-driven column sizing ────────────
+           table-layout: auto + width: 100% lets the browser distribute
+           space. We then force compact columns to shrink to their
+           content (white-space: nowrap; width: 1%) and let the URL
+           column absorb the rest.
+        ─────────────────────────────────────────────────────────── */
+        #logger-view .log-table {
+            table-layout: auto;
+            width: 100%;
+            min-width: 640px; /* enables horizontal scroll on small viewports */
+        }
+
+        /* Tighter row style for a live feed */
+        #logger-view .log-table thead th {
+            padding: 9px 10px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        #logger-view .log-table tbody td {
+            padding: 6px 10px;
+            font-size: 12px;
+            min-width: 0;        /* remove the shared 80px floor */
+            vertical-align: middle;
+            word-break: normal;  /* don't force-break inside compact cells */
+            white-space: nowrap; /* default: cells stay on one line */
+        }
+
+        /* col 1 — Time: shrink to content */
+        #logger-view .log-table th:nth-child(1),
+        #logger-view .log-table td:nth-child(1) { width: 1%; }
+
+        /* col 2 — Action (badge): shrink to content */
+        #logger-view .log-table th:nth-child(2),
+        #logger-view .log-table td:nth-child(2) { width: 1%; }
+
+        /* col 3 — Rule: shrink to content */
+        #logger-view .log-table th:nth-child(3),
+        #logger-view .log-table td:nth-child(3) { width: 1%; }
+
+        /* col 3 — Rule: shrink to content, truncate if very long */
+        #logger-view .log-table th:nth-child(3),
+        #logger-view .log-table td:nth-child(3) {
+            width: 1%;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* col 4 — Provider: fixed cap, truncate with ellipsis */
+        #logger-view .log-table th:nth-child(4),
+        #logger-view .log-table td:nth-child(4) {
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* col 5 — Pattern: monospace, fixed cap, truncate */
+        #logger-view .log-table th:nth-child(5),
+        #logger-view .log-table td:nth-child(5) {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* col 6 — Type: shrink to content */
+        #logger-view .log-table th:nth-child(6),
+        #logger-view .log-table td:nth-child(6) { width: 1%; }
+
+        /* col 7 — Method: shrink to content */
+        #logger-view .log-table th:nth-child(7),
+        #logger-view .log-table td:nth-child(7) { width: 1%; }
+
+        /* col 8 — URL: takes all remaining space, shows full URL */
+        #logger-view .log-table th:nth-child(8),
+        #logger-view .log-table td:nth-child(8) {
+            width: auto;
+            min-width: 200px;
+            white-space: normal;
+            word-break: break-all;
+            overflow-wrap: break-word;
+        }
+
+        /* Status bar — right-aligned entry count inside .table-controls */
+        #status-bar {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Action colour strips on first cell */
+        tr.action-blocked    td:first-child { border-left: 3px solid #ef4444; }
+        tr.action-allowed    td:first-child { border-left: 3px solid #22c55e; }
+        tr.action-redirected td:first-child { border-left: 3px solid #3b82f6; }
+        tr.action-modified   td:first-child { border-left: 3px solid #f59e0b; }
+        tr.action-info       td:first-child { border-left: 3px solid #94a3b8; }
+
+        /* Action badges */
+        .badge {
+            display: inline-block; padding: 2px 6px; border-radius: 4px;
+            font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .badge-blocked    { background: rgba(239,68,68,0.15);   color: #ef4444; }
+        .badge-allowed    { background: rgba(34,197,94,0.15);   color: #22c55e; }
+        .badge-redirected { background: rgba(59,130,246,0.15);  color: #3b82f6; }
+        .badge-modified   { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+        .badge-info       { background: rgba(148,163,184,0.15); color: #94a3b8; }
+
+        /* Time cell */
+        .cell-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        /* Pattern cell — monospace, muted */
+        .cell-pattern { color: var(--text-muted); font-family: monospace; font-size: 11px; }
+
+        /* Empty state (shown when no live entries) */
+        #empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 10px; padding: 48px 24px;
+            color: var(--text-muted); font-size: 13px;
+        }
+        #empty-state.visible { display: flex; }
+        #empty-state svg { opacity: 0.3; }
+
+        /* Detail panel — row-click expand below the table */
+        #detail-panel {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            margin-top: 16px;
+            max-height: 60vh;
+            overflow-y: auto;
+            display: none;
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-muted) transparent;
+        }
+        #detail-panel.open { display: block; }
+
+        #detail-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 8px 14px 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        #detail-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+        #detail-close {
+            cursor: pointer; color: var(--text-muted);
+            background: none; border: none; padding: 2px; line-height: 1;
+            font-family: inherit; width: 24px; height: 24px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        #detail-close:hover { color: var(--text-primary); }
+
+        #detail-panel-inner {
+            padding: 10px 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+        }
+        .detail-field { display: flex; flex-direction: column; gap: 2px; }
+        .detail-label {
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--text-muted);
+        }
+        .detail-value {
+            font-size: 12px; color: var(--text-primary);
+            word-break: break-all; font-family: monospace;
+        }
+        .detail-value.url-before { color: #ef4444; }
+        .detail-value.url-after  { color: #22c55e; }
+        .detail-value.url-same   { color: var(--text-secondary); }
+
+        /* Live logger: rule actions and grouped view */
+        #detail-actions {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+            padding: 0 14px 12px;
+        }
+        #detail-actions:empty { display: none; }
+        #detail-actions .btn { padding: 6px 12px; font-size: 12px; }
+        .detail-rule-state { font-size: 12px; color: var(--text-secondary); }
+        .detail-rule-state.state-off { color: #ef4444; font-weight: 600; }
+        .detail-wide { grid-column: 1 / -1; }
+        .detail-changes { margin: 0; padding-left: 18px; }
+        .detail-changes li { margin-bottom: 4px; }
+        .detail-changes .url-before { color: #ef4444; }
+        .detail-changes .url-after  { color: #22c55e; }
+        .detail-changes .url-same   { color: var(--text-secondary); }
+        .cell-hits { font-variant-numeric: tabular-nums; font-weight: 600; }
+        #logger-toolbar-status { font-size: 12px; color: var(--text-muted); }
+        #logger-view .button-controls { flex-wrap: wrap; }
+
+        /* ============================================================
+           LOADING OVERLAY  (from log.html)
+        ============================================================ */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .loading-overlay.show { opacity: 1; visibility: visible; }
+        .loading-spinner {
+            width: 40px; height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--button-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Error toast */
+        .error-message {
+            position: fixed; top: 20px; right: 20px;
+            background: var(--button-danger); color: white;
+            padding: 12px 20px; border-radius: 6px;
+            z-index: 1000; box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+            max-width: 300px; word-wrap: break-word;
+        }
+        @keyframes slideIn  { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOut { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 768px) {
+            .container { padding: 16px 8px; }
+            .header { padding: 10px 16px; min-height: 50px; }
+            .header h1 { font-size: 14px; }
+            .version-badge { font-size: 9px; padding: 2px 5px; }
+            .logo { width: 20px; height: 20px; }
+
+            .button-controls { padding: 12px; gap: 8px; }
+            .btn { font-size: 11px; padding: 8px 12px; min-height: auto; }
+
+            .table-container { padding: 8px; }
+            .table-responsive { overflow-x: visible; border-radius: 4px; }
+            .log-table { min-width: unset; width: 100%; table-layout: fixed; }
+            .log-table thead th { font-size: 11px; padding: 8px 4px; white-space: normal; word-wrap: break-word; line-height: 1.2; }
+            .log-table tbody td { font-size: 11px; padding: 8px 4px; white-space: normal; line-height: 1.3; }
+
+            .table-controls { flex-direction: column; align-items: stretch; gap: 12px; }
+            .table-controls .search-control, .table-controls .length-control { justify-content: space-between; }
+            .search-control input { min-width: unset; flex-grow: 1; }
+            .pagination-footer { flex-direction: column; gap: 12px; padding-top: 12px; }
+
+            #log-scroll-container { max-height: calc(100vh - 480px); }
+            #detail-panel-inner { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 12px 4px; }
+            .button-controls { padding: 8px; }
+            .btn { font-size: 10px; padding: 6px 8px; }
+            .table-container { padding: 4px; }
+            .log-table thead th { font-size: 10px; padding: 6px 2px; }
+            .log-table tbody td { font-size: 10px; padding: 6px 2px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+        @media (prefers-contrast: more) {
+            :root { --border-color: rgba(255,255,255,0.4); }
+            :root[data-theme="light"] { --border-color: rgba(0,0,0,0.4); }
+        }

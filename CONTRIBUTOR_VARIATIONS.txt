@@ -1,0 +1,74 @@
+CONTRIBUTOR VARIATIONS
+======================
+
+Name: MPL-2.0 Grant
+Contributor: Subham Mahesh
+
+Applies to: Subham Mahesh's own material in Linkumori whose file notice
+or attribution in NOTICE.txt names "MPL-2.0 Grant", including the source
+code, styles, rules, locale files and icons.
+
+For each covered file or item, "this work" means that material. The
+"accompanying license notice" means the license notice in that file's
+header or its applicable entry in NOTICE.txt.
+
+The Contributor applies the following Contributor Variation(s), named
+"MPL-2.0 Grant", to this work under Section 9 of The 21st Century
+Liberation License:
+(1) Amendment: As Section 1(b)(vii)(B) allows, this License, for this
+    work, also grants a license under the Mozilla Public License,
+    Version 2.0, with the following notice:
+      This Source Code Form is subject to the terms of the Mozilla
+      Public License, v. 2.0. If a copy of the MPL was not distributed
+      with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    When You choose to use this work under the Mozilla Public
+    License, Version 2.0 only, that license alone governs Your use
+    and distribution of this work. You need not comply with The 21st
+    Century Liberation License or these Contributor Variations, or
+    provide a copy of either. You may omit CONTRIBUTOR_VARIATIONS.txt
+    and the text of The 21st Century Liberation License from copies
+    distributed under MPL-2.0 only. You must still comply with the
+    Mozilla Public License, Version 2.0, including its notice
+    requirements.
+
+(2) Amendment: Section 3(b)(ii) applies to this work with the
+    following added: "To use this work under the Mozilla Public
+    License, Version 2.0 only, You may replace the accompanying
+    license notice, other than the copyright line, with the MPL notice
+    quoted in (1). You may also remove the references to these
+    Contributor Variations and omit this document and the text of The
+    21st Century Liberation License, as (1) permits. To use this work
+    under the License alone, You may remove the words 'with Contributor
+    Variations "MPL-2.0 Grant"' from the accompanying license notice,
+    remove the references to these Contributor Variations and the
+    related removal instruction, and omit these Contributor Variations
+    for that work. In either case, change any SPDX line to match."
+
+(3) Amendment: Section 3(c) applies to this work with the
+    following added: "For material covered by these Contributor
+    Variations, You may correct factual inaccuracies and make the
+    following changes in the applicable NOTICE or NOTICE.txt file
+    ('this NOTICE file'):
+
+    If a copy You distribute does not include a file or other material that
+    a notice below applies to, You may remove from that copy of this NOTICE
+    file the notice for that material, or the parts of a notice that relate
+    only to it (such as its entry in a list of files, its description, or
+    its modification record).
+
+    You may also update the licensing statements in this NOTICE file
+    to reflect either license choice described in (1) and (2). If You
+    choose the License alone, You may remove references to
+    these Contributor Variations, their MPL-2.0 grant, and the related
+    removal instructions, and state that the material is licensed
+    under the License alone. If You choose the Mozilla Public
+    License, Version 2.0 only, You may replace the relevant licensing
+    statements with the MPL notice quoted in (1) and remove references
+    to this License, these Contributor Variations, and the related
+    removal instructions. In either case, change any SPDX identifier
+    for the affected material to match.
+
+    Except for the omissions and edits permitted above, keep every notice,
+    and every part of a notice, that pertains to material the copy
+    includes."

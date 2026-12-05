@@ -1,0 +1,3335 @@
+LINKUMORI
+=========
+Copyright and Attribution Documentation
+=======================================
+
+This document lists the copyright holders and licences of every component in
+Linkumori, with the full text of each licence.
+
+------------------------------------------------------------------------
+
+Table of Contents
+=================
+
+1. First-Party Components
+   - 1.1 Background Scripts
+   - 1.2 Content Scripts
+   - 1.3 Shared Modules
+   - 1.4 Extension Pages
+   - 1.5 Shared UI Icon Registry
+   - 1.6 Styles
+   - 1.7 Extension Icons
+   - 1.8 Data Files
+   - 1.9 Build Tools, Rules Editor and Tests
+   - 1.10 Copyright and License
+2. Rules and Localization
+   - 2.1 Built-in Rules (Linkumori-Rulesets)
+   - 2.2 Localization
+3. Third-Party Components
+   - 3.1 Unmodified Third-Party Components
+4. Font Components
+5. Important Notice
+6. Build Instructions
+
+------------------------------------------------------------------------
+
+1. First-Party Components
+=========================
+
+Everything in this section is written by Subham Mahesh and contains no
+third-party code.
+
+1.1 Background Scripts
+----------------------
+
+All files in src/background/:
+
+linkumori_actions.js, linkumori_activity_log.js,
+linkumori_cleaning_cycles.js, linkumori_consent_gate.js,
+linkumori_content_script_manager.js, linkumori_engine.js,
+linkumori_extra_protections.js, linkumori_message_router.js,
+linkumori_provider.js, linkumori_provider_cleaner.js,
+linkumori_provider_registry.js, linkumori_public_suffix.js,
+linkumori_request_context.js, linkumori_rule_activation.js,
+linkumori_rule_pipeline.js, linkumori_rule_sources.js,
+linkumori_runtime.js,
+linkumori_settings_store.js, linkumori_startup.js,
+linkumori_storage_state.js, linkumori_tab_recorder.js,
+linkumori_troubleshooter.js, linkumori_url_facts.js,
+linkumori_url_matcher.js, linkumori_url_patterns.js,
+linkumori_whitelist.js
+
+1.2 Content Scripts
+-------------------
+
+All files in src/content/:
+
+File                               Purpose
+--------------------------------   -----------------------------
+linkumori_search_link_cleaner.js   Search result link fix
+linkumori_google_link_fix.js       Google search result link fix
+linkumori_yandex_link_fix.js       Yandex search result link fix
+linkumori_page_copy.js             Clean link copying on pages
+
+1.3 Shared Modules
+------------------
+
+All files in src/shared/:
+
+IP-Ranger.js, light-punycode.js, linkumori-i18n.js,
+linkumori_cln.js, linkumori_consent_config.js, linkumori_consent_state.js,
+linkumori_lz4_block.js, linkumori_privacy_policy_map.js,
+linkumori_regex_sample.js, linkumori_removeparam.js, linkumori_rule_defaults.js,
+linkumori_rule_ids.js, linkumori_rule_patches.js,
+linkumori_rule_pins.js, linkumori_rule_sets.js
+
+IP-Ranger.js, light-punycode.js, linkumori_lz4_block.js and
+linkumori_regex_sample.js are
+independent first-party implementations; they are not copies of third-party
+libraries.
+
+1.4 Extension Pages
+-------------------
+
+Page                  HTML                              Entry module                            Page scripts
+-------------------   -------------------------------   -------------------------------------   -----------------------------------------------------------------------------------------------------------------
+Popup                 ui/html/popup.html                ui/html/entries/popup.js                src/pages/linkumori_popup.js, src/pages/linkumori_popup_whitelist.js, src/pages/linkumori_popup_troubleshooter.js
+Settings              ui/html/settings.html             ui/html/entries/settings.js             src/pages/linkumori_settings.js, src/pages/linkumori-color-picker.js
+Custom Rules Editor   ui/html/custom-rules.html         ui/html/entries/custom-rules.js         src/pages/custom-rules/*.js
+Audit                 ui/html/audit.html                ui/html/entries/audit.js                src/pages/linkumori_audit.js
+Log                   ui/html/log.html                  ui/html/entries/log.js                  src/pages/linkumori_log.js
+Cleaning Tool         ui/html/cleaning-tool.html        ui/html/entries/cleaning-tool.js        src/pages/linkumori_cleaning_tool.js
+Report                ui/html/report.html               ui/html/entries/report.js               src/pages/linkumori_report.js
+Legal                 ui/html/legal.html                ui/html/entries/legal.js                src/pages/linkumori_about.js, src/pages/linkumori-markdown.js
+Guide                 ui/html/guide.html                ui/html/entries/guide.js                ui/html/guide.js
+Regression            ui/html/regression.html           ui/html/entries/regression.js           src/pages/linkumori_regression_page.js
+Site Blocked Alert    ui/html/site-blocked-alert.html   ui/html/entries/site-blocked-alert.js   src/pages/linkumori_site_blocked_alert.js
+
+Shared page code used across these pages:
+
+- src/pages/linkumori_page_core.js — accessibility controls, version labels
+  and accessibility preference sync.
+- src/pages/linkumori_page_utils.js — translation fallback, localized number
+  formatting and digits, HTML escaping.
+- src/pages/linkumori_background_client.js — messaging with the background.
+- src/pages/linkumori_modal_dialog.js — shared modal dialogs.
+- src/pages/linkumori_ui_icons.js — the shared icon registry (see 1.5).
+- src/pages/theme_bootstrap.js, src/pages/theme_favicon.js — theme
+  selection and themed favicons.
+
+The Custom Rules Editor (src/pages/custom-rules/) is split into modules for
+provider import and export, provider lists and editing, rule sets, rule IDs,
+disabled rules, whitelist, linting, run-order simulation and the rule test lab.
+
+The Legal page shows the add-on's own documents: License.txt as plain text,
+and privacy.md rendered from Markdown.
+
+1.5 Shared UI Icon Registry
+---------------------------
+
+File: src/pages/linkumori_ui_icons.js
+
+The registry renders named SVG icons for HTML placeholders and JavaScript
+controllers: the theme toggle, popup tools, settings, custom rules, audit,
+log, report, rules editor, logger and accessibility controls.
+
+Every icon is original artwork drawn from scratch by Subham Mahesh for
+Linkumori. No third-party icon set, including Google Material Icons, is used,
+so the icons are covered by MPL-2.0 like the rest of the file and carry no
+third-party attribution.
+
+1.6 Styles
+----------
+
+All files in ui/css/:
+
+linkumori-color-picker.css, linkumori-fonts.css, page-audit.css,
+page-cleaning-tool.css, page-custom-rules.css, page-guide.css,
+page-legal.css, page-log.css, page-popup.css, page-regression.css,
+page-report.css, page-settings.css, settings.css,
+site-blocked-alert.css, wcag-aa.css
+
+Page styles live in ui/css/page-*.css, fonts are declared in
+ui/css/linkumori-fonts.css, and page-wide accessibility modes are in
+ui/css/wcag-aa.css.
+
+1.7 Extension Icons
+-------------------
+
+SVG sources:
+ui/img/linkumori_icons.svg, ui/img/linkumori_icon_disabled.svg,
+ui/img/linkumori_icon_theme_dark.svg, ui/img/linkumori_icon_theme_light.svg,
+ui/img/linkumori_icon_theme_icecold.svg,
+ui/img/linkumori_icon_theme_midnight.svg,
+ui/img/linkumori_icon_theme_sunset.svg, ui/img/ui/confirm-lock.svg
+
+PNG icons (generated from the SVG sources and committed to the repository):
+
+- From ui/img/linkumori_icons.svg: icon16.png, icon19.png, icon20.png,
+  icon24.png, icon30.png, icon32.png, icon38.png, icon48.png,
+  icon64.png, icon96.png, icon128.png
+- From ui/img/linkumori_icon_disabled.svg: icon128_gray.png
+
+Notice: the "Linkumori icons" notice in NOTICE.txt records the SVG
+modification history and the PNG generation date.
+
+1.8 Data Files
+--------------
+
+File                           Notice                             Purpose
+----------------------------   --------------------------------   ----------------------------------------------------------------------------------------------------
+data/url-config.json           —                                  Records the upstream Public Suffix List URLs for maintainers; not read by the extension or the build
+
+The rules files in data/ are covered in 2.1.
+
+1.9 Build Tools, Rules Editor and Tests
+---------------------------------------
+
+These files are in the source tree but are excluded from the packaged
+extension by .build-ignore.
+
+Area           Files
+------------   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Rules CLI      linkumori.js
+Scripts        scripts/build-extension.js, scripts/build-license.js, scripts/amo-upload.js, scripts/git-workflow.js, scripts/update-changelog-from-commits.js, Makefile
+Rules editor   tools/rules-editor/index.html, tools/rules-editor/entry.js, tools/rules-editor/rules-editor.js, tools/rules-editor/code-editor.js, tools/rules-editor/rules-editor.css, tools/rules-editor/yaml-src/entry.mjs
+Tests          tests/run-all.cjs, tests/run-regression-suite.cjs, tests/runtime-bug-regressions.cjs, tests/tooling-bug-regressions.cjs, tests/ui-bug-regressions.cjs, tests/helpers/addon.cjs, tests/regression-suite.json, tests/engine-bug-regressions.json
+Manifest       manifest.json
+
+tools/rules-editor/yaml.js is a third-party library used only by the rules
+editor. It is not part of the extension and is covered in
+3.1.2.
+
+1.10 Copyright and License
+--------------------------
+
+Copyright: © 2025–2026 Subham Mahesh
+
+License: The 21st Century Liberation License, Version 1.0, with Contributor
+Variations "MPL-2.0 Grant", which also grants the Mozilla Public
+License 2.0 (MPL-2.0)
+(SPDX: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0)
+
+The "MPL-2.0 Grant" Contributor Variation is set out in
+CONTRIBUTOR_VARIATIONS.txt at the root of this distribution. File headers
+and NOTICE.txt refer to that file. It grants a license under the Mozilla
+Public License 2.0 as Section 1(b)(vii)(B) of The 21st Century Liberation
+License allows, and says how a copy may be limited to either license alone.
+
+This applies to every file listed in sections 1.1–1.9. Individual files state
+their own copyright years in their headers.
+
+Full text of the "MPL-2.0 Grant" Contributor Variation
+(CONTRIBUTOR_VARIATIONS.txt):
+
+CONTRIBUTOR VARIATIONS
+======================
+
+Name: MPL-2.0 Grant
+Contributor: Subham Mahesh
+
+Applies to: Subham Mahesh's own material in Linkumori whose file notice
+or attribution in NOTICE.txt names "MPL-2.0 Grant", including the source
+code, styles, rules, locale files and icons.
+
+For each covered file or item, "this work" means that material. The
+"accompanying license notice" means the license notice in that file's
+header or its applicable entry in NOTICE.txt.
+
+The Contributor applies the following Contributor Variation(s), named
+"MPL-2.0 Grant", to this work under Section 9 of The 21st Century
+Liberation License:
+(1) Amendment: As Section 1(b)(vii)(B) allows, this License, for this
+    work, also grants a license under the Mozilla Public License,
+    Version 2.0, with the following notice:
+      This Source Code Form is subject to the terms of the Mozilla
+      Public License, v. 2.0. If a copy of the MPL was not distributed
+      with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    When You choose to use this work under the Mozilla Public
+    License, Version 2.0 only, that license alone governs Your use
+    and distribution of this work. You need not comply with The 21st
+    Century Liberation License or these Contributor Variations, or
+    provide a copy of either. You may omit CONTRIBUTOR_VARIATIONS.txt
+    and the text of The 21st Century Liberation License from copies
+    distributed under MPL-2.0 only. You must still comply with the
+    Mozilla Public License, Version 2.0, including its notice
+    requirements.
+
+(2) Amendment: Section 3(b)(ii) applies to this work with the
+    following added: "To use this work under the Mozilla Public
+    License, Version 2.0 only, You may replace the accompanying
+    license notice, other than the copyright line, with the MPL notice
+    quoted in (1). You may also remove the references to these
+    Contributor Variations and omit this document and the text of The
+    21st Century Liberation License, as (1) permits. To use this work
+    under the License alone, You may remove the words 'with Contributor
+    Variations "MPL-2.0 Grant"' from the accompanying license notice,
+    remove the references to these Contributor Variations and the
+    related removal instruction, and omit these Contributor Variations
+    for that work. In either case, change any SPDX line to match."
+
+(3) Amendment: Section 3(c) applies to this work with the
+    following added: "For material covered by these Contributor
+    Variations, You may correct factual inaccuracies and make the
+    following changes in the applicable NOTICE or NOTICE.txt file
+    ('this NOTICE file'):
+
+    If a copy You distribute does not include a file or other material that
+    a notice below applies to, You may remove from that copy of this NOTICE
+    file the notice for that material, or the parts of a notice that relate
+    only to it (such as its entry in a list of files, its description, or
+    its modification record).
+
+    You may also update the licensing statements in this NOTICE file
+    to reflect either license choice described in (1) and (2). If You
+    choose the License alone, You may remove references to
+    these Contributor Variations, their MPL-2.0 grant, and the related
+    removal instructions, and state that the material is licensed
+    under the License alone. If You choose the Mozilla Public
+    License, Version 2.0 only, You may replace the relevant licensing
+    statements with the MPL notice quoted in (1) and remove references
+    to this License, these Contributor Variations, and the related
+    removal instructions. In either case, change any SPDX identifier
+    for the affected material to match.
+
+    Except for the omissions and edits permitted above, keep every notice,
+    and every part of a notice, that pertains to material the copy
+    includes."
+
+
+Full text of The 21st Century Liberation License, Version 1.0
+(licenses/21st-Century-Liberation-License-1.0.txt):
+
+             The 21st Century Liberation License
+                       Version 1.0, November 2026
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions and Interpretation.
+
+      (a) Definitions. In this License:
+
+          (i)   The License and Contributor Variations.
+
+                (A) "License" means Sections 1 to 9 and Appendix A, each
+                    as varied, for any Covered Material, by any
+                    Contributor Variation(s) applying to it.
+
+                (B) "Contributor Variation(s)" means any one or more
+                    waivers of a condition of this License, wholly or
+                    partly, and amendments or overrides of a provision
+                    of this License, that a Contributor applies to its
+                    own Covered Material under Section 9. Unless the
+                    context requires otherwise, a reference to
+                    Contributor Variation(s) is to any Contributor
+                    Variation(s) applicable to the Covered Material
+                    concerned.
+
+                (C) "Amend" (and "amendment") includes adding to,
+                    varying, or repealing a provision of this License.
+
+                (D) "Override" means to make a provision of this License
+                    not apply, wholly or partly, so that the Contributor
+                    Variation(s) concerned apply instead, without
+                    changing the text of that provision.
+
+          (ii)  Licensors and Contributors.
+
+                (A) "Licensor" means the owner of IP Rights in the Work,
+                    or anyone authorized by that owner, that grants this
+                    License.
+
+                (B) "Contribution" means any work of authorship
+                    (including the original Work and changes to Covered
+                    Material) that the owner of IP Rights in it, or
+                    anyone authorized to submit it on that owner's
+                    behalf, intentionally submits to the Licensor for
+                    inclusion in the Work, in any communication to the
+                    Licensor or its representatives (including through
+                    mailing lists, version control, and issue tracking
+                    systems managed by or for the Licensor), unless the
+                    communication is conspicuously marked, or otherwise
+                    designated in writing by that owner, as "Not a
+                    Contribution."
+
+                (C) "Contributor" means the Licensor and anyone on whose
+                    behalf the Licensor has received a Contribution and
+                    incorporated it in the Work.
+
+          (iii) Persons and You.
+
+                (A) "Person" means any individual or entity, an entity
+                    being taken together with every other entity that
+                    Controls, is Controlled by, or is under common
+                    Control with it.
+
+                (B) "Control" means the power, direct or indirect, to
+                    cause the direction or management of an entity,
+                    whether by contract or otherwise, or direct,
+                    indirect, or beneficial ownership of fifty per cent
+                    (50%) or more of its outstanding shares or voting
+                    rights.
+
+                (C) "You" (also "Your", "Yours", and "Yourself") means a
+                    Person exercising permissions under this License.
+
+          (iv)  Rights.
+
+                (A) "IP Rights" means copyright, patents, and Other IP
+                    Rights, but excludes trademarks.
+
+                (B) "Other IP Rights" means: (1) rights in industrial
+                    designs and other design rights, whether registered
+                    or not; (2) rights in layout-designs (topographies)
+                    of integrated circuits, including semiconductor
+                    topography rights and mask work rights; and (3)
+                    database rights.
+
+                (C) Copyright, patents, and each distinct right or type
+                    of right named in the definition of Other IP Rights
+                    (including each one named within a numbered item)
+                    are separate categories. Every reference in this
+                    License to IP Rights or Other IP Rights applies to
+                    each category separately, and never to those
+                    categories as one collective category.
+
+                (D) "Protected Material" means material protected by IP
+                    Rights, and a "rights notice" is a notice pertaining
+                    to IP Rights.
+
+                (E) "Licensable" means having the right to grant, to the
+                    maximum extent possible, whether at the time of the
+                    initial grant or subsequently, any and all of the
+                    rights conveyed by this License.
+
+          (v)   Forms.
+
+                (A) "Source" form means the preferred form for making
+                    any modification, including source code, schematics,
+                    net lists, board layouts, mechanical drawings, CAD
+                    files, documentation source, and configuration
+                    files.
+
+                (B) "Object" form means any form resulting from
+                    mechanical transformation or translation of a Source
+                    form, or from applying a Source form to physical
+                    material, including compiled object code, generated
+                    documentation, instantiated hardware designs,
+                    conversions to other media types, and intermediate
+                    forms such as bytecode, FPGA bitstreams, moulds,
+                    artwork, and mask works.
+
+          (vi)  Covered Material.
+
+                (A) "Authorship" includes design.
+
+                (B) "Work" means the work of authorship, in Source or
+                    Object form, made available under this License, as
+                    indicated by a rights notice included in, attached
+                    to, or accompanying it as Appendix A(a) describes.
+
+                (C) "Covered Material" means the Work and its Derivative
+                    Works.
+
+                (D) "Derivative Works" means: (1) any work, in Source or
+                    Object form, that is based on or derived from
+                    Covered Material and whose changes, taken as a
+                    whole, represent an original work of authorship (a
+                    changed version that does not meet this standard
+                    remains part of the Covered Material it was changed
+                    from); and (2) any Protected Material copied or
+                    adapted from Covered Material into another work,
+                    whether new or existing. The rest of that other work
+                    does not thereby become a Derivative Work or Covered
+                    Material, and is not thereby licensed under this
+                    License.
+
+                (E) A work that incorporates no Protected Material from
+                    Covered Material is not a Derivative Work.
+
+          (vii) Limits and Separate Works.
+
+                (A) No work incorporates Protected Material from Covered
+                    Material, or becomes Covered Material, merely
+                    because it: (1) is aggregated, combined, compiled,
+                    linked (statically or dynamically), packaged,
+                    Conveyed, assembled, or physically connected with
+                    Covered Material; (2) calls, references, implements,
+                    or interoperates with its interfaces; (3) restates
+                    its interface declarations (such as names,
+                    signatures, types, constants, and data layouts) as
+                    needed to do so, without copying its implementation;
+                    or (4) has an Object form that incorporates, by
+                    compilation or similar mechanical transformation,
+                    any amount of its interface definitions, macros,
+                    inline functions, or templates.
+
+                (B) "Separate Work" means any work, or any separable
+                    part of a work, that is not part of the Work and
+                    whose Source form incorporates no Protected Material
+                    from Covered Material, other than material received
+                    under separate terms and combined with Covered
+                    Material (Section 3(d)(iii)).
+
+                (C) Whether material is part of the Work, a Derivative
+                    Work, or a Separate Work is determined according to
+                    its Source form, even where it is merged with other
+                    material into a single work in Object form.
+
+          (viii) Acts.
+
+                (A) "Propagate" means to do anything with Covered
+                    Material that, without permission, would make You
+                    directly or secondarily liable for infringing IP
+                    Rights under applicable law, other than executing or
+                    otherwise using it on a computer or device, or
+                    changing a private copy. It includes copying,
+                    distribution (with or without changes), making
+                    available to the public, and, in some countries,
+                    other activities.
+
+                (B) "Convey" means to Propagate in any way that enables
+                    others to make or receive copies; mere interaction
+                    with a user through a computer network, without
+                    transfer of a copy, is not Conveying.
+
+      (b) Interpretation.
+
+          (i)   "Including" and "such as" introduce examples and do not
+                limit the general words before them.
+
+          (ii)  A reference to a subsection or paragraph without a
+                Section number is to one in the same Section. A
+                reference to a paragraph without a subsection letter is
+                to one in the same subsection.
+
+          (iii) Headings are for convenience only.
+
+          (iv)  Any doubt whether this License restricts an act is
+                resolved in favor of permitting it, unless Contributor
+                Variation(s) expressly provide otherwise.
+
+          (v)   Where this License uses "worldwide", it includes all
+                locations on Earth; all locations on or within every
+                other planet; all other parts of the universe; and any
+                place beyond the universe, whether known now or
+                discovered later.
+
+          (vi)  Anything this License requires or permits to be given
+                to, included for, or made available to recipients may
+                be given in any medium or format reasonably accessible
+                to them.
+
+          (vii) Other Licenses.
+
+                (A) "Other License" means any license other than this
+                    License.
+
+                (B) As an amendment of this License, Contributor
+                    Variation(s) may also grant one or more new, direct
+                    licenses to Covered Material under any Other License
+                    or Other Licenses, as the Contributor applying them
+                    deems fit, from that Contributor and, as Section
+                    4(a) provides, from each other Contributor for its
+                    Contributions.
+
+                (C) Unless the Contributor Variation(s) provide
+                    otherwise, neither Section 2 nor the conditions of
+                    this License apply to rights granted under an Other
+                    License; the grant, the terms and conditions, and
+                    any other information about those rights are as
+                    specified in that Other License, as identified in
+                    the Contributor Variation(s).
+
+      (c) Names and Identifiers.
+
+          (i)   The name of this License is "The 21st Century Liberation
+                License Version 1.0", its short name is "21st Century
+                Liberation License 1.0", and its identifier is
+                "21st-Century-Liberation-License-1.0".
+
+          (ii)  Where Contributor Variation(s) apply, add " with
+                Contributor Variations" to the name and short name and
+                "-Contributor-Variations" to the identifier, followed,
+                for each named set in the order applied, by the set's
+                name in quotation marks (in the name and short name) or
+                a hyphen and the set's name using only letters, digits,
+                hyphens, and full stops (in the identifier).
+
+          (iii) For example, for one set named "Acme", the short name
+                is: 21st Century Liberation License 1.0 with Contributor
+                Variations "Acme"; and the identifier is:
+                21st-Century-Liberation-License-1.0-Contributor-Variations-Acme.
+
+          (iv)  These names and identifiers are labels only; anyone may
+                use others, and the terms of any Covered Material are
+                set by its notices, not by any label. In a short notice
+                under Appendix A(a), however, the identifier is part of
+                the notice: it applies this License, without Contributor
+                Variation(s), and must be given exactly as stated in
+                paragraph (i).
+
+   2. Grant of Licenses. No Contributor grants any license or other
+      right under any of its IP Rights, whether by implication,
+      estoppel, or otherwise, except as this License expressly provides.
+
+      (a) Grant. Subject to this License, each Contributor grants You a
+          perpetual, worldwide, non-exclusive, no-charge, royalty-free
+          license, irrevocable except as subsection (b) provides
+          (Section 7(a) explains the effect of non-compliance):
+
+          (i)   under copyright, to reproduce, prepare Derivative Works
+                of, publicly display and perform, make, have made, use,
+                repair, offer to sell, sell, import, otherwise transfer,
+                Propagate, sublicense, and Convey Covered Material in
+                Source or Object form, and to do every other act this
+                License permits or requires You to do with Covered
+                Material; and
+
+          (ii)  under the patent claims and Other IP Rights Licensable
+                by it that are necessarily infringed by its
+                Contribution(s), alone or in combination with the Work
+                to which those Contributions were submitted, to do every
+                act licensed under paragraph (i).
+
+      (b) Defensive Termination.
+
+          (i)   If You institute litigation against any entity
+                (including a cross-claim or counterclaim) alleging that
+                the Work, or a Contribution incorporated in it,
+                directly, contributorily, or secondarily infringes any
+                patent or Other IP Rights, Your licenses under
+                subsection (a)(ii) for that Work terminate on the date
+                that litigation is filed, and any continued exercise of
+                them is infringement.
+
+          (ii)  Termination applies only to the license under patents,
+                or under the category of Other IP Rights, on which the
+                allegation is based, and does not affect licenses under
+                any other category.
+
+      (c) Effect and Duration of Grants. This subsection applies to all
+          parts of this License, not just this Section.
+
+          (i)   The licenses in this Section are granted once by each
+                Contributor, when the relevant Contribution is first
+                submitted or made available under this License,
+                whichever occurs first. Whether the relevant Contributor
+                may grant them is determined at that time, except that
+                the licenses under Section 2(a)(ii) also extend to
+                patent claims and Other IP Rights that become Licensable
+                by it later. They extend, directly from each Contributor
+                and subject to this License, to everyone who then or
+                later receives Covered Material, in any form, other than
+                under a sublicense; a later receipt only identifies who
+                benefits, and anyone may always receive rights in this
+                way.
+
+          (ii)  Anyone who later acquires or controls the IP Rights
+                licensed under this Section, or an exclusive license
+                under them, by any means (including assignment,
+                inheritance, merger, or insolvency), and any Contributor
+                that transfers those IP Rights or grants an exclusive or
+                non-exclusive license under them, must honor the prior
+                grant made under this License, including the relevant
+                Contributor's waivers, notices, and failures to give
+                notice under Section 7.
+
+          (iii) No Person's failure to comply with this License,
+                including in submitting a Contribution, affects the
+                licenses that Person grants under this Section.
+
+          (iv)  Subject to this License, including subsection (b) and
+                Section 7, the licenses granted under this License do
+                not lapse due to the non-exercise of any right, however
+                long.
+
+   3. Propagating and Conveying. You may Propagate and Convey Covered
+      Material in any medium, with or without changes, in Source or
+      Object form, provided that You meet the following conditions. They
+      apply only to Covered Material, not to other material combined
+      with it, and no further restriction shall be implied.
+
+      (a) Copy of This License.
+
+          (i)   You must give every other recipient of Covered Material
+                a copy of this License and of any Contributor
+                Variation(s) that apply to it, and inform them of any
+                description under Section 7(i)(B) that applies to it,
+                like the example in Appendix A(c).
+
+          (ii)  Each may be given in any medium or format, as Section
+                1(b)(vi) allows, and need not be a text file or in any
+                particular file format.
+
+          (iii) (Optional) For Object form, a statement like the
+                example in Appendix A(b), with any description under
+                Section 7(i)(B) like the example in Appendix A(c), is
+                enough, if the copies it refers to remain obtainable at
+                no charge while You Convey that Object form. Except to
+                the extent that this paragraph provides an alternative
+                method of compliance with paragraph (i), You must still
+                comply with the rest of this subsection.
+
+          (iv)  You need not give a recipient again anything it already
+                has and can reasonably access.
+
+      (b) Notices.
+
+          (i)   In the Source form of Covered Material You Convey, You
+                must retain all rights, copyright, patent, trademark,
+                and attribution notices (including any under Appendix
+                A(a) or (b)), disclaimers of warranty, and limitations
+                of liability from the Source form of the Work that
+                pertain to any part of that Covered Material. You need
+                not add any such notice where there is none.
+
+          (ii)  You may not remove or alter the substance of anything
+                that paragraph (i) or subsection (c) requires You to
+                retain or include, except to correct a known factual
+                inaccuracy, or as this License otherwise allows
+                (including Sections 7(i) and 9(b)(iii)). A correction
+                does not change any rights or obligations under this
+                License or any Contributor Variation(s).
+
+      (c) NOTICE File.
+
+          (i)   A Contributor gives its attribution notices in a text
+                file named "NOTICE" or "NOTICE.txt" included in the
+                Work's distribution (the "NOTICE file"). If the Work's
+                distribution includes a NOTICE file, Covered Material
+                You Convey must include a readable copy of those of its
+                attribution notices, and of its statements under
+                paragraph (iii), that pertain to any part of that
+                Covered Material.
+
+          (ii)  Where You Convey Covered Material in a format or medium
+                other than that of the original NOTICE file, You may
+                give that copy in any format or medium (Section
+                1(b)(vi)), such as in documentation or in a display,
+                interface, or other presentation the Covered Material
+                generates, wherever such notices normally appear,
+                provided that all of it is given and that You state
+                with it that it is the content of the Work's NOTICE
+                file (Appendix A(f) gives an example).
+
+          (iii) The NOTICE file is for information only and does not
+                change this License, except that a Contributor may use
+                it to state Contributor Variation(s) for its own Covered
+                Material (Section 9(a)(i)), with the effect that Section
+                gives them. You may add Your own attribution notices if
+                they cannot be read as changing this License.
+
+          (iv)  A Contributor that adds an attribution notice to a
+                NOTICE file must state in it that the material it
+                applies to is licensed under this License, naming any
+                Contributor Variation(s) that apply. Appendix A(d) gives
+                a template; apart from that statement, its form and
+                wording are examples only.
+
+      (d) Your Changes and Other Terms.
+
+          (i)   You may add Your own copyright or other rights statement
+                to Your changes, and may license Your changes, and any
+                work combining Covered Material with other material as a
+                whole, under this License, or under any terms expressed
+                in any document or otherwise, in any format or medium,
+                that are not part of this License (including additional
+                or different terms and conditions), or under any
+                combination of them, in each case with or without
+                Contributor Variation(s) that You apply to Your changes
+                under Section 9, as if You were a Contributor and Your
+                changes were Your own Covered Material, provided that
+                Your Propagating and Conveying of Covered Material
+                otherwise comply with this License.
+
+          (ii)  Those terms apply only to Your changes and to material
+                that is not Covered Material; all other Covered Material
+                remains under this License. For changes You Convey
+                without stating other terms, You grant Your IP Rights in
+                them under this License; Section 9(b) says when
+                Contributor Variation(s) apply to them.
+
+          (iii) Material You received under separate terms, including
+                Separate Works, remains under those terms; when You
+                Convey Source form containing it, You must identify, by
+                any reasonable method, that it does and on what terms,
+                and a breach of those terms is not in itself
+                non-compliance with this License.
+
+      (e) Source Form. Nothing in this License requires You or any
+          Contributor to make the Source form of any Covered Material
+          available.
+
+      (f) Sublicenses.
+
+          (i)   A sublicense is governed by this License and grants no
+                more rights in Covered Material than this License does.
+                Unless it says otherwise, it may be further sublicensed,
+                and it may set its own termination, cure, and
+                restoration terms.
+
+          (ii)  Anyone who receives Covered Material under a sublicense
+                has rights in it only under that sublicense, not
+                directly under this License; if the sublicense
+                terminates, those rights end, but this License does not.
+
+          (iii) A chain of sublicenses is read as one sublicense, the
+                first of which prevails over any conflicting later one,
+                and a breach of a later sublicense in the chain is also
+                a breach of the first.
+
+   4. Submission of Contributions.
+
+      (a) Terms of Contributions. Unless You explicitly state otherwise
+          when You submit it, or a separate agreement under subsection
+          (b) provides otherwise, any Contribution You submit is made
+          under this License and, where Contributor Variation(s)
+          applying to the Covered Material to which You submit it grant
+          one or more Other Licenses (Section 1(b)(vii)), also under
+          each of those Other Licenses, in each case without additional
+          terms or conditions other than any Contributor Variation(s)
+          You apply to it under Section 9 and state when You submit it.
+          Where You explicitly submit any part of a Contribution under
+          other terms (for example, a part that is a Separate Work),
+          Section 2, and any such Other License, apply to that part only
+          as far as those terms allow. Sections 3(d) and 9 apply to Your
+          Contributions as they apply to Derivative Works You Convey,
+          except that a Contribution is licensed as this subsection
+          provides, not under terms of Your choice.
+
+      (b) Separate Agreements. Nothing in this License supersedes or
+          changes any separate agreement You have executed with the
+          Licensor regarding Your Contributions.
+
+      (c) Credit. Unless You specify otherwise when You submit a
+          Contribution, You may be referred to as a Contributor of the
+          Work, including by name. Giving a copy of this License with
+          Covered Material, in any format or medium, is deemed to credit
+          every Contributor to that Covered Material, and no further
+          credit is required under this License, except the notices that
+          Sections 3(b) and 3(c) require.
+
+   5. Trademarks. Subject to Section 3, this License grants no
+      permission to use the Licensor's trade names, trademarks, service
+      marks, or product names, except as required for reasonable and
+      customary use in describing the Work's origin and reproducing the
+      content of the NOTICE file.
+
+   6. Warranty and Liability.
+
+      (a) Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW OR
+          AGREED TO IN WRITING, LICENSOR PROVIDES THE WORK (AND EACH
+          CONTRIBUTOR PROVIDES ITS CONTRIBUTIONS) ON AN "AS IS" BASIS,
+          WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS
+          OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR
+          CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR
+          FITNESS FOR A PARTICULAR PURPOSE. NOTHING IN THIS LICENSE IS A
+          REPRESENTATION OR WARRANTY THAT ANY CONTRIBUTOR OWNS OR HOLDS
+          ANY PATENT OR OTHER IP RIGHTS, AND ALL RIGHTS NOT EXPRESSLY
+          GRANTED UNDER THIS LICENSE ARE RESERVED BY THEIR RESPECTIVE
+          OWNERS. THE LICENSES UNDER SECTION 2(a)(ii) MAY NOT BE
+          RECOGNIZED OR EFFECTIVE UNDER THE LAW OF EVERY JURISDICTION.
+          WHERE THEY ARE NOT RECOGNIZED OR EFFECTIVE FOR PATENTS OR FOR
+          A CATEGORY OF OTHER IP RIGHTS, ONLY THE LICENSE UNDER THAT
+          CATEGORY IS AFFECTED: EACH CATEGORY IS TREATED SEPARATELY, AND
+          THE LICENSES UNDER OTHER CATEGORIES AND THE REST OF THIS
+          LICENSE REMAIN UNAFFECTED. YOU ARE SOLELY RESPONSIBLE FOR
+          DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE
+          WORK, AND FOR VERIFYING WHETHER ANY LICENSE UNDER SECTION
+          2(a)(ii) HAS BEEN GRANTED TO YOU, AND ASSUME ANY RISKS
+          ASSOCIATED WITH YOUR EXERCISE OF PERMISSIONS UNDER THIS
+          LICENSE. NEITHER RESPONSIBILITY IS A CONDITION OF THIS
+          LICENSE.
+
+      (b) Limitation of Liability. IN NO EVENT AND UNDER NO LEGAL
+          THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR
+          OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW (SUCH AS
+          DELIBERATE AND GROSSLY NEGLIGENT ACTS) OR AGREED TO IN
+          WRITING, SHALL ANY CONTRIBUTOR BE LIABLE TO YOU FOR DAMAGES,
+          INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR
+          CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF
+          THIS LICENSE (INCLUDING ANY LICENSE UNDER SECTION 2(a)(ii) NOT
+          BEING RECOGNIZED, EFFECTIVE, OR GRANTED, FOR ANY CATEGORY OF
+          RIGHTS) OR OUT OF THE USE OR INABILITY TO USE THE WORK
+          (INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOSS OF GOODWILL,
+          WORK STOPPAGE, COMPUTER FAILURE OR MALFUNCTION, OR ANY AND ALL
+          OTHER COMMERCIAL DAMAGES OR LOSSES), EVEN IF SUCH CONTRIBUTOR
+          HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+      (c) Products. SUBSECTIONS (a) AND (b) APPLY EQUALLY TO ANY PRODUCT
+          MADE FROM THE WORK, INCLUDING AS TO ITS SAFETY,
+          MANUFACTURABILITY, AND COMPLIANCE WITH ANY LAW, STANDARD, OR
+          CERTIFICATION, AND TO DAMAGES FROM ITS MANUFACTURE,
+          DISTRIBUTION, OR USE, INCLUDING COSTS OF RECALL, REPAIR, OR
+          REPLACEMENT.
+
+      (d) Accepting Warranty or Additional Liability. When Conveying
+          Covered Material, You may offer, and charge for, support,
+          warranty, indemnity, or other liability obligations and/or
+          rights consistent with this License, but only on Your own
+          behalf and sole responsibility, and only if You agree to
+          indemnify, defend, and hold each Contributor harmless for any
+          resulting liability incurred by, or claims asserted against,
+          it.
+
+   7. Non-Compliance, Remedies, and Applicable Law.
+
+      (a) Limited Termination.
+
+          (i)   The only licenses under this License that terminate are
+                those under Section 2(a)(ii), as Section 2(b) provides.
+                All other rights continue, and no one who acquires IP
+                Rights in the Work or a Contribution may terminate this
+                License or any right under it.
+
+          (ii)  Instead, any non-compliant act regarding Covered
+                Material that requires a license under Section 2
+                (including Propagating, Conveying, or using it) is
+                unlicensed and is treated as infringement of the
+                applicable Contributors' rights under applicable law.
+                Compliant acts remain licensed.
+
+          (iii) Covered Material changed or made by a non-compliant act
+                gives You no rights under this License until You cure.
+                After You cure, Your acts regarding it are licensed, but
+                the earlier act remains infringement, subject to
+                subsections (b), (c), and (g).
+
+          (iv)  Regardless of what any sublicense says, You must comply
+                with this License, and no sublicense can protect anyone
+                from such infringement or from termination under Section
+                2(b), excuse or waive either, or change how this Section
+                applies to them. A breach of a sublicense may also be a
+                breach of contract under applicable law.
+
+      (b) Cure Period. If a Contributor notifies You of a failure to
+          comply, and it is that Contributor's first such notice to You
+          regarding the Work, that Contributor shall bring no claim and
+          seek no remedy against You for that failure if You cure it
+          within thirty (30) days of receiving the notice.
+
+      (c) Cessation Without Notice. If You cease all non-compliance, a
+          Contributor shall bring no claim and seek no remedy for it
+          unless it notifies You of it within sixty (60) days after You
+          cease.
+
+      (d) Remedies. Subject to subsections (b), (c), and (g), a
+          Contributor may pursue any remedy available under applicable
+          law for infringement of its rights in Covered Material or for
+          breach of this License, including for acts before any notice,
+          in any court or authority having jurisdiction.
+
+      (e) Limitation Periods. All claims arising from non-compliance are
+          subject to the statutes of limitation, prescription periods,
+          and other time limits of applicable law. Except for the notice
+          period in subsection (c), this Section does not extend,
+          shorten, suspend, revive, or toll any such period.
+
+      (f) Downstream Recipients.
+
+          (i)   Your non-compliance does not affect the rights under
+                this License of anyone who received Covered Material
+                from You, directly or indirectly, including Covered
+                Material You changed, made, or Conveyed non-compliantly,
+                provided that they comply with this License.
+
+          (ii)  Your changes in that Covered Material are licensed to
+                them, and to every later recipient, on the terms You
+                Conveyed them under or, if You stated none, under this
+                License.
+
+      (g) Waiver. A Contributor may, by notice to the Person concerned,
+          waive any past or ongoing infringement or non-compliance. A
+          waiver:
+
+          (i)   binds only that Contributor and waives only its rights;
+
+          (ii)  unless the notice expressly states otherwise, covers
+                only the acts, Persons, and period it describes, and is
+                irrevocable as to those acts; and
+
+          (iii) does not change this License or grant rights beyond
+                those it states.
+
+      (h) Form of Notice. Any notice under this Section is effective
+          only if it is given in writing, or in any other form of
+          communication valid for notices under applicable law, and, if
+          a dispute about it arises, verifiable under the rules of
+          evidence of applicable law as made by the Contributor giving
+          it or by someone authorized to act for that Contributor.
+
+      (i) Applicable Law and Impossibility. This License does not
+          authorize any act that applicable law prohibits, but such an
+          act is not in itself non-compliance with this License. If
+          anything having the force of law (such as a statute, judicial
+          order, regulation, ordinance, order, bye-law, rule,
+          notification, custom, or usage) makes it impossible for You to
+          comply with any term of this License for some or all Covered
+          Material:
+
+          (A) You must comply as far as possible;
+
+          (B) unless anything having the force of law prohibits doing
+              so, You must inform each recipient of Covered Material You
+              Convey, as Section 3(a) provides, of the limitations and
+              the affected parts, in a description detailed enough for a
+              recipient of ordinary skill to understand (Appendix A(c)
+              gives an example); but no description is needed for a
+              continuing obligation arising from Covered Material You
+              Conveyed before compliance became impossible; and
+
+          (C) while, and to the extent that, compliance is impossible
+              and You meet items (A) and (B), Your failure to comply is
+              not non-compliance and the acts concerned remain licensed.
+              The affected terms apply again once the impossibility
+              ends.
+
+          Items (A) to (C) do not apply to an impossibility You brought
+          about to avoid any term of this License. A description under
+          item (B) is required only while compliance is impossible for
+          the Person Conveying. A recipient that receives Covered
+          Material with such a description and can comply fully with the
+          affected terms need not pass that description on and may
+          remove it, provided that it complies fully with those terms; a
+          recipient that can comply with only some of them may instead
+          update the description to cover only what it still cannot
+          comply with. A recipient that is itself affected by an
+          impossibility, whether the same one or another, may remove the
+          description it received and give its own description under
+          item (B) instead, covering every limitation that applies to
+          the Covered Material it Conveys.
+
+   8. General Provisions.
+
+      (a) Entire License and Severability. This License contains all of
+          the terms on its subject matter. Any provision held invalid or
+          unenforceable shall be reformed only as far as necessary to
+          make it enforceable, and enforced to the maximum extent
+          permissible; the rest of this License remains fully effective.
+
+      (b) Fair Use. This License is not intended to limit Your rights
+          under fair use, fair dealing, or equivalent copyright
+          doctrines, or equivalent exceptions to Other IP Rights.
+
+      (c) Moral and Personality Rights.
+
+          (i)   To the extent that moral rights, rights of attribution
+                or integrity, rights of publicity or privacy, or similar
+                personality rights in the Work or a Contribution would
+                otherwise be exercisable against You, each Contributor
+                waives them to the fullest extent applicable law
+                permits.
+
+          (ii)  Where they cannot be waived, each Contributor agrees not
+                to assert them against You while You exercise Your
+                rights under this License in compliance with it.
+
+          (iii) This subsection applies only to the Work and, for each
+                Contributor, its own Contribution; applies only in
+                relation to You; and limits no condition of this
+                License.
+
+      (d) Your Own Work and Use of This License.
+
+          (i)   You may license Your own IP Rights, in any work, under
+                this License, either without Contributor Variation(s) or
+                with any Contributor Variation(s) You apply under
+                Section 9. Any rights You hold other than IP Rights may
+                be licensed under this License only by Contributor
+                Variation(s).
+
+          (ii)  Anyone may give a copy of this License, with or without
+                Contributor Variation(s), in any medium and format.
+
+          (iii) Using this License, with or without Contributor
+                Variation(s), or giving a copy of it, does not create a
+                lawyer-client relationship with its author, any
+                Contributor, or anyone else.
+
+          (iv)  This subsection imposes no condition or obligation under
+                this License; it grants permissions and clarifies legal
+                relationships, and exercising those permissions does
+                not, by itself, breach this License.
+
+      (e) Formalities.
+
+          (i)   The following are the written grant, authentication, and
+                signature of the licenses and Contributor Variation(s)
+                to which they relate: each Contributor's rights notice
+                under Appendix A(a); an Object-form statement under
+                Appendix A(b) provided by a Contributor; any Contributor
+                Variation(s) applied under Section 9; and each
+                Contributor's submission of a Contribution, including
+                any accompanying name or sign-off.
+
+          (ii)  Where applicable law recognizes a grant, authentication,
+                or signature by conduct, conduct such as making the Work
+                or a Contribution available, or indicating that the Work
+                is licensed under this License without fully complying
+                with Appendix A(a), has the same effect.
+
+          (iii) In this License, "sign" and related words (such as
+                "signed", "signature", and "sign-off") include signing
+                by such conduct.
+
+   9. Contributor Variations.
+
+      (a) Applying Contributor Variation(s).
+
+          (i)   Any Contributor may apply Contributor Variation(s)
+                (Section 1(a)(i)) only to its own Covered Material, by
+                stating them below the Appendix A(a) notice, or in any
+                other notice, document, or otherwise, in any format or
+                medium. Contributor Variation(s) not stated below that
+                notice must clearly identify the Covered Material, or
+                the parts of it, they apply to. Contributor Variation(s)
+                are void to the extent they would apply to Covered
+                Material that is not the Contributor's own.
+
+          (ii)  Each waiver, amendment, or override must be stated
+                separately and identify the provision it affects
+                (Appendix A(e) gives an example). A waiver applies only
+                to the extent stated.
+
+          (iii) A set of Contributor Variation(s) may be given a name;
+                Section 1(c) explains how that name is used in this
+                License's name and identifier.
+
+          (iv)  In this Section, a Contributor's "own Covered Material"
+                means the parts of the Covered Material in which it
+                owns IP Rights, or which it is authorized by the owner
+                of those IP Rights to license under this License, such
+                as its Contributions. It does not include any part
+                contributed by another Contributor, unless that other
+                Contributor has authorized it to license that part,
+                even where both parts are in the same file or Derivative
+                Work. Nor does it include Section 3(d)(iii) material.
+
+          (v)   Any Contributor may attach Contributor Variation(s) to
+                its own Contributions, whether or not the Covered
+                Material they are added to has any. Where earlier
+                Covered Material, or a part of it, has no Contributor
+                Variation(s), no later Contributor may add any to that
+                material or part; only the Contributor whose own
+                Covered Material it is may do so, subject to subsection
+                (e).
+
+      (b) Scope and Control.
+
+          (i)   A Contributor's Contributor Variation(s) apply only to
+                the parts of its own Covered Material they identify,
+                including where those parts are copied or adapted into a
+                Derivative Work. They never apply to another
+                Contributor's own Covered Material, and apply to Your
+                changes only where they expressly so require. As to the
+                material they apply to, they prevail over any
+                conflicting provision of this License.
+
+          (ii)  Anyone may act within a waiver they grant.
+
+          (iii) No recipient may remove Contributor Variation(s) from
+                Covered Material, or from any Derivative Work of it,
+                that it Propagates or Conveys under this License, except
+                on the terms and conditions for removal they specify.
+                This does not limit rights under an Other License, which
+                that Other License governs (Section 1(b)(vii)).
+
+      (c) Conflicts. A Contributor may apply several Contributor
+          Variation(s) to the same part of its own Covered Material, in
+          one or more sets. If its Contributor Variation(s) for the same
+          part conflict, including an existing one and a later one, it
+          must state which prevails. If it does not, only the
+          conflicting ones are void as to that part; the others,
+          including the rest of any set, remain effective, and the
+          provisions the void ones would have affected apply as if they
+          had never been applied.
+
+      (d) Different Contributors. Where Contributor Variation(s) of
+          different Contributors apply to the same Covered Material,
+          each only to its own Covered Material within it (such as a
+          file or Derivative Work containing the Contributions of
+          several Contributors), including where it is combined with
+          Section 3(d)(iii) material, You must comply with all of
+          them, except that a Contributor may state in its own
+          Contributor Variation(s) that they yield to those of other
+          Contributors, either generally or to those it identifies, and
+          to that extent the others prevail where they conflict. No
+          Contributor may make another Contributor's Contributor
+          Variation(s) yield, or apply its own to another Contributor's
+          own Covered Material, including material that has none
+          (subsection (a)(v)). If You cannot comply, You may not
+          Convey that Covered Material or any Derivative Work of it.
+          Conveying either anyway is non-compliance subject to Section
+          7, but does not by itself terminate any license (Sections
+          2(b) and 7(a)). This subsection does not apply Contributor
+          Variation(s) to Section 3(d)(iii) material, which remains
+          under its own terms.
+
+      (e) Copies Already Received.
+
+          (i)   Contributor Variation(s), changes to or withdrawals of
+                them, and statements or voidness under subsection (c)
+                affect only copies that the Contributor that applied
+                them Conveys afterwards; not copies received before
+                then, Derivative Works of those copies, or copies of
+                either Conveyed by anyone.
+
+          (ii)  No Contributor may, retroactively or prospectively,
+                impose any obligation, or withdraw, limit, or alter any
+                right, in material already received, whether under this
+                License or under an Other License granted by Contributor
+                Variation(s) (Section 1(b)(vii)), except as expressly
+                stated in the text of the Contributor Variation(s) that
+                applied to that material when it was received or, for an
+                Other License, as that Other License itself provides.
+
+                               APPENDIX A
+                   Notices, Statements, and Examples
+
+      (a) Rights Notice. To apply this License to a work, add one of the
+          following notices to it.
+
+          (i)   Full Notice. This notice may always be used:
+
+          +------------------------------------------------------------+
+          | Copyright [yyyy] [name of IP Rights owner]                 |
+          | Licensed under The 21st Century Liberation License,        |
+          | Version 1.0 (the "License"). You may copy and distribute   |
+          | this work, with or without changes, only in compliance     |
+          | with the License. You may obtain a copy of the License     |
+          | [in the LICENSE file accompanying this work / at           |
+          | [location]].                                               |
+          | Unless required by applicable law or agreed to in writing, |
+          | this work is distributed under the License on an "AS IS"   |
+          | BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,       |
+          | either express or implied. See the License for the         |
+          | specific language governing permissions and limitations    |
+          | under the License.                                         |
+          +------------------------------------------------------------+
+
+          (ii)  Short Notice. Where no Contributor Variation(s) apply,
+                this notice may be used instead, provided that a copy of
+                this License accompanies the work, or a location where
+                one can be obtained at no charge is given with it:
+
+          +------------------------------------------------------------+
+          | Copyright [yyyy] [name of IP Rights owner]                 |
+          | License: 21st-Century-Liberation-License-1.0               |
+          +------------------------------------------------------------+
+
+          (iii) Effect. Either notice is a rights notice under this
+                subsection, and both have the same effect. In the short
+                notice, the identifier may also be given in a
+                machine-readable form, such as a license-identifier
+                comment. In either notice, and in every other notice or
+                example in this Appendix, "Copyright" refers to all IP
+                Rights (Section 1(a)(iv)) in the work, not only
+                copyright.
+
+          (iv)  Completing the Notice. Complete the bracketed fields. In
+                the full notice, keep one of the two alternatives for
+                where a copy of the License can be obtained. Any
+                location given, in either notice, must remain obtainable
+                at no charge.
+
+          (v)   Placing the Notice. Put the notice in the comment syntax
+                suited to the work's format. Where the work or a copy of
+                it, whether software, data, a physical object, or
+                anything else, cannot hold the notice, or the notice
+                cannot be applied to it directly, give the notice in any
+                way Section 1(b)(vi) allows, such as in accompanying
+                physical or digital documentation, identifying the
+                material concerned.
+
+          (vi)  Identifying the Work. Placing the work's name and a
+                brief description of its purpose next to the notice is
+                recommended, to help identify the work in third-party
+                archives.
+
+      (b) Object-Form Statement. A statement such as the following
+          meets, for Object form, the duty to inform in Section 3(a):
+
+          +------------------------------------------------------------+
+          | This product includes material licensed under The 21st     |
+          | Century Liberation License, Version 1.0[, with             |
+          | Contributor Variations "[name]"]. A copy of the License[,  |
+          | and of those Contributor Variation(s),] is [included with  |
+          | this product / available at [location]].                   |
+          +------------------------------------------------------------+
+
+          Delete any bracketed text that does not apply, and complete
+          the rest.
+
+      (c) Statement of Legal Limitations. A statement such as the
+          following can give the description Section 7(i)(B) requires:
+
+          +------------------------------------------------------------+
+          | Because of [the law, order, or other measure having the    |
+          | force of law, and where it applies], the following terms   |
+          | of The 21st Century Liberation License, Version 1.0,       |
+          | cannot be fully complied with for this product:            |
+          | - [term, such as "Section 3(c)"]: [affected parts or       |
+          |   material]: [what cannot be done, and what is done        |
+          |   instead, if anything].                                   |
+          | These terms are complied with as far as possible, and all  |
+          | others in full.                                            |
+          +------------------------------------------------------------+
+
+          List each affected term separately.
+
+      (d) NOTICE File. The following is a template for the contents of
+          a NOTICE file (Section 3(c)(i)). Except for the statement
+          Section 3(c)(iv) requires, it is an example only and is not
+          binding; a copy given in another format or medium under
+          Section 3(c)(ii) may take any form:
+
+          +------------------------------------------------------------+
+          | [Name of the Work]                                         |
+          | Copyright [yyyy] [name of IP Rights owner]                 |
+          | Licensed under The 21st Century Liberation License,        |
+          | Version 1.0[, with Contributor Variations "[name]"].       |
+          | Applies to: [the files, parts, or other material           |
+          | concerned, or "all of the Work"].                          |
+          |                                                            |
+          | This product includes material developed by [name of       |
+          | Contributor] ([location]), licensed under The 21st         |
+          | Century Liberation License, Version 1.0[, with             |
+          | Contributor Variations "[name]"].                          |
+          | Applies to: [the files, parts, or other material           |
+          | concerned].                                                |
+          |                                                            |
+          | [Any other attribution notices, each with its own          |
+          | "Applies to" line.]                                        |
+          +------------------------------------------------------------+
+
+          Stating which files, parts, or other material each notice
+          applies to helps recipients see which notices pertain to the
+          Covered Material they Convey (Sections 3(b) and 3(c)). Include
+          only attribution notices.
+
+      (e) Contributor Variation(s). The following is an example of how
+          to apply Contributor Variation(s) under Section 9(a):
+
+          +------------------------------------------------------------+
+          | The Contributor applies the following Contributor          |
+          | Variation(s), named "[name]", to this work under           |
+          | Section 9 of The 21st Century Liberation License:          |
+          | (1) Waiver: The condition in Section [number] is waived    |
+          |     for this work[, to the extent that [describe]].        |
+          | (2) Amendment: Section [number] applies to this work [as   |
+          |     if it read: "[new text]" / with the following added:   |
+          |     "[added text]"].                                       |
+          | (3) Override: Instead of Section [number], the following   |
+          |     applies to this work: "[text]".                        |
+          +------------------------------------------------------------+
+
+      (f) NOTICE File in Another Format. The following is an example
+          of how to give the content of a NOTICE file in a format or
+          medium other than that of the original NOTICE file, as
+          Section 3(c)(ii) allows, such as on an "About" or "Credits"
+          screen, in a printed manual, or in a PDF or HTML document:
+
+          +------------------------------------------------------------+
+          | The following is the content of the NOTICE file of         |
+          | [name of the Work][, as it pertains to this product]:      |
+          |                                                            |
+          | [the complete text of those attribution notices, and of    |
+          | any statements under Section 3(c)(iii), that pertain to    |
+          | the Covered Material, without changing their substance]    |
+          +------------------------------------------------------------+
+
+          Give the statement and the text together, wherever such
+          notices normally appear. The text may be reformatted (for
+          example, with different fonts, line breaks, or layout), but
+          none of the required notices or statements may be left out.
+          Delete any bracketed text that does not apply, and complete
+          the rest.
+
+   END OF TERMS AND CONDITIONS
+
+Full text of the Mozilla Public License 2.0 (licenses/MPL-2.0.txt):
+
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. "Contributor"
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor's Contribution.
+
+1.3. "Contribution"
+    means Covered Software of a particular Contributor.
+
+1.4. "Covered Software"
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. "Incompatible With Secondary Licenses"
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. "Executable Form"
+    means any form of the work other than Source Code Form.
+
+1.7. "Larger Work"
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. "License"
+    means this document.
+
+1.9. "Licensable"
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. "Modifications"
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. "Patent Claims" of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. "Secondary License"
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. "Source Code Form"
+    means the form of the work preferred for making modifications.
+
+1.14. "You" (or "Your")
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, "You" includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, "control" means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party's
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients' rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients' rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an "as is"       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party's negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party's ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - "Incompatible With Secondary Licenses" Notice
+---------------------------------------------------------
+
+  This Source Code Form is "Incompatible With Secondary Licenses", as
+  defined by the Mozilla Public License, v. 2.0.
+
+
+------------------------------------------------------------------------
+
+2. Rules and Localization
+=========================
+
+2.1 Built-in Rules (Linkumori-Rulesets)
+---------------------------------------
+
+Files:
+- data/linkumori-rules.yaml — CLN 1.0 source (edit this file)
+- data/linkumori-rules.json — expanded JSON, generated by node linkumori.js build
+- data/linkumori-rules-min.json.lz4 — LZ4 runtime bundle, generated by node linkumori.js build
+
+Notice Files:
+- NOTICE.txt ("Linkumori Rulesets" notice)
+- data/linkumori-rules.yaml.txt
+- data/linkumori-rules.json.txt
+- data/linkumori-rules-min.json.lz4.txt
+
+Source: https://github.com/Linkumori/Linkumori-Rulesets, converted to CLN
+1.0. The bundled source is maintained in data/linkumori-rules.yaml; its
+metadata and sidecar notices preserve the upstream provenance.
+
+Authorship and additional modifications: For the avoidance of doubt,
+Subham Mahesh, the author of Linkumori, is also the licensor and copyright
+holder of the Linkumori-Rulesets ruleset. The YAML source distributed with
+Linkumori includes additional modifications by Subham Mahesh that were not
+previously released in the Linkumori-Rulesets repository.
+
+Copyright: © 2026 Subham Mahesh
+
+License: The 21st Century Liberation License, Version 1.0, with Contributor
+Variations "MPL-2.0 Grant", which also grants the Mozilla Public
+License 2.0 (MPL-2.0) (full texts in 1.10)
+
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. "Contributor"
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor's Contribution.
+
+1.3. "Contribution"
+    means Covered Software of a particular Contributor.
+
+1.4. "Covered Software"
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. "Incompatible With Secondary Licenses"
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. "Executable Form"
+    means any form of the work other than Source Code Form.
+
+1.7. "Larger Work"
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. "License"
+    means this document.
+
+1.9. "Licensable"
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. "Modifications"
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. "Patent Claims" of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. "Secondary License"
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. "Source Code Form"
+    means the form of the work preferred for making modifications.
+
+1.14. "You" (or "Your")
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, "You" includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, "control" means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party's
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients' rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients' rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an "as is"       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party's negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party's ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - "Incompatible With Secondary Licenses" Notice
+---------------------------------------------------------
+
+  This Source Code Form is "Incompatible With Secondary Licenses", as
+  defined by the Mozilla Public License, v. 2.0.
+
+
+------------------------------------------------------------------------
+
+2.2 Localization
+----------------
+
+Every locale file under _locales/ is written and maintained by Subham
+Mahesh and licensed under The 21st Century Liberation License, Version
+1.0, with Contributor Variations "MPL-2.0 Grant", which also grants the
+Mozilla Public License 2.0 (MPL-2.0) (full texts in 1.10). The
+"Linkumori locale files" notice in NOTICE.txt covers all 55 locale
+files.
+
+Language                  File                            Copyright
+-----------------------   -----------------------------   -------------------------
+English                   _locales/en/messages.json       © 2025-2026 Subham Mahesh
+German                    _locales/de/messages.json       © 2026 Subham Mahesh
+Arabic                    _locales/ar/messages.json       © 2026 Subham Mahesh
+Traditional Chinese       _locales/zh_TW/messages.json    © 2026 Subham Mahesh
+French                    _locales/fr/messages.json       © 2026 Subham Mahesh
+Spanish                   _locales/es/messages.json       © 2026 Subham Mahesh
+Hungarian                 _locales/hu/messages.json       © 2026 Subham Mahesh
+Russian                   _locales/ru/messages.json       © 2026 Subham Mahesh
+Italian                   _locales/it/messages.json       © 2026 Subham Mahesh
+Indonesian                _locales/id/messages.json       © 2026 Subham Mahesh
+Japanese                  _locales/ja/messages.json       © 2026 Subham Mahesh
+Korean                    _locales/ko/messages.json       © 2026 Subham Mahesh
+Dutch                     _locales/nl/messages.json       © 2026 Subham Mahesh
+Ukrainian                 _locales/uk/messages.json       © 2026 Subham Mahesh
+Chinese Simplified        _locales/zh_CN/messages.json    © 2026 Subham Mahesh
+Polish                    _locales/pl/messages.json       © 2026 Subham Mahesh
+Portuguese (Portugal)     _locales/pt_PT/messages.json    © 2026 Subham Mahesh
+Portuguese (Brazil)       _locales/pt_BR/messages.json    © 2026 Subham Mahesh
+Slovenian                 _locales/sl/messages.json       © 2026 Subham Mahesh
+Swedish                   _locales/sv/messages.json       © 2026 Subham Mahesh
+Thai                      _locales/th/messages.json       © 2026 Subham Mahesh
+Turkish                   _locales/tr/messages.json       © 2026 Subham Mahesh
+Amharic                   _locales/am/messages.json       © 2026 Subham Mahesh
+Bulgarian                 _locales/bg/messages.json       © 2026 Subham Mahesh
+Bengali                   _locales/bn/messages.json       © 2026 Subham Mahesh
+Catalan                   _locales/ca/messages.json       © 2026 Subham Mahesh
+Czech                     _locales/cs/messages.json       © 2026 Subham Mahesh
+Danish                    _locales/da/messages.json       © 2026 Subham Mahesh
+Greek                     _locales/el/messages.json       © 2026 Subham Mahesh
+English (Australia)       _locales/en_AU/messages.json    © 2026 Subham Mahesh
+English (UK)              _locales/en_GB/messages.json    © 2026 Subham Mahesh
+English (US)              _locales/en_US/messages.json    © 2026 Subham Mahesh
+Spanish (Latin America)   _locales/es_419/messages.json   © 2026 Subham Mahesh
+Estonian                  _locales/et/messages.json       © 2026 Subham Mahesh
+Persian                   _locales/fa/messages.json       © 2026 Subham Mahesh
+Finnish                   _locales/fi/messages.json       © 2026 Subham Mahesh
+Filipino                  _locales/fil/messages.json      © 2026 Subham Mahesh
+Gujarati                  _locales/gu/messages.json       © 2026 Subham Mahesh
+Hebrew                    _locales/he/messages.json       © 2026 Subham Mahesh
+Hindi                     _locales/hi/messages.json       © 2026 Subham Mahesh
+Croatian                  _locales/hr/messages.json       © 2026 Subham Mahesh
+Kannada                   _locales/kn/messages.json       © 2026 Subham Mahesh
+Lithuanian                _locales/lt/messages.json       © 2026 Subham Mahesh
+Latvian                   _locales/lv/messages.json       © 2026 Subham Mahesh
+Malayalam                 _locales/ml/messages.json       © 2026 Subham Mahesh
+Marathi                   _locales/mr/messages.json       © 2026 Subham Mahesh
+Malay                     _locales/ms/messages.json       © 2026 Subham Mahesh
+Norwegian                 _locales/no/messages.json       © 2026 Subham Mahesh
+Romanian                  _locales/ro/messages.json       © 2026 Subham Mahesh
+Slovak                    _locales/sk/messages.json       © 2026 Subham Mahesh
+Serbian                   _locales/sr/messages.json       © 2026 Subham Mahesh
+Swahili                   _locales/sw/messages.json       © 2026 Subham Mahesh
+Tamil                     _locales/ta/messages.json       © 2026 Subham Mahesh
+Telugu                    _locales/te/messages.json       © 2026 Subham Mahesh
+Vietnamese                _locales/vi/messages.json       © 2026 Subham Mahesh
+
+License: The 21st Century Liberation License, Version 1.0, with Contributor
+Variations "MPL-2.0 Grant", which also grants the Mozilla Public
+License 2.0 (MPL-2.0) (full texts in 1.10)
+
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. "Contributor"
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor's Contribution.
+
+1.3. "Contribution"
+    means Covered Software of a particular Contributor.
+
+1.4. "Covered Software"
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. "Incompatible With Secondary Licenses"
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. "Executable Form"
+    means any form of the work other than Source Code Form.
+
+1.7. "Larger Work"
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. "License"
+    means this document.
+
+1.9. "Licensable"
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. "Modifications"
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. "Patent Claims" of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. "Secondary License"
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. "Source Code Form"
+    means the form of the work preferred for making modifications.
+
+1.14. "You" (or "Your")
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, "You" includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, "control" means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party's
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients' rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients' rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an "as is"       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party's negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party's ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - "Incompatible With Secondary Licenses" Notice
+---------------------------------------------------------
+
+  This Source Code Form is "Incompatible With Secondary Licenses", as
+  defined by the Mozilla Public License, v. 2.0.
+
+
+------------------------------------------------------------------------
+
+3. Third-Party Components
+=========================
+
+3.1 Unmodified Third-Party Components
+-------------------------------------
+
+3.1.1 Public Suffix List Data
+-----------------------------
+
+File: data/public_suffix_list.dat
+
+Information: data/public_suffix_list-information.txt
+
+Source: https://publicsuffix.org/list/public_suffix_list.dat
+Upstream Project: Public Suffix List
+Copyright: see https://publicsuffix.org/
+This is a third-party file.
+License: Mozilla Public License 2.0 (MPL-2.0)
+
+The file is bundled as downloaded. The build does not fetch or update it.
+
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. "Contributor"
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor's Contribution.
+
+1.3. "Contribution"
+    means Covered Software of a particular Contributor.
+
+1.4. "Covered Software"
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. "Incompatible With Secondary Licenses"
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. "Executable Form"
+    means any form of the work other than Source Code Form.
+
+1.7. "Larger Work"
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. "License"
+    means this document.
+
+1.9. "Licensable"
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. "Modifications"
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. "Patent Claims" of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. "Secondary License"
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. "Source Code Form"
+    means the form of the work preferred for making modifications.
+
+1.14. "You" (or "Your")
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, "You" includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, "control" means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party's
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients' rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients' rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an "as is"       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party's negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party's ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - "Incompatible With Secondary Licenses" Notice
+---------------------------------------------------------
+
+  This Source Code Form is "Incompatible With Secondary Licenses", as
+  defined by the Mozilla Public License, v. 2.0.
+
+
+------------------------------------------------------------------------
+
+3.1.2 YAML Library (Rules Editor)
+---------------------------------
+
+File: tools/rules-editor/yaml.js
+
+Upstream Project: yaml 2.8.0
+Repository: https://github.com/eemeli/yaml
+Copyright: Copyright Eemeli Aro
+License: ISC License
+Licence file: tools/rules-editor/yaml-src/LICENSE-yaml
+
+yaml.js is the unmodified yaml package, built as a single browser file by
+tools/rules-editor/yaml-src/ (bun install && bun run build). It is used
+only by the standalone rules editor in tools/. It is not part of the
+extension and is excluded from the extension package by .build-ignore.
+
+The rules CLI (linkumori.js) also uses the yaml package as an npm
+dependency (package.json). It is installed by your package manager and is
+not included in the source tree or in the packaged extension.
+
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+------------------------------------------------------------------------
+
+4. Font Components
+==================
+
+4.1 MFB Oldstyle Font
+---------------------
+
+Font Files:
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Regular.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Italic.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Bold.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-BoldItalic.woff2
+- ui/fonts/MFB-Oldstyle/COPYING
+
+Font Name: MFB Oldstyle
+Version: 2.200 (release v2.2)
+Designer: Daniel Benjamin Miller, after Century Oldstyle by Morris Fuller Benton (American Type Founders, 1909)
+Source: https://github.com/dbenjaminmiller/mfb-oldstyle
+License: CC0 1.0 Universal (public domain dedication)
+SPDX-License-Identifier: CC0-1.0
+
+The fonts are the release's OpenType files converted to WOFF2, a lossless
+compression of the same font data; no glyphs, metrics or names were changed.
+
+CC0 1.0 Universal
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator and
+subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the
+purpose of contributing to a commons of creative, cultural and scientific
+works ("Commons") that the public can reliably and without fear of later
+claims of infringement build upon, modify, incorporate in other works, reuse
+and redistribute as freely as possible in any form whatsoever and for any
+purposes, including without limitation commercial purposes. These owners may
+contribute to the Commons to promote the ideal of a free culture and the
+further production of creative, cultural and scientific works, or to gain
+reputation or greater distribution for their Work in part through the use and
+efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation
+of additional consideration or compensation, the person associating CC0 with a
+Work (the "Affirmer"), to the extent that he or she is an owner of Copyright
+and Related Rights in the Work, voluntarily elects to apply CC0 to the Work
+and publicly distribute the Work under its terms, with knowledge of his or her
+Copyright and Related Rights in the Work and the meaning and intended legal
+effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not limited
+to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display, communicate,
+  and translate a Work;
+
+  ii. moral rights retained by the original author(s) and/or performer(s);
+
+  iii. publicity and privacy rights pertaining to a person's image or likeness
+  depicted in a Work;
+
+  iv. rights protecting against unfair competition in regards to a Work,
+  subject to the limitations in paragraph 4(a), below;
+
+  v. rights protecting the extraction, dissemination, use and reuse of data in
+  a Work;
+
+  vi. database rights (such as those arising under Directive 96/9/EC of the
+  European Parliament and of the Council of 11 March 1996 on the legal
+  protection of databases, and under any national implementation thereof,
+  including any amended or successor version of such directive); and
+
+  vii. other similar, equivalent or corresponding rights throughout the world
+  based on applicable law or treaty, and any national implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention of,
+applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and
+unconditionally waives, abandons, and surrenders all of Affirmer's Copyright
+and Related Rights and associated claims and causes of action, whether now
+known or unknown (including existing as well as future claims and causes of
+action), in the Work (i) in all territories worldwide, (ii) for the maximum
+duration provided by applicable law or treaty (including future time
+extensions), (iii) in any current or future medium and for any number of
+copies, and (iv) for any purpose whatsoever, including without limitation
+commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes
+the Waiver for the benefit of each member of the public at large and to the
+detriment of Affirmer's heirs and successors, fully intending that such Waiver
+shall not be subject to revocation, rescission, cancellation, termination, or
+any other legal or equitable action to disrupt the quiet enjoyment of the Work
+by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason be
+judged legally invalid or ineffective under applicable law, then the Waiver
+shall be preserved to the maximum extent permitted taking into account
+Affirmer's express Statement of Purpose. In addition, to the extent the Waiver
+is so judged Affirmer hereby grants to each affected person a royalty-free,
+non transferable, non sublicensable, non exclusive, irrevocable and
+unconditional license to exercise Affirmer's Copyright and Related Rights in
+the Work (i) in all territories worldwide, (ii) for the maximum duration
+provided by applicable law or treaty (including future time extensions), (iii)
+in any current or future medium and for any number of copies, and (iv) for any
+purpose whatsoever, including without limitation commercial, advertising or
+promotional purposes (the "License"). The License shall be deemed effective as
+of the date CC0 was applied by Affirmer to the Work. Should any part of the
+License for any reason be judged legally invalid or ineffective under
+applicable law, such partial invalidity or ineffectiveness shall not
+invalidate the remainder of the License, and in such case Affirmer hereby
+affirms that he or she will not (i) exercise any of his or her remaining
+Copyright and Related Rights in the Work or (ii) assert any associated claims
+and causes of action with respect to the Work, in either case contrary to
+Affirmer's express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+  a. No trademark or patent rights held by Affirmer are waived, abandoned,
+  surrendered, licensed or otherwise affected by this document.
+
+  b. Affirmer offers the Work as-is and makes no representations or warranties
+  of any kind concerning the Work, express, implied, statutory or otherwise,
+  including without limitation warranties of title, merchantability, fitness
+  for a particular purpose, non infringement, or the absence of latent or
+  other defects, accuracy, or the present or absence of errors, whether or not
+  discoverable, all to the greatest extent permissible under applicable law.
+
+  c. Affirmer disclaims responsibility for clearing rights of other persons
+  that may apply to the Work or any use thereof, including without limitation
+  any person's Copyright and Related Rights in the Work. Further, Affirmer
+  disclaims responsibility for obtaining any necessary consents, permissions
+  or other rights required for any use of the Work.
+
+  d. Affirmer understands and acknowledges that Creative Commons is not a
+  party to this document and has no duty or obligation with respect to this
+  CC0 or use of the Work.
+
+For more information, please see
+<http://creativecommons.org/publicdomain/zero/1.0/>
+
+
+------------------------------------------------------------------------
+
+Important Notice
+================
+
+The third-party components in sections 3 and 4 are bundled without changes
+to their content (the fonts are only converted to WOFF2, as described in 4.1).
+Changes to the add-on's files are recorded as described below.
+
+Where Modifications Are Recorded
+--------------------------------
+
+Modifications are recorded in three places:
+
+1. Inline notices in the header of each modified file.
+2. NOTICE.txt, which holds the notices for the locale files, the
+   built-in rules and the icons, and the sidecar notices next to
+   individual files (for example data/*.txt).
+3. COMMIT_HISTORY.md, which lists every commit by file, author and date.
+
+How to read them:
+
+- If a file's inline notice is limited, check for a file-specific notice file
+  and COMMIT_HISTORY.md. If neither covers that file, the inline notice is
+  the final modification record.
+- If a file-specific notice file exists, also check the file's inline notice
+  and COMMIT_HISTORY.md. If neither covers that file, the notice file is the
+  final modification record.
+- Some files have no inline notice and are not listed in COMMIT_HISTORY.md;
+  a separate notice file may be provided instead.
+- Older modifications may not appear in COMMIT_HISTORY.md.
+- Not every source file has been modified, but review the notices in all
+  source files and notice files.
+
+COMMIT_HISTORY.md
+-----------------
+
+COMMIT_HISTORY.md is regenerated from the Git log and committed by the
+"Update Commit History On Push" GitHub Actions workflow on every push, so it is
+included in the repository and in the source archives attached to GitHub
+releases. If the copy you received is missing or out of date, regenerate it
+from a Git clone with full history:
+
+    git clone https://github.com/Linkumori/linkumori-firefox.git
+
+    cd linkumori-firefox
+
+    node linkumori.js commit-history
+
+This reads git log, so it does not work in a source tree without the .git
+directory (for example, an extracted .zip). Use a Unix-like system (macOS or
+Linux) if possible; the scripts are designed and tested there.
+
+------------------------------------------------------------------------
+
+Build Instructions
+==================
+
+The build is fully offline. It does not download rules, the Public Suffix List
+or any other data, and it does not regenerate the PNG icons, which are
+committed to the repository.
+
+Requirements
+------------
+
+- Node.js 18 or later (https://nodejs.org/en) or Bun 1.2 or
+  later (https://bun.com/docs/installation).
+- Project dependencies — the rules CLI needs the yaml package:
+
+      npm install
+
+  or
+
+      bun install
+
+- web-ext — needed only to package the extension.
+
+      npm install --global web-ext
+
+  or
+
+      bun add --global web-ext
+
+  or
+
+      brew install web-ext
+
+  Linkumori is not affiliated with, endorsed by, sponsored by, or operated by
+  Mozilla. web-ext is an external tool that you install, update and
+  configure yourself.
+
+1. Build the Rules
+------------------
+
+    node linkumori.js build
+
+or bun start. This validates data/linkumori-rules.yaml without rewriting
+it, then writes data/linkumori-rules.json and
+data/linkumori-rules-min.json.lz4. The same YAML source always produces the
+same rule outputs.
+
+Other rules CLI commands:
+
+Command                                     Purpose
+-----------------------------------------   ------------------------------------------------
+node linkumori.js lint-rules [file]         Check a YAML or JSON rule file
+node linkumori.js yaml-to-json [in] [out]   Expand rule sets and write JSON
+node linkumori.js json-to-yaml [in] [out]   Expand rule sets and write YAML
+node linkumori.js show-rule <text> [file]   Find provider rules by provider, ID or rule text
+node linkumori.js commit-history            Write COMMIT_HISTORY.md from the Git log
+node linkumori.js help                      List the commands
+
+2. Package the Extension
+------------------------
+
+    npm run package
+
+or bun run package. This runs the rules build from step 1, then
+web-ext build with the exclusions in .build-ignore. Build tools, tests,
+documentation, svg/, Template.txt, data/linkumori-rules.yaml and
+data/url-config.json are left out of the package.
+
+Output: web-ext-artifacts/linkumori-<version>.zip, where <version> is
+the version in manifest.json.
+
+3. Regenerate License.txt
+-------------------------
+
+    node scripts/build-license.js
+
+This reads the licence texts from licenses/ and the contributor variations
+from CONTRIBUTOR_VARIATIONS.txt. Run it after changing Template.txt or any
+of those source files.
+
+This is not part of the package step. License.txt is committed and is shown
+on the extension's Legal page.
+
+4. Run the Tests (optional)
+---------------------------
+
+    npm test
+
+Signing
+-------
+
+Official releases are signed by Mozilla through the "Build and Sign Extension"
+GitHub Actions workflow. It packages the extension, then runs
+scripts/amo-upload.js, which uploads the package and a git archive of the
+source to addons.mozilla.org with the WEB_EXT_API_KEY, WEB_EXT_API_SECRET
+and WEB_EXT_CHANNEL secrets.
+
+That script submits a new version of the add-on ID in manifest.json, so it
+only works with credentials for that add-on. To sign your own build, change
+the add-on ID in manifest.json and use your own addons.mozilla.org API keys,
+for example with web-ext sign. Signing sends your package and credentials to
+Mozilla's signing service under Mozilla's terms.
+
+Load the Built Extension in Firefox
+-----------------------------------
+
+Linkumori requires Firefox 140 or later.
+
+Temporary load (unsigned):
+1. Open about:debugging#/runtime/this-firefox.
+2. Click Load Temporary Add-on….
+3. Select web-ext-artifacts/linkumori-<version>.zip, or manifest.json in
+   the project folder.
+
+Signed extension:
+1. Open about:addons.
+2. Drag the signed .xpi file onto the page.

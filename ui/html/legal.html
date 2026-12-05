@@ -1,0 +1,363 @@
+<!--
+  ============================================================
+  Linkumori — legal.html
+  ============================================================
+  Copyright (c) 2025 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   File created
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+  Modified 2026-12-05: add a download link for the bundled NOTICE.txt.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="linkumori_aboutPageTitle"></title>
+
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/page-legal.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65"
+                      fill="none"
+                      stroke="var(--logo-accent)"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+                <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35"
+                      fill="none"
+                      stroke="var(--logo-accent)"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28"
+                         fill="var(--logo-accent)"/>
+            </svg>
+
+            <div class="header-text">
+                <h1 data-i18n="linkumori_header_title"></h1>
+                <span class="version-badge" id="version"></span>
+            </div>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" data-i18n-aria="linkumori_themeToggleAriaLabel">
+            <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+        </button>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="container">
+        <!-- Welcome Section -->
+        <h2 id="welcome-section-header" class="section-header" data-i18n="linkumori_welcomeHeading"></h2>
+        <div id="welcome-section-card" class="card">
+            <p data-i18n="linkumori_welcomeDescription"></p>
+            <ul class="features">
+                <li data-i18n="linkumori_feature1"></li>
+                <li data-i18n="linkumori_feature2"></li>
+                <li data-i18n="linkumori_feature3"></li>
+                <li data-i18n="linkumori_feature4"></li>
+            </ul>
+            <div class="button-group">
+                <a id="open-settings-btn" href="settings.html" class="btn btn-primary" data-i18n="linkumori_openSettings"></a>
+                <button id="welcome-next-btn" class="btn btn-secondary" type="button" data-i18n="linkumori_welcome_next_button"></button>
+            </div>
+        </div>
+
+        <h2 id="optional-features-section-header" class="section-header" data-i18n="linkumori_legal_optional_features_heading">Disabled Features You May Want to Enable</h2>
+        <div id="optional-features-section-card" class="card">
+            <p class="optional-features-intro" data-i18n="linkumori_legal_optional_features_description">
+                These optional protections start disabled by default. Turn on the ones you want, then save and reload Linkumori.
+            </p>
+
+            <div class="feature-toggle-list">
+                <div class="feature-toggle-row">
+                    <button id="legal-search-link-fix-enabled-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-search-link-fix-enabled-title" aria-describedby="legal-search-link-fix-enabled-description"></button>
+                    <div class="feature-toggle-meta">
+                        <h3 id="legal-search-link-fix-enabled-title" class="feature-toggle-title" data-i18n="linkumori_search_link_fix_enabled">Search Link Fix</h3>
+                        <p id="legal-search-link-fix-enabled-description" class="feature-toggle-description" data-i18n="linkumori_search_link_fix_enabled_description">Enable Linkumori's search-result link cleanup for supported search engines.</p>
+                    </div>
+                </div>
+
+                <div class="feature-toggle-row">
+                    <button id="legal-redirection-enabled-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-redirection-enabled-title" aria-describedby="legal-redirection-enabled-description"></button>
+                    <div class="feature-toggle-meta">
+                        <h3 id="legal-redirection-enabled-title" class="feature-toggle-title" data-i18n="linkumori_redirection_enabled">Redirection</h3>
+                        <p id="legal-redirection-enabled-description" class="feature-toggle-description" data-i18n="linkumori_redirection_enabled_description">Allow advanced redirection cleaning for supported rules. This can change how some links behave.</p>
+                    </div>
+                </div>
+
+                <div class="feature-toggle-row">
+                    <button id="legal-etag-filtering-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-etag-filtering-title" aria-describedby="legal-etag-filtering-description"></button>
+                    <div class="feature-toggle-meta">
+                        <h3 id="legal-etag-filtering-title" class="feature-toggle-title" data-i18n="linkumori_etag_filtering_enabled">ETag Filtering</h3>
+                        <p id="legal-etag-filtering-description" class="feature-toggle-description" data-i18n="linkumori_etag_filtering_enabled_description">Filter ETag-based tracking where supported so cached resources reveal less identifying information.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optional-features-actions">
+                <p id="optional-features-note" class="optional-features-note" data-i18n="linkumori_legal_optional_features_note">
+                    Changes are saved only when you use the button on the right.
+                </p>
+                <button id="optional-feature-save-btn" class="btn btn-primary" type="button" disabled data-i18n="linkumori_legal_optional_features_save_button">Save and reload Linkumori</button>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Section -->
+        <h2 id="privacy-section-header" class="section-header" data-i18n="linkumori_privacyPolicySection"></h2>
+        <div id="privacy-section-card" class="card">
+            <p data-i18n="linkumori_privacyDescription"></p>
+            <p id="legal-consent-notice" data-i18n="linkumori_legal_consent_notice_default"></p>
+
+            <div class="privacy-status-container">
+                <div id="legal-consent-status" class="privacy-status not-accepted">
+                    <span class="status-dot"></span>
+                    <span id="legal-consent-status-text" data-i18n="linkumori_legal_consent_status_required"></span>
+                </div>
+            </div>
+
+            <div class="privacy-version-row">
+                <label id="privacy-version-label" class="privacy-version-label" for="privacy-version-selector" data-i18n="linkumori_privacy_version_label"></label>
+                <select id="privacy-version-selector" class="privacy-version-select"></select>
+                <div id="privacy-version-help" class="privacy-version-help" data-i18n="linkumori_privacyVersionDescription"></div>
+            </div>
+
+            <!-- Permission Status Display - Moved here to appear right after privacy description -->
+
+
+
+
+
+            <div id="privacy-content" class="content-area loading">
+                <span data-i18n="linkumori_loadingPrivacyPolicy"></span>
+            </div>
+
+            <div class="controls-row">
+                <div class="button-group">
+                    <button type="button" id="copy-privacy-btn" class="btn btn-secondary" disabled>
+                        <span data-i18n="linkumori_copyText"></span>
+                    </button>
+                    <button type="button" id="download-privacy-btn" class="btn btn-secondary" disabled>
+                        <span data-i18n="linkumori_downloadText"></span>
+                    </button>
+                    <button id="legal-adult-consent-open-btn" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_consent_confirm_age_button">Confirm age</button>
+                    <button id="legal-consent-accept-btn" class="btn btn-secondary" type="button" disabled data-i18n="linkumori_popup_consent_accept_button"></button>
+                    <button id="legal-consent-withdraw-info-btn" class="btn btn-danger" type="button" data-i18n="linkumori_legal_consent_withdraw_button"></button>
+                </div>
+            </div>
+            <p id="legal-consent-withdraw-note" class="info-note" data-i18n="linkumori_legal_consent_withdraw_note"></p>
+        </div>
+
+        <!-- License Section -->
+        <h2 id="license-section-header" class="section-header" data-i18n="linkumori_licenseSection"></h2>
+        <div id="license-section-card" class="card">
+            <p data-i18n="linkumori_licenseDescription"></p>
+
+            <div id="license-content" class="content-area loading">
+                <span data-i18n="linkumori_loadingLicense"></span>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="copy-license-btn" class="btn btn-secondary" disabled>
+                    <span data-i18n="linkumori_copyText"></span>
+                </button>
+                <button type="button" id="download-license-btn" class="btn btn-secondary" disabled>
+                    <span data-i18n="linkumori_downloadText"></span>
+                </button>
+            </div>
+
+            <!-- Plain-text copies of the full licence texts and notices bundled with the add-on. -->
+            <div class="button-group">
+                <a id="download-notice-btn" href="../../NOTICE.txt" download="NOTICE.txt" class="btn btn-secondary">
+                    <span data-i18n="linkumori_downloadText"></span> NOTICE.txt
+                </a>
+                <a id="download-contributor-variations-btn" href="../../CONTRIBUTOR_VARIATIONS.txt" download="CONTRIBUTOR_VARIATIONS.txt" class="btn btn-secondary">
+                    <span data-i18n="linkumori_downloadText"></span> <span data-i18n="linkumori_popup_html_contributor_variations_link">Contributor Variations (MPL-2.0 Grant)</span>
+                </a>
+                <button type="button" id="download-mpl-btn" class="btn btn-secondary">
+                    <span data-i18n="linkumori_downloadText"></span> MPL-2.0
+                </button>
+                <button type="button" id="download-liberation-btn" class="btn btn-secondary">
+                    <span data-i18n="linkumori_downloadText"></span> 21st Century Liberation License 1.0
+                </button>
+                <button type="button" id="download-cc0-btn" class="btn btn-secondary">
+                    <span data-i18n="linkumori_downloadText"></span> CC0-1.0
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="withdraw-consent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="withdraw-consent-modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="withdraw-consent-modal-title" class="modal-title" data-i18n="linkumori_legal_consent_withdraw_modal_title"></h2>
+                <button id="withdraw-consent-modal-close" class="modal-close" type="button" data-i18n-aria="linkumori_legal_consent_withdraw_modal_close" aria-label="">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="withdraw-consent-modal-intro" data-i18n="linkumori_legal_consent_withdraw_modal_intro"></p>
+                <p id="withdraw-consent-modal-deletion" data-i18n="linkumori_legal_consent_withdraw_modal_deletion"></p>
+                <p id="withdraw-consent-modal-remote" data-i18n="linkumori_legal_consent_withdraw_modal_remote"></p>
+                <p id="withdraw-consent-modal-uninstall-self" data-i18n="linkumori_legal_consent_withdraw_modal_uninstall_self"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="withdraw-consent-modal-uninstall" class="btn btn-danger" type="button" data-i18n="linkumori_legal_consent_withdraw_modal_uninstall_button"></button>
+                <button id="withdraw-consent-modal-acknowledge" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_consent_withdraw_modal_close"></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="withdraw-uninstall-confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="withdraw-uninstall-confirm-modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="withdraw-uninstall-confirm-modal-title" class="modal-title" data-i18n="linkumori_legal_consent_withdraw_uninstall_confirm_title"></h2>
+                <button id="withdraw-uninstall-confirm-modal-close" class="modal-close" type="button" data-i18n-aria="linkumori_legal_consent_withdraw_uninstall_confirm_cancel" aria-label="">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="withdraw-uninstall-confirm-modal-intro" data-i18n="linkumori_legal_consent_withdraw_uninstall_confirm_intro"></p>
+                <p id="withdraw-uninstall-confirm-modal-warning" data-i18n="linkumori_legal_consent_withdraw_uninstall_confirm_warning"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="withdraw-uninstall-confirm-modal-cancel" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_consent_withdraw_uninstall_confirm_cancel"></button>
+                <button id="withdraw-uninstall-confirm-modal-proceed" class="btn btn-danger" type="button" data-i18n="linkumori_legal_consent_withdraw_uninstall_confirm_button"></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legal-adult-consent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-adult-consent-modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="legal-adult-consent-modal-title" class="modal-title" data-i18n="linkumori_legal_adult_consent_modal_title">Age confirmation required</h2>
+                <button id="legal-adult-consent-modal-close" class="modal-close" type="button" data-i18n-aria="linkumori_legal_adult_consent_modal_cancel" aria-label="">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="legal-adult-consent-modal-intro" data-i18n="linkumori_legal_adult_consent_modal_intro">Linkumori can only continue if you confirm that you are 18 years or older, or legally an adult in your jurisdiction. This age confirmation applies to Privacy Policy acceptance.</p>
+                <p id="legal-adult-consent-modal-stop" data-i18n="linkumori_legal_adult_consent_modal_stop">If you cannot confirm this, Linkumori will remain paused and the Privacy Policy cannot be accepted.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="legal-adult-consent-modal-cancel" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_adult_consent_modal_cancel">Cancel</button>
+                <button id="legal-adult-consent-modal-decline" class="btn btn-danger" type="button" data-i18n="linkumori_legal_adult_consent_modal_decline">I am not an adult</button>
+                <button id="legal-adult-consent-modal-confirm" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_adult_consent_modal_confirm">Confirm age</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legal-document-review-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-document-review-modal-title" style="display: none;">
+        <div class="modal-card document-review-modal">
+            <div class="modal-header">
+                <h2 id="legal-document-review-modal-title" class="modal-title" data-i18n="linkumori_legal_document_review_modal_title">Review document</h2>
+                <button id="legal-document-review-modal-close" class="modal-close" type="button" data-i18n-aria="linkumori_legal_document_review_modal_cancel" aria-label="">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="legal-document-review-modal-intro" data-i18n="linkumori_legal_document_review_modal_intro">Read the current document before accepting it.</p>
+                <div id="legal-document-review-privacy-version-row" class="privacy-version-row" style="display: none;">
+                    <label id="legal-document-review-privacy-version-label" class="privacy-version-label" for="legal-document-review-privacy-version-selector" data-i18n="linkumori_privacy_version_label"></label>
+                    <select id="legal-document-review-privacy-version-selector" class="privacy-version-select"></select>
+                    <div id="legal-document-review-privacy-version-help" class="privacy-version-help" data-i18n="linkumori_privacyVersionDescription"></div>
+                </div>
+                <div id="legal-document-review-modal-content" class="content-area document-review-content"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="legal-document-review-modal-cancel" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_document_review_modal_cancel">Cancel</button>
+                <button id="legal-document-review-modal-accept" class="btn btn-secondary" type="button" data-i18n="linkumori_legal_document_review_modal_accept">Accept this document</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legal-redirection-warning-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-redirection-warning-modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="legal-redirection-warning-modal-title" class="modal-title" data-i18n="linkumori_redirection_warning_modal_title"></h2>
+                <button id="legal-redirection-warning-modal-close" class="modal-close" type="button" data-i18n-aria="linkumori_redirection_warning_modal_cancel" aria-label="">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-inline-banner">
+                    <strong data-i18n="linkumori_redirection_warning_modal_advanced_warning"></strong>
+                </div>
+                <p data-i18n="linkumori_redirection_warning_modal_main_warning"></p>
+                <p data-i18n="linkumori_redirection_warning_modal_recommendation"></p>
+                <h3 class="feature-toggle-title" data-i18n="linkumori_redirection_warning_modal_risks_title"></h3>
+                <ul>
+                    <li data-i18n="linkumori_redirection_warning_modal_risk_1"></li>
+                    <li data-i18n="linkumori_redirection_warning_modal_risk_2"></li>
+                    <li data-i18n="linkumori_redirection_warning_modal_risk_3"></li>
+                    <li data-i18n="linkumori_redirection_warning_modal_risk_4"></li>
+                </ul>
+                <p data-i18n="linkumori_redirection_warning_modal_final_warning"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="legal-redirection-warning-cancel" class="btn btn-secondary" type="button" data-i18n="linkumori_redirection_warning_modal_cancel"></button>
+                <a href="#" id="legal-redirection-warning-audit" class="btn btn-secondary" role="button" target="_blank" rel="noopener" data-i18n="linkumori_setting_html_audit_button"></a>
+                <button id="legal-redirection-warning-continue" class="btn btn-danger" type="button" data-i18n="linkumori_redirection_warning_modal_continue"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+
+
+
+
+
+
+
+
+
+    <script type="module" src="entries/legal.js"></script>
+</body>
+</html>

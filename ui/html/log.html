@@ -1,0 +1,184 @@
+<!--
+  ============================================================
+  Linkumori — log.html
+  ============================================================
+  Copyright (c) 2025–2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   First modification
+  2025-08-21   Subham Mahesh   Second modification
+  2025-09-05   Subham Mahesh   Third modification
+  2026-06-10   Subham Mahesh   Replaced logger emoji glyphs with SVG icons
+  2026-12-02   Subham Mahesh   Use redrawn first-party registry icons
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-i18n="linkumori_log_html_page_title">Linkumori Log</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/page-log.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <header class="header">
+        <div class="header-content">
+            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35,50 35 H65 Q80 35,80 50 Q80 65,65 65 H60 M65 50 Q65 65,50 65 H35 Q20 65,20 50 Q20 35,35 35 H40" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+            </svg>
+            <div class="header-text"><h1 id="page-title" data-i18n="linkumori_log_html_page_title">Linkumori Log</h1><span class="version-badge" id="version"></span></div>
+        </div>
+    </header>
+    <div id="logging-banner" data-i18n="linkumori_logger_logging_disabled_banner">Logging is off — switch it on with the Logging button to capture new entries.</div>
+    <main id="main-content" tabindex="-1" class="container">
+        <nav class="view-nav" data-i18n-aria="linkumori_logViewNavAriaLabel" aria-label="Log views">
+            <button type="button" id="nav-dashboard" class="view-nav-btn active" data-i18n="linkumori_log_nav_dashboard">Dashboard</button>
+            <button type="button" id="nav-logger" class="view-nav-btn" data-i18n="linkumori_log_nav_logs">Logs</button>
+        </nav>
+        <section id="dashboard-view" class="view-panel active" aria-label="Log dashboard">
+            <div class="stats-dashboard">
+                <div class="stats-cards">
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_total_entries">Total entries</div><div id="stats-total-entries" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_changed_urls">Changed URLs</div><div id="stats-changed-entries" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_unique_rules">Unique rules</div><div id="stats-unique-rules" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_unique_domains">Unique domains</div><div id="stats-unique-domains" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_unique_providers">Unique providers</div><div id="stats-unique-providers" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_unique_methods">Unique methods</div><div id="stats-unique-methods" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_unique_resource_types">Unique resource types</div><div id="stats-unique-resource-types" class="stats-value">0</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_earliest">Earliest</div><div id="stats-earliest" class="stats-value" style="font-size:12px;">—</div></div>
+                    <div class="stats-card"><div class="stats-label" data-i18n="linkumori_log_stats_latest">Latest</div><div id="stats-latest" class="stats-value" style="font-size:12px;">—</div></div>
+                </div>
+                <section class="chart-panel" aria-labelledby="chart-title">
+                    <div class="chart-head">
+                        <h2 id="chart-title" class="chart-title" data-i18n="linkumori_log_stats_chart_title">Most active rules</h2>
+                        <div class="chart-controls"><label for="stats-chart-type" data-i18n="linkumori_log_stats_chart_type">Chart</label>
+                            <select id="stats-chart-type" class="chart-select"><option value="pie" data-i18n="linkumori_log_stats_chart_type_pie">Pie</option></select>
+                            <button type="button" id="stats-chart-reload" class="btn btn-primary chart-reload-btn" data-i18n="linkumori_log_stats_chart_reload" data-i18n-title="linkumori_log_stats_chart_reload_title">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrap"><canvas id="stats-chart-canvas" class="chart-canvas" aria-label="Rule activity chart"></canvas>
+                        <div id="stats-chart-empty" class="chart-empty" data-i18n="linkumori_log_stats_chart_no_data">No activity to show yet.</div>
+                        <div id="stats-chart-tooltip" class="chart-tooltip" role="status"></div>
+                    </div>
+                </section>
+                <div class="stats-panels">
+                    <section class="stats-panel"><h3 data-i18n="linkumori_log_stats_top_rules">Top rules</h3><table class="stats-mini-table"><thead><tr><th data-i18n="linkumori_log_stats_rule_col">Rule</th><th data-i18n="linkumori_log_stats_count_col">Count</th></tr></thead><tbody id="stats-top-rules"></tbody></table></section>
+                    <section class="stats-panel"><h3 data-i18n="linkumori_log_stats_top_domains">Top domains</h3><table class="stats-mini-table"><thead><tr><th data-i18n="linkumori_log_stats_domain_col">Domain</th><th data-i18n="linkumori_log_stats_count_col">Count</th></tr></thead><tbody id="stats-top-domains"></tbody></table></section>
+                    <section class="stats-panel"><h3 data-i18n="linkumori_log_stats_top_providers">Top providers</h3><table class="stats-mini-table"><thead><tr><th data-i18n="linkumori_log_stats_provider_col">Provider</th><th data-i18n="linkumori_log_stats_count_col">Count</th></tr></thead><tbody id="stats-top-providers"></tbody></table></section>
+                    <section class="stats-panel"><h3 data-i18n="linkumori_log_stats_top_methods">Top methods</h3><table class="stats-mini-table"><thead><tr><th data-i18n="linkumori_log_stats_method_col">Method</th><th data-i18n="linkumori_log_stats_count_col">Count</th></tr></thead><tbody id="stats-top-methods"></tbody></table></section>
+                    <section class="stats-panel"><h3 data-i18n="linkumori_log_stats_top_resource_types">Top resource types</h3><table class="stats-mini-table"><thead><tr><th data-i18n="linkumori_log_stats_resource_type_col">Resource types</th><th data-i18n="linkumori_log_stats_count_col">Count</th></tr></thead><tbody id="stats-top-resource-types"></tbody></table></section>
+                </div>
+            </div>
+        </section>
+        <section id="logger-view" class="view-panel" aria-label="Live activity log">
+            <div class="button-controls">
+                <div id="live-dot" aria-hidden="true"></div>
+                <button type="button" class="btn btn-secondary" id="btn-logging" aria-pressed="false"><span class="btn-icon" aria-hidden="true"></span><span class="btn-label">Logging off</span></button>
+                <button type="button" class="btn btn-danger" id="btn-clear" aria-label="Clear"><span class="btn-icon" aria-hidden="true">
+                        <span data-linkumori-icon="delete-log" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;icon-svg&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    </span><span class="btn-label" data-i18n="linkumori_logger_btn_clear">Clear view</span></button>
+                <button type="button" class="btn btn-secondary" id="btn-scroll" aria-label="Auto-scroll" aria-pressed="true"><span class="btn-icon" aria-hidden="true">
+                        <span data-linkumori-icon="unfold-more" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;icon-svg&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    </span><span class="btn-label" data-i18n="linkumori_logger_btn_autoscroll">Auto-scroll</span></button>
+                <button type="button" class="btn btn-secondary" id="btn-group" aria-pressed="false"><span class="btn-icon" aria-hidden="true">
+                        <span data-linkumori-icon="sort" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;icon-svg&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    </span><span class="btn-label" data-logger-text="linkumori_logger_btn_group">Group by rule</span></button>
+                <button type="button" class="btn btn-secondary" id="btn-copy-summary"><span class="btn-icon" aria-hidden="true">
+                        <span data-linkumori-icon="copy" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;icon-svg&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    </span><span class="btn-label" data-logger-text="linkumori_logger_btn_copy_summary">Copy summary</span></button>
+                <button type="button" class="btn btn-success" id="btn-export-live"><span class="btn-icon" aria-hidden="true">
+                        <span data-linkumori-icon="download" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;icon-svg&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    </span><span class="btn-label" data-logger-text="linkumori_logger_btn_export">Export</span></button>
+                <button type="button" id="reset-log-btn" class="btn btn-danger" data-i18n-title="linkumori_log_html_reset_button_title"><span id="reset-log-btn-text" data-i18n="linkumori_log_html_reset_button">Reset saved log</span></button>
+                <label id="import-log-btn" class="btn btn-success file-input-wrapper" data-i18n-title="linkumori_log_html_import_button_title"><span id="import-log-btn-text" data-i18n="linkumori_log_html_import_button">Import log</span><input type="file" name="file" id="import-log" accept=".json,application/json"/></label>
+                <span id="logger-toolbar-status" role="status" aria-live="polite"></span>
+            </div>
+            <div class="table-container">
+                <div class="table-controls">
+                    <div class="search-control"><label for="filter-input" data-i18n="linkumori_logger_filter_label">Filter</label><input type="search" id="filter-input" data-i18n-placeholder="linkumori_logger_filter_placeholder" placeholder="Filter entries…"></div>
+                    <div class="length-control"><label for="tab-filter" data-i18n="linkumori_logger_tab_filter_label">Tab</label><select id="tab-filter"><option value="all" data-i18n="linkumori_logger_tab_all">All tabs</option></select></div>
+                    <div class="length-control"><label for="action-filter" data-logger-text="linkumori_logger_action_filter_label">Action</label><select id="action-filter"><option value="all" data-logger-text="linkumori_logger_filter_all">All</option><option value="modified" data-logger-text="linkumori_logger_action_modified">Modified</option><option value="blocked" data-logger-text="linkumori_logger_action_blocked">Blocked</option><option value="redirected" data-logger-text="linkumori_logger_action_redirected">Redirected</option><option value="allowed" data-logger-text="linkumori_logger_action_allowed">Allowed</option><option value="info" data-logger-text="linkumori_logger_action_info">Info</option></select></div>
+                    <div class="length-control"><label for="type-filter" data-logger-text="linkumori_logger_type_filter_label">Type</label><select id="type-filter"><option value="all" data-logger-text="linkumori_logger_filter_all">All</option></select></div>
+                    <span id="status-bar">0 entries</span>
+                </div>
+                <div class="table-responsive"><div id="log-scroll-container">
+                    <table class="log-table" id="log-table"><thead><tr>
+                        <th data-i18n="linkumori_logger_col_time">Time</th><th data-i18n="linkumori_logger_col_action">Action</th><th data-i18n="linkumori_logger_col_rule">Rule</th><th data-i18n="linkumori_logger_col_provider">Provider</th><th data-i18n="linkumori_logger_col_pattern">Pattern</th><th data-i18n="linkumori_logger_col_type">Type</th><th data-i18n="linkumori_logger_col_method">Method</th><th data-i18n="linkumori_logger_col_url">URL</th>
+                    </tr></thead><tbody id="log-tbody"></tbody></table>
+                    <table class="log-table" id="group-table" style="display:none"><thead><tr><th data-i18n="linkumori_logger_col_rule">Rule</th><th data-i18n="linkumori_logger_col_provider">Provider</th><th data-logger-text="linkumori_logger_col_hits">Hits</th><th data-i18n="linkumori_logger_col_action">Action</th><th data-i18n="linkumori_logger_col_type">Type</th><th data-logger-text="linkumori_logger_col_last_seen">Last seen</th></tr></thead><tbody id="group-tbody"></tbody></table>
+                    <div id="empty-state" class="visible"><span data-i18n="linkumori_logger_empty_state">No log entries match these filters.</span></div>
+                </div></div>
+                <div class="pagination-footer"><span id="footer-status">0 entries</span></div>
+            </div>
+            <aside id="detail-panel" aria-label="Selected log details">
+                <div id="detail-header"><span id="detail-title" data-i18n="linkumori_logger_detail_title">Entry detail</span><button type="button" id="detail-close" data-i18n-aria="linkumori_button_close" data-i18n-title="linkumori_button_close" aria-label="Close" title="Close">×</button></div>
+                <div id="detail-panel-inner"></div><div id="detail-actions" aria-live="polite"></div>
+            </aside>
+        </section>
+    </main>
+    <div id="loading-overlay" class="loading-overlay" aria-hidden="true"><div class="loading-spinner"></div></div>
+
+
+
+
+
+
+
+    <script type="module" src="entries/log.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+/*
+ * Linkumori shared UI stylesheet.
+ * Copyright (c) 2026 Subham Mahesh
+ * SPDX-License-Identifier: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0
+ *
+ * Licensed under The 21st Century Liberation License, Version 1.0 (the
+ * "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+ * and distribute this work, with or without changes, only in compliance
+ * with the License. You may obtain a copy of the License in the license
+ * file accompanying this work.
+ * Unless required by applicable law or agreed to in writing, this work
+ * is distributed under the License on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+ * the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The "MPL-2.0 Grant" Contributor Variation is set out in
+ * CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+ * If You use this work under the License alone, without this
+ * Contributor Variation and its MPL-2.0 grant, remove these two reference
+ * lines and this instruction. Also remove 'with Contributor Variations
+ * "MPL-2.0 Grant"' above and change any SPDX line to match.
+ */
+
+:root[data-theme="midnight"] {
+            /* Primary Background Colors - Default Dark Theme */
+            --bg-primary: #0f172a;      
+            --bg-secondary: #1e293b;    
+            --bg-tertiary: #334155;     
+            --button-primary: #2563eb;  
+            --button-hover: #3b82f6;    
+            --logo-bg: #ffffff;          
+            --logo-accent: #2563eb; 
+            --text-button-primary: #ffffff;
+            --text-primary: #f8fafc;     
+            --text-secondary: #cbd5e1;  
+            --text-muted: #94a3b8;      
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.25);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --input-focus: #3b82f6;
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+        /* Light theme */
+        :root[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #2563eb;
+            --text-primary: #334155;
+            --text-button-primary: #ffffff;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --input-border: rgba(0, 0, 0, 0.1);
+            --button-primary: #2563eb;
+            --button-hover: #1e40af;      
+            --input-focus: #1e3a8a;
+            --logo-bg: #2563eb;          
+            --logo-accent: #f1f5f9;
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        /* Ice Cold theme */
+        :root[data-theme="icecold"] {
+            --bg-primary: #e5eaf5;
+            --bg-secondary: #f3f7fd;
+            --bg-tertiary: #d7e8f6;
+            --button-primary: #8458b3;
+            --button-hover: #a28089;
+            --logo-bg: #ffffff;
+            --logo-accent: #8458b3;
+            --text-button-primary: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --border-color: rgba(148, 163, 184, 0.35);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --input-bg: #ffffff;
+            --input-border: rgba(148, 163, 184, 0.45);
+            --input-focus: #8458b3;
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        /* Zen Grey theme */
+        :root[data-theme="dark"] {
+            --bg-primary: #0f111a;
+            --bg-secondary: #161a24;
+            --bg-tertiary: #232838;
+            --button-primary: #2f3648;
+            --button-hover: #232838;
+            --logo-bg: #ffffff;
+            --logo-accent: #2f3648;
+            --text-button-primary: #ffffff;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --shadow-color: rgba(0, 0, 0, 0.35);
+            --input-bg: rgba(255, 255, 255, 0.06);
+            --input-border: rgba(255, 255, 255, 0.14);
+            --input-focus: #8ab4e6;
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+        /* Sunset Orange theme */
+       :root[data-theme="sunset"] {
+    --bg-primary: #f5f3f0;
+    --bg-secondary: #fffdfb;
+    --bg-tertiary: #fff6f2;
+    --button-primary: #f76f53;
+    --button-hover: #c85a3e;
+    --logo-bg: #ffffff;
+    --logo-accent: #f76f53;
+    --text-button-primary: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #565656;
+    --text-muted: #565656;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --shadow-color: rgba(0, 0, 0, 0.06);
+    --input-bg: rgba(0, 0, 0, 0.04);
+    --input-border: rgba(0, 0, 0, 0.15);
+    --input-focus: #f76f53;
+    --theme-icon-filter: brightness(0) saturate(100%);
+}
+
+        body {
+            margin: 0;
+            font-family: "MFB Oldstyle";
+            background: var(--bg-primary);
+            transition: background-color 0.2s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 2px 4px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-title {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .header-version {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .logo {
+            width: 24px;
+            height: 24px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Theme toggle button */
+        .theme-toggle-btn {
+            background: var(--bg-secondary);
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 28px;
+            height: 28px;
+            transition: all 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--bg-tertiary);
+        }
+        .theme-toggle-btn .linkumori-ui-icon {
+            width: 14px;
+            height: 14px;
+            transition: opacity 0.2s;
+            display: block;
+            filter: var(--theme-icon-filter);
+        }
+        .sun-icon {
+            opacity: 0;
+            position: absolute;
+        }
+        .moon-icon {
+            opacity: 1;
+        }
+        :root[data-theme="light"] .sun-icon { opacity: 1; }
+        :root[data-theme="light"] .moon-icon { opacity: 0; }
+
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .section-title {
+            color: var(--text-secondary);
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .url-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 8px;
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        .url-textarea:focus {
+            outline: none;
+            border-color: var(--input-focus);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: var(--button-primary);
+            color: var(--text-button-primary);
+            border: none;
+            font-family: "MFB Oldstyle";
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background: var(--button-hover);
+        }
+
+        .copy-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 2px 4px var(--shadow-color);
+            font-size: 13px;
+        }
+
+        /* Add smooth transitions for theme changes */
+        body * {
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+            }
+
+            .section {
+                padding: 14px;
+            }
+
+            .header {
+                padding: 10px;
+            }
+
+            .header-title {
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+        }

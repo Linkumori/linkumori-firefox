@@ -1,0 +1,36 @@
+{
+  "name": "linkumori-cli",
+  "version": "1.0.0",
+  "description": "Linkumori Firefox Extension and CLN rule build tool",
+  "main": "linkumori.js",
+  "type": "module",
+  "scripts": {
+    "start": "bun run linkumori.js",
+    "make": "node ./linkumori.js",
+    "package": "node ./scripts/build-extension.js",
+    "gh": "bun ./scripts/git-workflow.js",
+    "changelog:auto": "bun ./scripts/update-changelog-from-commits.js",
+    "test": "node tests/run-all.cjs",
+    "benchmark": "node --experimental-vm-modules tests/benchmark-cleaning.cjs",
+    "format": "npx --yes prettier@3.6.2 --write \"**/*.{js,cjs,mjs}\"",
+    "format:check": "npx --yes prettier@3.6.2 --check \"**/*.{js,cjs,mjs}\""
+  },
+  "keywords": [
+    "linkumori",
+    "firefox",
+    "extension",
+    "build",
+    "cli",
+    "clean-urls"
+  ],
+  "author": "Subham Mahesh",
+  "license": "MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0",
+  "preferredInstaller": "bun",
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.2.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}

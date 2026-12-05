@@ -1,0 +1,73 @@
+# Linkumori — .github/workflows/regression-tests.yml
+# Copyright (c) 2026 Subham Mahesh
+# SPDX-License-Identifier: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0
+#
+# Licensed under The 21st Century Liberation License, Version 1.0 (the
+# "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+# and distribute this work, with or without changes, only in compliance
+# with the License. You may obtain a copy of the License in the license
+# file accompanying this work.
+# Unless required by applicable law or agreed to in writing, this work
+# is distributed under the License on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+# the License for the specific language governing permissions and
+# limitations under the License.
+#
+# The "MPL-2.0 Grant" Contributor Variation is set out in
+# CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+# If You use this work under the License alone, without this
+# Contributor Variation and its MPL-2.0 grant, remove these two reference
+# lines and this instruction. Also remove 'with Contributor Variations
+# "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+name: Regression Tests
+
+# Runs the URL cleaning regression suite (tests/regression-suite.json) in Node
+# and lints the bundled rules, on every push and pull request.
+
+on:
+  push:
+    branches:
+      - '**'
+    paths-ignore:
+      - 'COMMIT_HISTORY.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # The CLI reads the YAML rules source with the `yaml` package.
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Show Node version
+        run: node --version
+
+      # Exits 1 when any case fails; failures are printed in the log.
+      - name: Run regression suite
+        run: bun run test
+
+      - name: Lint rules source (YAML)
+        run: node linkumori.js lint-rules data/linkumori-rules.yaml
+
+      - name: Lint bundled rules (LZ4)
+        run: node linkumori.js lint-rules data/linkumori-rules-min.json.lz4

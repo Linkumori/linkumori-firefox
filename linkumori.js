@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+/*
+ * Linkumori — linkumori.js
+ * Copyright (c) 2025–2026 Subham Mahesh
+ * SPDX-License-Identifier: MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0
+ *
+ * Licensed under The 21st Century Liberation License, Version 1.0 (the
+ * "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+ * and distribute this work, with or without changes, only in compliance
+ * with the License. You may obtain a copy of the License in the license
+ * file accompanying this work.
+ * Unless required by applicable law or agreed to in writing, this work
+ * is distributed under the License on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+ * the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The "MPL-2.0 Grant" Contributor Variation is set out in
+ * CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+ * If You use this work under the License alone, without this
+ * Contributor Variation and its MPL-2.0 grant, remove these two reference
+ * lines and this instruction. Also remove 'with Contributor Variations
+ * "MPL-2.0 Grant"' above and change any SPDX line to match.
+ *
+ * Linkumori rules build and inspection commands.
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
+import { execFileSync } from 'node:child_process';
+
+// The shared modules are plain scripts that publish globals, and the rule
+// modules read LinkumoriCLN while they load. Static imports of such files
+// are not always run in order (Bun runs them as CommonJS, ahead of or
+// between the others), so each is imported only after the one before it.
+for (const file of [
+  'linkumori_cln.js',
+  'linkumori_rule_ids.js',
+  'linkumori_rule_defaults.js',
+  'linkumori_rule_sets.js',
+  'linkumori_rule_patches.js',
+  'linkumori_removeparam.js',
+  'linkumori_lz4_block.js'
+])
+  await import(new URL(`./src/shared/${file}`, import.meta.url).href);
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_SOURCE = path.join(root, 'data/linkumori-rules.yaml');
+const DEFAULT_JSON = path.join(root, 'data/linkumori-rules.json');
+const DEFAULT_BUNDLE = path.join(root, 'data/linkumori-rules-min.json.lz4');
+const CLN = globalThis.LinkumoriCLN;
+const ruleFields = new Set(CLN.RULE_KEYS);
+
+function isObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+function textOf(entry) {
+  return typeof entry === 'string' ? entry : isObject(entry) ? String(entry.matchPattern || '') : '';
+}
+function readData(filename) {
+  if (/\.lz4$/i.test(filename)) {
+    return fs
+      .readFile(filename)
+      .then(bytes => JSON.parse(globalThis.LinkumoriLZ4.decompressToString(new Uint8Array(bytes))));
+  }
+  return fs.readFile(filename, 'utf8').then(text => (/\.ya?ml$/i.test(filename) ? parseYaml(text) : JSON.parse(text)));
+}
+function compileRegex(source, flags = '') {
+  try {
+    new RegExp(source, flags);
+    return true;
+  } catch (error) {
+    return error.message;
+  }
+}
+function validFixedRedirectTarget(value) {
+  let target = value;
+  try {
+    for (let i = 0; i < 10 && !/^https?:\/\//i.test(target) && /%[0-9a-f]{2}/i.test(target); i++)
+      target = decodeURIComponent(target);
+  } catch (_) {}
+  return globalThis.LinkumoriRuleIds.isValidRedirectTarget(target);
+}
+// What is wrong with a rule's "preprocessors" list (CLN 1.0 §Rule objects).
+function preprocessorProblems(preprocessors, where) {
+  if (preprocessors === undefined) return [];
+  if (!Array.isArray(preprocessors)) return [`${where}.preprocessors must be a list`];
+  const { PREPROCESSOR_TYPES, MAX_PREPROCESSORS } = CLN;
+  if (preprocessors.length > MAX_PREPROCESSORS)
+    return [`${where}.preprocessors may have at most ${MAX_PREPROCESSORS} steps`];
+  const problems = [];
+  preprocessors.forEach((step, index) => {
+    const here = `${where}.preprocessors[${index}]`;
+    if (!isObject(step) || !PREPROCESSOR_TYPES.includes(step.type))
+      problems.push(`${here} needs a "type": one of ${PREPROCESSOR_TYPES.join(', ')}`);
+    else if (
+      step.inputs !== undefined &&
+      !(Array.isArray(step.inputs) && step.inputs.every(n => Number.isInteger(n) && n >= 1))
+    )
+      problems.push(`${here}.inputs must be a list of capture group numbers; leave it out for every value`);
+  });
+  return problems;
+}
+// `remote`: check the file as the extension checks a remote file, which
+// must arrive written out (no "defaults", no "ruleSets").
+function lintRules(data, { remote = false } = {}) {
+  const errors = [],
+    warnings = [];
+  if (!isObject(data)) return { errors: ['Rule file must be an object'], warnings };
+  if (!isObject(data.providers)) errors.push('"providers" must be an object');
+  const versionProblem = globalThis.LinkumoriRuleIds.findClnVersionProblem(data);
+  if (versionProblem) errors.push(versionProblem);
+  // Unknown provider fields, single patterns instead of lists, and "all".
+  errors.push(...CLN.findWrittenFormProblems(data, { remote }));
+  errors.push(...globalThis.LinkumoriRuleDefaults.findRuleDefaultsProblems(data.defaults));
+  errors.push(...globalThis.LinkumoriRulePatches.findRulePatchProblems(data.patches));
+  const setProblems = globalThis.LinkumoriRuleSets.findRuleSetProblems(data);
+  errors.push(...setProblems.errors);
+  warnings.push(...setProblems.warnings);
+  if (setProblems.errors.length) return { errors, warnings };
+  // Validate the entries an include expands to, including collisions with
+  // entries written directly in the provider.
+  data = globalThis.LinkumoriRuleSets.expandRuleSets(data);
+  for (const [providerName, provider] of Object.entries(data.providers || {})) {
+    if (!isObject(provider)) {
+      errors.push(`${providerName}: provider must be an object`);
+      continue;
+    }
+    if ('domainPatterns' in provider && ('regexPattern' in provider || 'hostHints' in provider)) {
+      if (provider.regexPattern) errors.push(`${providerName}: use domainPatterns or regexPattern, not both`);
+    }
+    for (const section of CLN.RULE_LISTS) {
+      if (provider[section] === undefined) continue;
+      if (!Array.isArray(provider[section])) {
+        errors.push(`${providerName}.${section} must be a list`);
+        continue;
+      }
+      provider[section].forEach((entry, index) => {
+        const where = `${providerName}.${section}[${index}]`,
+          text = textOf(entry);
+        if (!text) {
+          errors.push(`${where} needs non-empty text or an object with matchPattern`);
+          return;
+        }
+        if (isObject(entry)) {
+          for (const key of Object.keys(entry))
+            if (!ruleFields.has(key)) errors.push(`${where}: unknown rule key "${key}"`);
+          if (entry.order !== undefined && entry.order !== null && !Number.isFinite(entry.order))
+            errors.push(`${where}.order must be a number or null`);
+          if (entry.flags !== undefined && typeof entry.flags !== 'string') errors.push(`${where}.flags must be text`);
+          if (entry.flags && compileRegex('', entry.flags) !== true) errors.push(`${where}.flags are invalid`);
+          errors.push(...preprocessorProblems(entry.preprocessors, where));
+          if (entry.decodeTarget !== undefined && typeof entry.decodeTarget !== 'boolean')
+            errors.push(`${where}.decodeTarget must be true or false`);
+          if (entry.defaultScheme !== undefined && !CLN.DEFAULT_SCHEMES.includes(entry.defaultScheme))
+            errors.push(`${where}.defaultScheme must be ${CLN.DEFAULT_SCHEMES.map(s => `"${s}"`).join(' or ')}`);
+          for (const key of CLN.REDIRECT_RULE_OBJECT_KEYS)
+            if (entry[key] !== undefined && !CLN.REDIRECT_LISTS.includes(section))
+              errors.push(`${where}.${key} only applies in ${CLN.REDIRECT_LISTS.join(' and ')}`);
+        }
+        if (text.includes('$removeparam')) {
+          const parsed = globalThis.LinkumoriRemoveParam.parseLinkumoriRemoveParamRule(text);
+          if (!parsed) errors.push(`${where}: malformed $removeparam filter`);
+          if (parsed?.value?.kind === 'regex' && !parsed.value.regex)
+            errors.push(`${where}: invalid parameter expression`);
+        }
+        if (section === 'redirections' && text.trim().startsWith('|')) {
+          const marker = text.indexOf('$redirect=');
+          const target = marker < 0 ? '' : text.slice(marker + '$redirect='.length).trim();
+          if (!validFixedRedirectTarget(target))
+            errors.push(`${where}: $redirect needs an absolute HTTP or HTTPS target`);
+        }
+        if (section === 'rawRules') {
+          const scoped = globalThis.LinkumoriRemoveParam.splitScopedRawRule(text);
+          const regex = scoped ? scoped.regex : text;
+          const problem = compileRegex(regex, isObject(entry) && typeof entry.flags === 'string' ? entry.flags : 'gi');
+          if (problem !== true) errors.push(`${where}: invalid regular expression (${problem})`);
+        }
+        if (section === 'exceptions' && !text.startsWith('|')) {
+          const problem = compileRegex(text, 'i');
+          if (problem !== true) errors.push(`${where}: invalid URL regular expression (${problem})`);
+        }
+      });
+    }
+    if (provider.regexPattern && compileRegex(provider.regexPattern, 'i') !== true)
+      errors.push(`${providerName}.regexPattern is invalid`);
+    for (const key of CLN.PROVIDER_BOOLEANS)
+      if (key in provider && typeof provider[key] !== 'boolean')
+        errors.push(`${providerName}.${key} must be true or false`);
+    const collisions = globalThis.LinkumoriRuleIds.findRuleCollisions(provider, text => text.includes('$removeparam'));
+    collisions.forEach(item =>
+      (item.severity === 'error' ? errors : warnings).push(`${providerName}: ${item.message}`)
+    );
+  }
+  return { errors, warnings };
+}
+function expand(data) {
+  const expanded = globalThis.LinkumoriRuleSets.expandRuleSets(data);
+  return globalThis.LinkumoriRuleDefaults.applyRuleFileDefaults(expanded);
+}
+async function lintFile(filename, options) {
+  const data = await readData(filename),
+    result = lintRules(data, options);
+  for (const warning of result.warnings) console.warn(`warning: ${warning}`);
+  for (const error of result.errors) console.error(`error: ${error}`);
+  console.log(
+    result.errors.length
+      ? `Invalid rule file (${result.errors.length} error(s))`
+      : `Valid rule file${result.warnings.length ? ` with ${result.warnings.length} warning(s)` : ''}`
+  );
+  return result.errors.length === 0;
+}
+async function buildRules() {
+  const data = await readData(DEFAULT_SOURCE);
+  const result = lintRules(data);
+  for (const warning of result.warnings) console.warn(`warning: ${warning}`);
+  if (result.errors.length) {
+    result.errors.forEach(error => console.error(`error: ${error}`));
+    throw new Error('Fix rule errors before building');
+  }
+  const expanded = expand(data);
+  const json = `${JSON.stringify(expanded, null, 2)}\n`;
+  const compressed = globalThis.LinkumoriLZ4.compress(json);
+  await fs.writeFile(DEFAULT_JSON, json);
+  await fs.writeFile(DEFAULT_BUNDLE, compressed);
+  console.log(`Wrote ${path.relative(root, DEFAULT_JSON)} (${Buffer.byteLength(json)} bytes)`);
+  console.log(`Wrote ${path.relative(root, DEFAULT_BUNDLE)} (${compressed.byteLength} bytes)`);
+}
+async function convert(input, output, format) {
+  const data = await readData(input);
+  const result = lintRules(data);
+  if (result.errors.length) throw new Error(result.errors.join('\n'));
+  const prepared = expand(data);
+  const content = format === 'yaml' ? stringifyYaml(prepared) : `${JSON.stringify(prepared, null, 2)}\n`;
+  await fs.writeFile(output, content);
+  console.log(`Wrote ${path.resolve(output)}`);
+}
+async function showRule(query, filename = DEFAULT_JSON) {
+  const data = await readData(filename),
+    needle = String(query || '').toLowerCase();
+  for (const [name, provider] of Object.entries(data.providers || {})) {
+    for (const section of CLN.RULE_LISTS) {
+      for (const entry of provider[section] || []) {
+        const text = textOf(entry);
+        if (`${name} ${section} ${text} ${entry?.id || ''}`.toLowerCase().includes(needle)) {
+          console.log(`${name}.${section}: ${JSON.stringify(entry)}`);
+        }
+      }
+    }
+  }
+}
+function usage() {
+  console.log(`Linkumori rules tool
+
+Commands:
+  build                     Validate YAML and build JSON plus the LZ4 runtime bundle
+  lint-rules [file] [--remote]
+                            Check a YAML or JSON rule file; --remote checks it
+                            as a remote file, which must be written out
+  yaml-to-json [in] [out]   Expand rule sets and write JSON
+  json-to-yaml [in] [out]   Expand rule sets and write YAML
+  show-rule <text> [file]   Find provider rules by provider, id or rule text
+  commit-history            Write COMMIT_HISTORY.md from the git log
+  help                      Show this list`);
+}
+
+const [command = 'build', ...args] = process.argv.slice(2);
+try {
+  if (command === 'build') await buildRules();
+  else if (command === 'lint-rules') {
+    const remote = args.includes('--remote');
+    const file = args.find(arg => arg !== '--remote');
+    const ok = await lintFile(path.resolve(file || DEFAULT_SOURCE), { remote });
+    if (!ok) process.exitCode = 1;
+  } else if (command === 'yaml-to-json')
+    await convert(path.resolve(args[0] || DEFAULT_SOURCE), path.resolve(args[1] || DEFAULT_JSON), 'json');
+  else if (command === 'json-to-yaml')
+    await convert(path.resolve(args[0] || DEFAULT_JSON), path.resolve(args[1] || DEFAULT_SOURCE), 'yaml');
+  else if (command === 'show-rule') {
+    if (!args[0]) throw new Error('Pass text to search for');
+    await showRule(args[0], args[1] ? path.resolve(args[1]) : DEFAULT_JSON);
+  } else if (command === 'commit-history') {
+    // Used by the "Update Commit History On Push" workflow.
+    execFileSync(
+      process.execPath,
+      [path.join(root, 'scripts', 'update-changelog-from-commits.js'), '--commit-history', '--no-color'],
+      { cwd: root, stdio: 'inherit' }
+    );
+  } else if (command === 'help' || command === '--help' || command === '-h') usage();
+  else throw new Error(`Unknown command: ${command}`);
+} catch (error) {
+  console.error(error?.message || String(error));
+  process.exitCode = 1;
+}

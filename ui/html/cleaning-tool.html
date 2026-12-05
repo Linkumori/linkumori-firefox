@@ -1,0 +1,122 @@
+<!--
+  ============================================================
+  Linkumori — cleaning-tool.html
+  ============================================================
+  Copyright (c) 2025–2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  Repository: https://github.com/linkumori/linkumori
+
+  MODIFICATIONS
+  -------------
+  - New CSS
+  - New header with SVG logo
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   First modification
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="clean-urls-tool-title"></title>
+
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/page-cleaning-tool.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <header class="header" aria-labelledby="header-title">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+            <path d="M35 50 Q35 35,50 35 H65 Q80 35,80 50 V50 Q80 65,65 65 H60 M65 50 Q65 65,50 65 H35 Q20 65,20 50 V50 Q20 35,35 35 H40" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+            <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+        </svg>
+        <div class="header-meta">
+            <h1 id="header-title" class="header-title"></h1>
+            <span class="version header-version" id="version"></span>
+        </div>
+        <div class="header-actions">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="" data-i18n-aria="linkumori_themeToggleAriaLabel">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;cleaning-tool-sun-icon&quot;,&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;cleaning-tool-moon-icon&quot;,&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            </button>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1" class="container" aria-label="Linkumori batch URL cleaner">
+        <section class="section" aria-labelledby="input-urls-title">
+            <h2 id="input-urls-title" class="section-title"></h2>
+            <p id="input-urls-description" class="section-description"></p>
+            <textarea id="input-urls" class="url-textarea" spellcheck="false" autocomplete="off" aria-labelledby="input-urls-title" aria-describedby="input-urls-description"></textarea>
+        </section>
+        <section class="section" aria-labelledby="cleaned-urls-title">
+            <h2 id="cleaned-urls-title" class="section-title"></h2>
+            <textarea id="output-urls" class="url-textarea" readonly spellcheck="false" aria-labelledby="cleaned-urls-title"></textarea>
+            <div class="button-group">
+                <button type="button" id="clean-urls-button"></button>
+                <button type="button" id="copy-urls-button"></button>
+            </div>
+        </section>
+    </main>
+    <div id="copy-status" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+
+
+
+
+    <script type="module" src="entries/cleaning-tool.js"></script>
+</body>
+</html>

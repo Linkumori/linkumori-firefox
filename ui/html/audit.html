@@ -1,0 +1,210 @@
+<!--
+  ============================================================
+  Linkumori — audit.html
+  ============================================================
+  Copyright (c) 2025–2026 Subham Mahesh
+
+  Licensed under The 21st Century Liberation License, Version 1.0 (the
+  "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+  and distribute this work, with or without changes, only in compliance
+  with the License. You may obtain a copy of the License in the license
+  file accompanying this work.
+  Unless required by applicable law or agreed to in writing, this work
+  is distributed under the License on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+  the License for the specific language governing permissions and
+  limitations under the License.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  MODIFICATION HISTORY
+  ============================================================
+  2025-06-14   Subham Mahesh   File created
+
+  Note: Due to inline constraints, subsequent modifications may
+  not appear here. To view the full history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, listing all modifications by file,
+  author, and date.
+
+  IMPORTANT NOTES
+  ---------------
+  - The commit-history command reads the git log, so it needs a
+    git clone with full history; it does not work without .git.
+  - Older modifications may not appear in the generated
+    COMMIT_HISTORY.md.
+  - If a file's inline notice is limited, check for a separate
+    file-specific notice and COMMIT_HISTORY.md; if neither exists,
+    treat the inline notice as the final modification record.
+  - If a separate file-specific notice is provided, check the
+    file's inline notice and COMMIT_HISTORY.md; if neither exists,
+    treat the separate notice as the final modification record.
+  - Review individual modified source files for earlier notices.
+  - Some files may not contain notices within the file itself or
+    may not be listed in COMMIT_HISTORY.md; a separate notice
+    file may be provided instead.
+  - Not all source files have been modified, but review notices
+    in all source files and any separate notice files (.md or .txt).
+  ============================================================
+  Modified 2026-12-02 by Subham Mahesh: use shared first-party JavaScript UI icons.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="linkumori_audit_html_page_title"></title>
+
+
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/settings.css">
+        <link rel="stylesheet" href="../css/page-audit.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="linkumori_skip_to_main_content">Skip to main content</a>
+    <div class="header">
+        <div class="header-content">
+            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28"
+                    fill="var(--logo-accent)"/>
+            </svg>
+            <div class="header-text">
+                <h1 id="audit-page-title"></h1>
+                <span class="version-badge" id="audit-badge-label"></span>
+            </div>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="">
+            <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;audit-sun-icon&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;audit-moon-icon&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+        </button>
+    </div>
+
+    <main id="main-content" tabindex="-1" class="container">
+        <div id="status-message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <h2 class="section-header" id="audit-section-title"></h2>
+        <div class="card">
+            <div class="toggle-title" id="audit-viewer-title"></div>
+            <div class="field-description" id="audit-viewer-description"></div>
+            <div class="button-group audit-toolbar">
+                <button id="refresh-button" class="btn btn-primary" type="button"></button>
+                <button id="open-faq-button" class="btn btn-secondary audit-faq-button" type="button" aria-haspopup="dialog" aria-controls="faq-modal">
+                    <span data-linkumori-icon="help" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;}"></span>
+                    <span id="open-faq-button-text"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="audit-card-header">
+                <div>
+                    <div class="toggle-title" id="viewer-title"></div>
+                    <div class="field-description" id="viewer-source"></div>
+                    <div class="audit-view-controls">
+                        <button class="btn btn-secondary audit-view-btn active" id="source-button-bundled" type="button" data-source="bundled"></button>
+                        <button class="btn btn-secondary audit-view-btn" id="source-button-final" type="button" data-source="final"></button>
+                        <button class="btn btn-secondary audit-view-btn" id="source-button-custom" type="button" data-source="custom"></button>
+                        <button class="btn btn-secondary audit-view-btn" id="source-button-remote" type="button" data-source="remote"></button>
+                    </div>
+                </div>
+                <div id="viewer-meta" class="audit-meta"></div>
+            </div>
+            <pre id="viewer-json" class="form-input audit-json">{}</pre>
+        </div>
+
+        <div id="faq-modal" class="modal-overlay audit-modal" role="dialog" aria-modal="true" aria-labelledby="faq-modal-title" style="display: none;">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="header-content">
+                        <span data-linkumori-icon="help" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;logo&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span>
+                        <h2 id="faq-modal-title" class="modal-title"></h2>
+                    </div>
+                    <button id="close-faq-button" class="btn btn-secondary audit-modal-close" type="button" aria-label="">
+                        <span data-linkumori-icon="close-audit" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;}"></span>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <p class="field-description" id="faq-intro"></p>
+            <details class="faq-item" open>
+                <summary id="faq-audit-provider-title"></summary>
+                <div class="faq-answer" id="faq-audit-provider-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-override-title"></summary>
+                <div class="faq-answer" id="faq-override-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-regex-pattern-title"></summary>
+                <div class="faq-answer" id="faq-regex-pattern-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-domain-patterns-title"></summary>
+                <div class="faq-answer" id="faq-domain-patterns-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-rules-title"></summary>
+                <div class="faq-answer" id="faq-rules-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-exceptions-title"></summary>
+                <div class="faq-answer" id="faq-exceptions-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-redirections-title"></summary>
+                <div class="faq-answer" id="faq-redirections-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-methods-resources-title"></summary>
+                <div class="faq-answer" id="faq-methods-resources-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-block-redirect-tab-title"></summary>
+                <div class="faq-answer" id="faq-block-redirect-tab-body"></div>
+            </details>
+
+            <details class="faq-item">
+                <summary id="faq-fields-title"></summary>
+                <div class="faq-answer" id="faq-fields-body"></div>
+            </details>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+
+
+
+
+    <script type="module" src="entries/audit.js"></script>
+</body>
+</html>

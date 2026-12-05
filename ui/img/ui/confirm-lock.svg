@@ -1,0 +1,20 @@
+<!-- Copyright (c) 2026 Subham Mahesh
+     Licensed under The 21st Century Liberation License, Version 1.0 (the
+     "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+     and distribute this work, with or without changes, only in compliance
+     with the License. You may obtain a copy of the License in the license
+     file accompanying this work.
+     Unless required by applicable law or agreed to in writing, this work
+     is distributed under the License on an "AS IS" BASIS, WITHOUT
+     WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+     the License for the specific language governing permissions and
+     limitations under the License.
+
+     The "MPL-2.0 Grant" Contributor Variation is set out in
+     CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+     If You use this work under the License alone, without this
+     Contributor Variation and its MPL-2.0 grant, remove these two reference
+     lines and this instruction. Also remove 'with Contributor Variations
+     "MPL-2.0 Grant"' above and change any SPDX line to match.
+     Padlock icon for the settings confirmation dialog. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="14.6" r="1.3"/><path d="M12 15.9v1.8"/></svg>

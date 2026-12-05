@@ -1,0 +1,197 @@
+This NOTICE file covers Subham Mahesh's own material in Linkumori.
+
+If a copy You distribute does not include a file or other material that
+a notice below applies to, You may remove from that copy of this NOTICE
+file the notice for that material, or the parts of a notice that relate
+only to it (such as its entry in a list of files, its description, or
+its modification record).
+
+You may also correct or edit the licensing statements in this NOTICE
+file to reflect a license choice or removal of Contributor Variations,
+but only where the applicable license or Contributor Variations permit
+those changes.
+
+For material covered by "MPL-2.0 Grant" in CONTRIBUTOR_VARIATIONS.txt:
+- If You choose The 21st Century Liberation License, Version 1.0 alone,
+  You may update the relevant licensing statements and remove references
+  to that variation and its MPL-2.0 grant, and related removal
+  instructions.
+- If You choose the Mozilla Public License, Version 2.0 only, You may
+  replace the relevant licensing statements with the MPL notice quoted
+  in that document and remove references to The 21st Century Liberation
+  License, that variation, and related removal instructions.
+In either case, change any SPDX identifier for the affected material to
+match, as that document permits.
+
+Except for the omissions and edits permitted above, keep every notice,
+and every part of a notice, that pertains to material the copy
+includes.
+
+Linkumori
+Copyright 2025–2026 Subham Mahesh
+Licensed under The 21st Century Liberation License, Version 1.0, with
+Contributor Variations "MPL-2.0 Grant".
+Applies to: Subham Mahesh's own material in Linkumori.
+"MPL-2.0 Grant" also grants the Mozilla Public License, Version 2.0.
+The exact terms of this Contributor Variation are in
+CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+
+Linkumori locale files
+Copyright 2025–2026 Subham Mahesh
+Licensed under The 21st Century Liberation License, Version 1.0, with
+Contributor Variations "MPL-2.0 Grant".
+Applies to: _locales/<code>/messages.json for every locale listed below.
+
+  The "MPL-2.0 Grant" Contributor Variation is set out in
+  CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+  If You use this work under the License alone, without this
+  Contributor Variation and its MPL-2.0 grant, remove these two reference
+  lines and this instruction. Also remove 'with Contributor Variations
+  "MPL-2.0 Grant"' above and change any SPDX line to match.
+
+  am      Amharic
+  ar      Arabic
+  bg      Bulgarian
+  bn      Bengali
+  ca      Catalan
+  cs      Czech
+  da      Danish
+  de      German
+  el      Greek
+  en      English
+  en_AU   English (Australia) Localisation —
+  en_GB   English (Great Britain) Localisation —
+  en_US   English (USA)
+  es      Spanish
+  es_419  Spanish (Latin America and Caribbean)
+  et      Estonian
+  fa      Persian
+  fi      Finnish
+  fil     Filipino
+  fr      French
+  gu      Gujarati
+  he      Hebrew
+  hi      Hindi
+  hr      Croatian
+  hu      Hungarian
+  id      Indonesian
+  it      Italian
+  ja      Japanese
+  kn      Kannada
+  ko      Korean
+  lt      Lithuanian
+  lv      Latvian
+  ml      Malayalam
+  mr      Marathi
+  ms      Malay
+  nl      Dutch
+  no      Norwegian
+  pl      Polish
+  pt_BR   Portuguese (Brazil)
+  pt_PT   Portuguese (Portugal)
+  ro      Romanian
+  ru      Russian
+  sk      Slovak
+  sl      Slovenian
+  sr      Serbian
+  sv      Swedish
+  sw      Swahili
+  ta      Tamil
+  te      Telugu
+  th      Thai
+  tr      Turkish
+  uk      Ukrainian
+  vi      Vietnamese
+  zh_CN   Chinese (Simplified)
+  zh_TW   Traditional Chinese
+
+Linkumori Rulesets
+Copyright 2026 Subham Mahesh
+Licensed under The 21st Century Liberation License, Version 1.0, with
+Contributor Variations "MPL-2.0 Grant".
+Applies to: data/linkumori-rules.yaml, data/linkumori-rules.json and
+data/linkumori-rules-min.json.lz4.
+
+  Based on Linkumori-Rulesets
+  (https://github.com/Linkumori/Linkumori-Rulesets), converted to CLN
+  1.0. For the avoidance of doubt, Subham Mahesh, the author of
+  Linkumori, is also the licensor and copyright holder of the
+  Linkumori-Rulesets ruleset. The YAML source distributed with Linkumori
+  includes additional modifications authored by Subham Mahesh that were
+  not previously released in the Linkumori-Rulesets repository. The
+  metadata.urls.sourceCommit value identifies the upstream base
+  revision; it does not identify those additional modifications. Each
+  file has a sidecar notice (data/<file>.txt) with its source and
+  modification notice.
+
+Linkumori icons
+Copyright 2024–2026 Subham Mahesh
+Licensed under The 21st Century Liberation License, Version 1.0, with
+Contributor Variations "MPL-2.0 Grant".
+Applies to: ui/img/linkumori_icons.svg, linkumori_icon_disabled.svg and
+linkumori_icon_theme_*.svg, and the PNG icons generated from them on
+23/03/2026: icon16.png to icon128.png (from linkumori_icons.svg) and
+icon128_gray.png (from linkumori_icon_disabled.svg).
+
+  SVG modification record:
+
+  linkumori_icons.svg (source for icon16.png - icon128.png)
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_disabled.svg (source for icon128_gray.png)
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_theme_dark.svg
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    21/12/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_theme_icecold.svg
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    21/12/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_theme_light.svg
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    21/12/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_theme_midnight.svg
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    21/12/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh
+
+  linkumori_icon_theme_sunset.svg
+
+    Date             | Author
+    20/10/2024       | Subham Mahesh
+    15/11/2024       | Subham Mahesh
+    25/11/2024       | Subham Mahesh
+    21/12/2024       | Subham Mahesh
+    14/06/2025       | Subham Mahesh

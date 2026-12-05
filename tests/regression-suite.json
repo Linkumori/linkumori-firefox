@@ -1,0 +1,4277 @@
+{
+  "providers": {},
+  "cases": [
+    {
+      "id": "provider regexPattern + rules",
+      "dialect": "provider",
+      "input": "https://example.com/provider-rules/?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/provider-rules/?keep=1",
+      "providers": {
+        "provider-url-rules": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-rules(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "cleaning with no request counts as main_frame for resourceTypes",
+      "dialect": "provider",
+      "input": "https://example.com/no-request-main-frame/?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/no-request-main-frame/?keep=1",
+      "providers": {
+        "no-request-main-frame": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/no-request-main-frame(?:[/?#]|$)",
+          "rules": [
+            {
+              "matchPattern": "utm_source",
+              "resourceTypes": [
+                "main_frame",
+                "sub_frame"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "cleaning with no request skips rules for other request types",
+      "dialect": "provider",
+      "input": "https://example.com/no-request-xhr/?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/no-request-xhr/?utm_source=x&keep=1",
+      "providers": {
+        "no-request-xhr": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/no-request-xhr(?:[/?#]|$)",
+          "rules": [
+            "$removeparam=utm_source,xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider leaves an untouched URL exactly as it was",
+      "dialect": "provider",
+      "input": "https://example.com/provider-untouched/?q=a+b&ceid=US:en&empty=&keep=1",
+      "expectedOutput": "https://example.com/provider-untouched/?q=a+b&ceid=US:en&empty=&keep=1",
+      "providers": {
+        "provider-untouched": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-untouched(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider canonical clearurls dialect field rule",
+      "dialect": "provider",
+      "input": "https://example.com/provider-canonical/?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/provider-canonical/?keep=1",
+      "providers": {
+        "provider-canonical-clearurls": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-canonical(?:[/?#]|$)",
+          "hostHints": "||example.com^",
+          "rules": [
+            {
+              "id": "remove-utm-source",
+              "matchPattern": "utm_source"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider canonical unified linkumori-rules dialect",
+      "dialect": "provider",
+      "input": "https://example.com/provider-canonical-alias/?utm_medium=x&keep=1",
+      "expectedOutput": "https://example.com/provider-canonical-alias/?keep=1",
+      "providers": {
+        "provider-canonical-linkumori-unified": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-canonical-alias(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-utm-medium",
+              "matchPattern": "utm_medium"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider canonical clearurls dialect raw rule",
+      "dialect": "provider",
+      "input": "https://example.com/provider-canonical-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/provider-canonical-raw/?keep=1",
+      "providers": {
+        "provider-canonical-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-canonical-raw(?:[/?#]|$)",
+          "rules": [],
+          "rawRules": [
+            {
+              "id": "remove-raw",
+              "matchPattern": "[?&]raw=[^&#]*"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical linkumori raw rule",
+      "dialect": "provider",
+      "input": "https://example.com/core-section-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/core-section-raw/?keep=1",
+      "providers": {
+        "core-section-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-section-raw(?:[/?#]|$)",
+          "rules": [],
+          "rawRules": [
+            {
+              "id": "raw-rule",
+              "flags": "gi",
+              "matchPattern": "[?&]raw=[^&#]*"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical linkumori redirection rule",
+      "dialect": "provider",
+      "input": "https://example.com/core-section-redirect/go?target=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "core-section-redirection": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-section-redirect(?:[/?#]|$)",
+          "redirectTab": true,
+          "rules": [],
+          "redirections": [
+            {
+              "id": "redirect-rule",
+              "matchPattern": "^https?:\\/\\/example\\.com\\/core-section-redirect\\/go\\?target=([^&]+)$",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "canonical linkumori referral marketing rule",
+      "dialect": "provider",
+      "input": "https://example.com/core-section-referral/?tag=abc&keep=1",
+      "expectedOutput": "https://example.com/core-section-referral/?keep=1",
+      "providers": {
+        "core-section-referral": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-section-referral(?:[/?#]|$)",
+          "rules": [],
+          "referral": [
+            {
+              "id": "referral-rule",
+              "matchPattern": "tag"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "allowReferralMarketing": false
+      }
+    },
+    {
+      "id": "provider-level exception with canonical linkumori rule",
+      "dialect": "provider",
+      "input": "https://example.com/core-section-exception/keep/?utm_source=x",
+      "expectedOutput": "https://example.com/core-section-exception/keep/?utm_source=x",
+      "providers": {
+        "core-section-exception": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-section-exception(?:[/?#]|$)",
+          "exceptions": [
+            "^https?:\\/\\/example\\.com\\/core-section-exception/keep"
+          ],
+          "rules": [
+            {
+              "id": "remove-utm",
+              "matchPattern": "utm_source"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "core parity canonical active false rule",
+      "dialect": "provider",
+      "input": "https://example.com/core-inactive-rule/?utm_source=x",
+      "expectedOutput": "https://example.com/core-inactive-rule/?utm_source=x",
+      "providers": {
+        "core-inactive-rule": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-inactive-rule(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "inactive-remove",
+              "active": false,
+              "matchPattern": "utm_source"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "core parity canonical provider active false",
+      "dialect": "provider",
+      "input": "https://example.com/core-inactive-provider/?utm_source=x",
+      "expectedOutput": "https://example.com/core-inactive-provider/?utm_source=x",
+      "providers": {
+        "core-inactive-provider": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-inactive-provider(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-utm",
+              "matchPattern": "utm_source"
+            }
+          ],
+          "active": false
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "core parity canonical doubleUrlDecode preprocessor",
+      "dialect": "provider",
+      "input": "https://example.com/core-preprocessor/?target=hello%2520world",
+      "expectedOutput": "https://example.com/core-preprocessor/?target=hello%20world",
+      "providers": {
+        "core-preprocessor": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/core-preprocessor(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "decode-rewrite",
+              "preprocessors": [
+                {
+                  "type": "doubleUrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ],
+              "matchPattern": "target",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rawRules",
+      "dialect": "provider",
+      "input": "https://example.com/provider-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/provider-raw/?keep=1",
+      "providers": {
+        "provider-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-raw(?:[/?#]|$)",
+          "rules": [],
+          "rawRules": [
+            {
+              "id": "remove-raw",
+              "flags": "gi",
+              "matchPattern": "[?&]raw=[^&#]*"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules deletion that would break the URL leaves it unchanged",
+      "dialect": "provider",
+      "input": "https://example.com/raw-origin-broken/a/ref=1?x=1",
+      "expectedOutput": "https://example.com/raw-origin-broken/a?x=1",
+      "providers": {
+        "raw-origin-broken": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/raw-origin-broken(?:[/?#]|$)",
+          "rawRules": [
+            ":\\/\\/",
+            "\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules deletion that changes the host is a redirect to a valid target",
+      "dialect": "provider",
+      "input": "https://secure-bank.example.com/raw-origin-host?x=1",
+      "expectedOutput": "https://bank.example.com/raw-origin-host?x=1",
+      "providers": {
+        "raw-origin-host": {
+          "domainPatterns": [
+            "||secure-bank.example.com^"
+          ],
+          "rawRules": [
+            "secure-"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider referral",
+      "dialect": "provider",
+      "input": "https://example.com/provider-referral/?ref=x&keep=1",
+      "expectedOutput": "https://example.com/provider-referral/?keep=1",
+      "providers": {
+        "provider-referral": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-referral(?:[/?#]|$)",
+          "rules": [],
+          "referral": [
+            {
+              "id": "remove-referral",
+              "matchPattern": "ref"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "allowReferralMarketing": true
+      }
+    },
+    {
+      "id": "provider legacy rawRules",
+      "dialect": "provider",
+      "input": "https://example.com/provider-legacy-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/provider-legacy-raw/?keep=1",
+      "providers": {
+        "provider-legacy-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-legacy-raw(?:[/?#]|$)",
+          "rawRules": [
+            "[?&]raw=[^&#]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider legacy referral",
+      "dialect": "provider",
+      "input": "https://example.com/provider-legacy-referral/?ref=x&keep=1",
+      "expectedOutput": "https://example.com/provider-legacy-referral/?keep=1",
+      "providers": {
+        "provider-legacy-referral": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-legacy-referral(?:[/?#]|$)",
+          "referral": [
+            "ref"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "allowReferralMarketing": true
+      }
+    },
+    {
+      "id": "provider exceptions",
+      "dialect": "provider",
+      "input": "https://example.com/provider-exception/keep/?utm_source=x",
+      "expectedOutput": "https://example.com/provider-exception/keep/?utm_source=x",
+      "providers": {
+        "provider-exception": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-exception(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "^https?:\\/\\/example\\.com\\/provider-exception/keep"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider redirections",
+      "dialect": "provider",
+      "input": "https://example.com/provider-redirection/redirect?url=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-redirection": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-redirection(?:[/?#]|$)",
+          "rules": [],
+          "redirections": [
+            {
+              "id": "redirect-target",
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-redirection/redirect\\?url=(https%3A%2F%2Fwww\\.iana\\.org%2F)$",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider legacy redirections",
+      "dialect": "provider",
+      "input": "https://example.com/provider-legacy-redirection/redirect?url=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-legacy-redirection": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-legacy-redirection(?:[/?#]|$)",
+          "redirections": [
+            "^https?:\\/\\/example\\.com\\/provider-legacy-redirection/redirect\\?url=(https%3A%2F%2Fwww\\.iana\\.org%2F)$"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider activation object field rule",
+      "dialect": "provider",
+      "input": "https://example.com/provider-activation-field/?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/provider-activation-field/?keep=1",
+      "providers": {
+        "provider-activation-field": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-activation-field(?:[/?#]|$)",
+          "rules": [
+            {
+              "matchPattern": "utm_source",
+              "_linkumoriActivationIds": [
+                "provider-activation-field::field-utm-source"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider activation object raw rule",
+      "dialect": "provider",
+      "input": "https://example.com/provider-activation-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/provider-activation-raw/?keep=1",
+      "providers": {
+        "provider-activation-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-activation-raw(?:[/?#]|$)",
+          "rawRules": [
+            {
+              "matchPattern": "[?&]raw=[^&#]*",
+              "_linkumoriActivationIds": [
+                "provider-activation-raw::raw-raw"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider activation object referral",
+      "dialect": "provider",
+      "input": "https://example.com/provider-activation-referral/?ref=x&keep=1",
+      "expectedOutput": "https://example.com/provider-activation-referral/?keep=1",
+      "providers": {
+        "provider-activation-referral": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-activation-referral(?:[/?#]|$)",
+          "referral": [
+            {
+              "matchPattern": "ref",
+              "_linkumoriActivationIds": [
+                "provider-activation-referral::referral-ref"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "allowReferralMarketing": true
+      }
+    },
+    {
+      "id": "provider activation object exception",
+      "dialect": "provider",
+      "input": "https://example.com/provider-activation-exception/keep/?utm_source=x",
+      "expectedOutput": "https://example.com/provider-activation-exception/keep/?utm_source=x",
+      "providers": {
+        "provider-activation-exception": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-activation-exception(?:[/?#]|$)",
+          "rules": [
+            {
+              "matchPattern": "utm_source",
+              "_linkumoriActivationIds": [
+                "provider-activation-exception::field-utm-source"
+              ]
+            }
+          ],
+          "exceptions": [
+            {
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-activation-exception/keep",
+              "_linkumoriActivationIds": [
+                "provider-activation-exception::exception-keep"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider activation object redirection",
+      "dialect": "provider",
+      "input": "https://example.com/provider-activation-redirection/redirect?url=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-activation-redirection": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-activation-redirection(?:[/?#]|$)",
+          "redirections": [
+            {
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-activation-redirection/redirect\\?url=(https%3A%2F%2Fwww\\.iana\\.org%2F)$",
+              "_linkumoriActivationIds": [
+                "provider-activation-redirection::redirect-target"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider domainPatterns",
+      "dialect": "provider",
+      "input": "https://example.com/provider-domain/?utm_source=x",
+      "expectedOutput": "https://example.com/provider-domain/",
+      "providers": {
+        "provider-domain": {
+          "domainPatterns": [
+            "||example.com/provider-domain^"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider exceptions domain pattern only",
+      "dialect": "provider",
+      "input": "https://example.com/provider-domain-exception/keep/?utm_source=x",
+      "expectedOutput": "https://example.com/provider-domain-exception/keep/?utm_source=x",
+      "providers": {
+        "provider-domain-exception": {
+          "domainPatterns": [
+            "||example.com/provider-domain-exception^"
+          ],
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "||example.com/provider-domain-exception/keep^"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider redirections domain pattern only",
+      "dialect": "provider",
+      "input": "https://example.com/provider-domain-redirection/redirect?url=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-domain-redirection": {
+          "domainPatterns": [
+            "||example.com/provider-domain-redirection^"
+          ],
+          "redirections": [
+            "||example.com/provider-domain-redirection^$redirect=https%3A%2F%2Fwww.iana.org%2F"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider block",
+      "dialect": "provider",
+      "input": "https://example.com/provider-complete/?a=1&b=2",
+      "providers": {
+        "provider-complete": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-complete(?:[/?#]|$)",
+          "block": true
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "providerBlockingEnabled": true
+      },
+      "expectedBlocked": true
+    },
+    {
+      "id": "provider removeparam literal",
+      "dialect": "provider",
+      "input": "https://example.com/provider-removeparam/?literal=x&keep=1",
+      "expectedOutput": "https://example.com/provider-removeparam/?keep=1",
+      "providers": {
+        "provider-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-removeparam(?:[/?#]|$)",
+          "rules": [
+            "||example.com/provider-removeparam^$removeparam=literal",
+            "||example.com/provider-removeparam^$removeparam=/^regex_/",
+            "@@||example.com/provider-removeparam/exception^$removeparam=literal"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider removeparam regex",
+      "dialect": "provider",
+      "input": "https://example.com/provider-removeparam/?regex_one=x&keep=1",
+      "expectedOutput": "https://example.com/provider-removeparam/?keep=1",
+      "providers": {
+        "provider-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-removeparam(?:[/?#]|$)",
+          "rules": [
+            "||example.com/provider-removeparam^$removeparam=literal",
+            "||example.com/provider-removeparam^$removeparam=/^regex_/",
+            "@@||example.com/provider-removeparam/exception^$removeparam=literal"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider removeparam negated",
+      "dialect": "provider",
+      "input": "https://example.com/provider-removeparam-negated/?campaign=x&keep=1",
+      "expectedOutput": "https://example.com/provider-removeparam-negated/?keep=1",
+      "providers": {
+        "provider-removeparam-negated": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-removeparam-negated(?:[/?#]|$)",
+          "rules": [
+            "||example.com/provider-removeparam-negated^$removeparam=~keep"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider removeparam exception",
+      "dialect": "provider",
+      "input": "https://example.com/provider-removeparam/exception/?literal=x",
+      "expectedOutput": "https://example.com/provider-removeparam/exception/?literal=x",
+      "providers": {
+        "provider-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-removeparam(?:[/?#]|$)",
+          "rules": [
+            "||example.com/provider-removeparam^$removeparam=literal",
+            "||example.com/provider-removeparam^$removeparam=/^regex_/",
+            "@@||example.com/provider-removeparam/exception^$removeparam=literal"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider inline removeparam remove all",
+      "dialect": "provider",
+      "input": "https://example.com/provider-inline-all/?a=1&b=2",
+      "expectedOutput": "https://example.com/provider-inline-all/",
+      "providers": {
+        "provider-inline-all": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            "||example.com/provider-inline-all^$removeparam"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider inline removeparam domain",
+      "dialect": "provider",
+      "input": "https://example.com/provider-inline-domain/?campaign=x",
+      "expectedOutput": "https://example.com/provider-inline-domain/",
+      "providers": {
+        "provider-inline-domain": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            "||example.com/provider-inline-domain^$removeparam=campaign,domain=example.com"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider inline removeparam method",
+      "dialect": "provider",
+      "input": "https://example.com/provider-inline-method/?campaign=x",
+      "expectedOutput": "https://example.com/provider-inline-method/",
+      "request": {
+        "method": "POST"
+      },
+      "providers": {
+        "provider-inline-method": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rules": [
+            "||example.com/provider-inline-method^$removeparam=campaign,method=POST"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider hostHints with regexPattern",
+      "dialect": "provider",
+      "input": "https://example.com/provider-index/?campaign=x",
+      "expectedOutput": "https://example.com/provider-index/",
+      "providers": {
+        "provider-index": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-index(?:[/?#]|$)",
+          "hostHints": "||example.com^",
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider redirectTab",
+      "dialect": "provider",
+      "input": "https://example.com/provider-force-redirect/?url=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-force-redirect": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-force-redirect(?:[/?#]|$)",
+          "redirectTab": true,
+          "rules": [],
+          "redirections": [
+            {
+              "id": "force-redirect-target",
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-force-redirect\\/?\\?url=([^&]+)",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider methods include",
+      "dialect": "provider",
+      "input": "https://example.com/provider-post/?campaign=x",
+      "expectedOutput": "https://example.com/provider-post/",
+      "request": {
+        "method": "POST"
+      },
+      "providers": {
+        "provider-post": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-post(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "methods": [
+            "POST"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider methods exclude by mismatch",
+      "dialect": "provider",
+      "input": "https://example.com/provider-post/?campaign=x",
+      "expectedOutput": "https://example.com/provider-post/?campaign=x",
+      "request": {
+        "method": "GET"
+      },
+      "providers": {
+        "provider-post": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-post(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "methods": [
+            "POST"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider resourceTypes include",
+      "dialect": "provider",
+      "input": "https://example.com/provider-type/?campaign=x",
+      "expectedOutput": "https://example.com/provider-type/",
+      "request": {
+        "type": "xmlhttprequest"
+      },
+      "providers": {
+        "provider-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-type(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "resourceTypes": [
+            "xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider resourceTypes exclude by mismatch",
+      "dialect": "provider",
+      "input": "https://example.com/provider-type/?campaign=x",
+      "expectedOutput": "https://example.com/provider-type/?campaign=x",
+      "request": {
+        "type": "main_frame"
+      },
+      "providers": {
+        "provider-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-type(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "resourceTypes": [
+            "xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider domain wildcard",
+      "dialect": "provider",
+      "input": "https://developer.mozilla.org/?utm_source=x",
+      "expectedOutput": "https://developer.mozilla.org/",
+      "providers": {
+        "provider-domain-wild": {
+          "domainPatterns": [
+            "||*.mozilla.org^"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider domain regex literal",
+      "dialect": "provider",
+      "input": "https://developer.mozilla.org/?campaign=x",
+      "expectedOutput": "https://developer.mozilla.org/",
+      "providers": {
+        "provider-domain-regex": {
+          "domainPatterns": [
+            "/^https?:\\/\\/developer\\.mozilla\\.org\\//"
+          ],
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider lowercase method normalized",
+      "dialect": "provider",
+      "input": "https://example.com/provider-lower-method/?campaign=x",
+      "expectedOutput": "https://example.com/provider-lower-method/",
+      "request": {
+        "method": "POST"
+      },
+      "providers": {
+        "provider-lower-method": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-lower-method(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "methods": [
+            "post"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider mixed-case resource type normalized",
+      "dialect": "provider",
+      "input": "https://example.com/provider-mixed-type/?campaign=x",
+      "expectedOutput": "https://example.com/provider-mixed-type/",
+      "request": {
+        "type": "xmlhttprequest"
+      },
+      "providers": {
+        "provider-mixed-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-mixed-type(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ],
+          "resourceTypes": [
+            "XMLHttpRequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider string domain pattern normalized",
+      "dialect": "provider",
+      "input": "https://example.com/provider-string-domain/?campaign=x",
+      "expectedOutput": "https://example.com/provider-string-domain/",
+      "providers": {
+        "provider-string-domain": {
+          "domainPatterns": "||example.com/provider-string-domain^",
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider mixed domain pattern fallback",
+      "dialect": "provider",
+      "input": "https://example.com/provider-mixed-domain/?campaign=x",
+      "expectedOutput": "https://example.com/provider-mixed-domain/",
+      "providers": {
+        "provider-mixed-domain": {
+          "domainPatterns": [
+            "||example.com/provider-mixed-domain^",
+            42,
+            null
+          ],
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider object rule rewrite",
+      "dialect": "provider",
+      "input": "https://example.com/object-rule/?token=abc&keep=1",
+      "expectedOutput": "https://example.com/object-rule/?keep=1&token=clean-abc",
+      "providers": {
+        "provider-object-rule": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/object-rule(?:[/?#]|$)",
+          "rules": [
+            {
+              "matchPattern": "token",
+              "replacePattern": "clean-§1§",
+              "preprocessors": []
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider object raw rewrite",
+      "dialect": "provider",
+      "input": "https://example.com/object-raw/?wrapped=abc&keep=1",
+      "expectedOutput": "https://example.com/object-raw/?clean=abc&keep=1",
+      "providers": {
+        "provider-object-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/object-raw(?:[/?#]|$)",
+          "rules": [],
+          "rawRules": [
+            {
+              "id": "rewrite-wrapped",
+              "matchPattern": "wrapped=([^&#]+)",
+              "replacePattern": "clean=§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider object redirection",
+      "dialect": "provider",
+      "input": "https://example.com/object-redirect/?url=https%253A%252F%252Fwww.iana.org%252F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-object-redirect": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/object-redirect(?:[/?#]|$)",
+          "rules": [],
+          "redirections": [
+            {
+              "id": "redirect-object",
+              "preprocessors": [
+                {
+                  "type": "doubleUrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/object-redirect\\/\\?url=(.+)$",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider rule object with id: field rewrite",
+      "dialect": "provider",
+      "input": "https://example.com/v2-field/?token=abc&keep=1",
+      "expectedOutput": "https://example.com/v2-field/?keep=1&token=v2-abc",
+      "providers": {
+        "provider-v2-field": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/v2-field(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "rewrite-token",
+              "matchPattern": "token",
+              "replacePattern": "v2-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rule object with id: raw remove",
+      "dialect": "provider",
+      "input": "https://example.com/v2-raw/?raw=x&keep=1",
+      "expectedOutput": "https://example.com/v2-raw/?keep=1",
+      "providers": {
+        "provider-v2-raw": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/v2-raw(?:[/?#]|$)",
+          "rules": [],
+          "rawRules": [
+            {
+              "id": "remove-raw",
+              "matchPattern": "[?&]raw=[^&#]*"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rule object with id: redirect with preprocessor",
+      "dialect": "provider",
+      "input": "https://example.com/v2-redirect/?url=https%253A%252F%252Fwww.iana.org%252F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-v2-redirect": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/v2-redirect(?:[/?#]|$)",
+          "rules": [],
+          "redirections": [
+            {
+              "id": "redirect-out",
+              "preprocessors": [
+                {
+                  "type": "doubleUrlDecode",
+                  "inputs": [
+                    1
+                  ]
+                }
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/v2-redirect\\/\\?url=(.+)$",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider canonical rule id disabled",
+      "dialect": "provider",
+      "input": "https://example.com/rule-id-disabled/?token=abc",
+      "expectedOutput": "https://example.com/rule-id-disabled/?token=abc",
+      "activationState": {
+        "disabledRuleIds": [
+          "provider-rule-id-disabled::disable-token"
+        ]
+      },
+      "providers": {
+        "provider-rule-id-disabled": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rule-id-disabled(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "disable-token",
+              "matchPattern": "token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider generated global rule id disabled",
+      "dialect": "provider",
+      "input": "https://example.com/global-rule-id-disabled/?fbclid=abc&keep=1",
+      "expectedOutput": "https://example.com/global-rule-id-disabled/?fbclid=abc&keep=1",
+      "activationState": {
+        "disabledRuleIds": [
+          "globalRules::field-3f-fbclid"
+        ]
+      },
+      "providers": {
+        "globalRules": {
+          "regexPattern": ".*",
+          "rules": [
+            "(?:%3F)?fbclid"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider generated ids stay unique when rules share a readable id",
+      "dialect": "provider",
+      "input": "https://example.com/generated-id-collision/?rdr=1&_rdr=2&keep=1",
+      "expectedOutput": "https://example.com/generated-id-collision/?_rdr=2&keep=1",
+      "activationState": {
+        "disabledRuleIds": [
+          "generated-id-collision::field-removeparam-rdr-1xjdxcg"
+        ]
+      },
+      "providers": {
+        "generated-id-collision": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/generated-id-collision(?:[/?#]|$)",
+          "rules": [
+            "$removeparam=rdr",
+            "$removeparam=_rdr"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rules whose generated ids would collide switch off one at a time",
+      "dialect": "provider",
+      "input": "https://example.com/generated-id-collision/?rdr=1&_rdr=2&keep=1",
+      "expectedOutput": "https://example.com/generated-id-collision/?rdr=1&keep=1",
+      "activationState": {
+        "disabledRuleIds": [
+          "generated-id-collision::field-removeparam-rdr-15wzedx"
+        ]
+      },
+      "providers": {
+        "generated-id-collision": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/generated-id-collision(?:[/?#]|$)",
+          "rules": [
+            "$removeparam=rdr",
+            "$removeparam=_rdr"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider activation id disabled after merge",
+      "dialect": "provider",
+      "input": "https://example.com/activation-rule-id-disabled/?activation_token=abc&keep=1",
+      "expectedOutput": "https://example.com/activation-rule-id-disabled/?activation_token=abc&keep=1",
+      "activationState": {
+        "disabledRuleIds": [
+          "provider-activation-rule-id-disabled::remove-activation-token"
+        ]
+      },
+      "providers": {
+        "merged-activation-rule-id-disabled": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/activation-rule-id-disabled(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-activation-token",
+              "_linkumoriActivationIds": [
+                "provider-activation-rule-id-disabled::remove-activation-token"
+              ],
+              "matchPattern": "activation_token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rule object with id and hostHints",
+      "dialect": "provider",
+      "input": "https://example.com/v2-index/?token=abc",
+      "expectedOutput": "https://example.com/v2-index/",
+      "providers": {
+        "provider-v2-index": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/v2-index(?:[/?#]|$)",
+          "hostHints": "||example.com^",
+          "rules": [
+            {
+              "id": "remove-token",
+              "matchPattern": "token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical per-rule exceptions match (no clean)",
+      "dialect": "provider",
+      "input": "https://example.com/per-rule-ex/keep/?utm_source=x",
+      "expectedOutput": "https://example.com/per-rule-ex/keep/?utm_source=x",
+      "providers": {
+        "provider-per-rule-ex": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/per-rule-ex(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-utm",
+              "exceptions": [
+                "^https?:\\/\\/example\\.com\\/per-rule-ex\\/keep"
+              ],
+              "matchPattern": "utm_source"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical per-rule exceptions no match (clean fires)",
+      "dialect": "provider",
+      "input": "https://example.com/per-rule-ex/other/?utm_source=x",
+      "expectedOutput": "https://example.com/per-rule-ex/other/",
+      "providers": {
+        "provider-per-rule-ex": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/per-rule-ex(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-utm",
+              "exceptions": [
+                "^https?:\\/\\/example\\.com\\/per-rule-ex\\/keep"
+              ],
+              "matchPattern": "utm_source"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical per-rule resourceTypes filtered (no clean)",
+      "dialect": "provider",
+      "input": "https://example.com/per-rule-type/?token=abc",
+      "expectedOutput": "https://example.com/per-rule-type/?token=abc",
+      "providers": {
+        "provider-per-rule-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/per-rule-type(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-gated",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      },
+      "request": {
+        "type": "main_frame"
+      }
+    },
+    {
+      "id": "canonical per-rule resourceTypes matched (clean fires)",
+      "dialect": "provider",
+      "input": "https://example.com/per-rule-type/?token=abc",
+      "expectedOutput": "https://example.com/per-rule-type/",
+      "providers": {
+        "provider-per-rule-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/per-rule-type(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-gated",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      },
+      "request": {
+        "type": "xmlhttprequest"
+      }
+    },
+    {
+      "id": "canonical rule active false explicit (no clean)",
+      "dialect": "provider",
+      "input": "https://example.com/rule-active-false/?token=abc",
+      "expectedOutput": "https://example.com/rule-active-false/?token=abc",
+      "providers": {
+        "provider-rule-active-false": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rule-active-false(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "disabled-rule",
+              "active": false,
+              "matchPattern": "token"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "canonical provider exception resourceTypes filtered (clean fires)",
+      "dialect": "provider",
+      "input": "https://example.com/provider-exception-type/?token=abc",
+      "expectedOutput": "https://example.com/provider-exception-type/",
+      "providers": {
+        "provider-exception-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-exception-type(?:[/?#]|$)",
+          "exceptions": [
+            {
+              "id": "xhr-only-exception",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-exception-type"
+            }
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      },
+      "request": {
+        "type": "main_frame"
+      }
+    },
+    {
+      "id": "canonical provider exception resourceTypes matched (no clean)",
+      "dialect": "provider",
+      "input": "https://example.com/provider-exception-type/?token=abc",
+      "expectedOutput": "https://example.com/provider-exception-type/?token=abc",
+      "providers": {
+        "provider-exception-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-exception-type(?:[/?#]|$)",
+          "exceptions": [
+            {
+              "id": "xhr-only-exception",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/provider-exception-type"
+            }
+          ],
+          "rules": [
+            "token"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      },
+      "request": {
+        "type": "xmlhttprequest"
+      }
+    },
+    {
+      "id": "canonical redirection resourceTypes filtered (no redirect)",
+      "dialect": "provider",
+      "input": "https://example.com/redirect-type/?target=https%3A%2F%2Ftarget.example%2F",
+      "expectedOutput": "https://example.com/redirect-type/?target=https%3A%2F%2Ftarget.example%2F",
+      "providers": {
+        "provider-redirect-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/redirect-type(?:[/?#]|$)",
+          "rules": [],
+          "redirections": [
+            {
+              "id": "extract-target",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/redirect-type\\/\\?target=([^&]+)",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      },
+      "request": {
+        "type": "main_frame"
+      }
+    },
+    {
+      "id": "canonical redirection resourceTypes matched (redirect)",
+      "dialect": "provider",
+      "input": "https://example.com/redirect-type/?target=https%3A%2F%2Ftarget.example%2F",
+      "expectedOutput": "https://target.example/",
+      "providers": {
+        "provider-redirect-type": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/redirect-type(?:[/?#]|$)",
+          "rules": [],
+          "redirections": [
+            {
+              "id": "extract-target",
+              "resourceTypes": [
+                "xmlhttprequest"
+              ],
+              "matchPattern": "^https?:\\/\\/example\\.com\\/redirect-type\\/\\?target=([^&]+)",
+              "replacePattern": "§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      },
+      "request": {
+        "type": "xmlhttprequest"
+      }
+    },
+    {
+      "id": "appliedFieldRewrites per-call isolation first",
+      "dialect": "provider",
+      "input": "https://example.com/rewrite-isolation/?token=abc&keep=1",
+      "expectedOutput": "https://example.com/rewrite-isolation/?keep=1&token=v2-abc",
+      "providers": {
+        "provider-rewrite-isolation": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rewrite-isolation(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "rewrite-token",
+              "matchPattern": "token",
+              "replacePattern": "v2-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "appliedFieldRewrites per-call isolation second",
+      "dialect": "provider",
+      "input": "https://example.com/rewrite-isolation/?token=xyz&keep=1",
+      "expectedOutput": "https://example.com/rewrite-isolation/?keep=1&token=v2-xyz",
+      "providers": {
+        "provider-rewrite-isolation": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rewrite-isolation(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "rewrite-token",
+              "matchPattern": "token",
+              "replacePattern": "v2-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest main_frame ignores context whitelist",
+      "dialect": "providerWebRequest",
+      "input": "https://target.example/path/?campaign=x&keep=1",
+      "expectedOutput": "https://target.example/path/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://source.example/",
+        "referrer": "https://source.example/"
+      },
+      "storage": {
+        "userWhitelist": [
+          "source.example"
+        ]
+      },
+      "providers": {
+        "target-provider": {
+          "regexPattern": "^https?:\\/\\/target\\.example\\/path(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest subrequest honors context whitelist",
+      "dialect": "providerWebRequest",
+      "input": "https://target.example/path/?campaign=x&keep=1",
+      "expectedOutput": "https://target.example/path/?campaign=x&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://source.example/"
+      },
+      "storage": {
+        "userWhitelist": [
+          "source.example"
+        ]
+      },
+      "providers": {
+        "target-provider": {
+          "regexPattern": "^https?:\\/\\/target\\.example\\/path(?:[/?#]|$)",
+          "rules": [
+            "campaign"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest context exception scoped to own target",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "@@||gemini.google.com$removeparam=ei"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest context exception applies to matching context",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://gemini.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "@@||gemini.google.com$removeparam=ei"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest context exception respects method include",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://gemini.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "@@||gemini.google.com$removeparam=ei,method=POST"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam exception respects xhr include",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "@@||google.*^$removeparam=ei,xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam xhr exception ignored for main frame",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "@@||google.*^$removeparam=ei,xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam match-case keeps case-sensitive miss",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?campaign=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?campaign=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=Campaign,match-case"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam badfilter is not supported",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei",
+            "$removeparam=ei,badfilter"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam to modifier filters target domain",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,to=example.com"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam third-party modifier matches cross-site request",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://example.org/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,third-party"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest queryprune is not supported",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$queryprune=ei"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam to= exclusion skips that target",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,to=~google.com"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam first-party modifier matches same-site request",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://mail.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,first-party"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam regex url pattern may contain dollar",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/price$path?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/price$path?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "/^https?:\\/\\/www\\.google\\.com\\/price\\$path/$removeparam=ei"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam domain regex keeps pipe inside regex",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,domain=/^(?:www|mail)\\.google\\.com$/"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam negated regex domain via tilde regex",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,domain=~/^www\\.google\\.com$/"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam prefix parameter syntax",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?utm_source=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=|utm_"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam regex can inspect name value pair",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?token=secret&keep=1",
+      "expectedOutput": "https://www.google.com/search?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=/^token=secret$/"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam denyallow is not supported",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,denyallow=google.com"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest removeparam invalid method ignored",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?ei=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?ei=abc&keep=1",
+      "request": {
+        "method": "TRACE",
+        "type": "main_frame",
+        "documentUrl": "https://www.google.com/"
+      },
+      "providers": {
+        "google-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?google\\.com",
+          "hostHints": "||google.com^",
+          "rules": [
+            "$removeparam=ei,method=TRACE"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest domainPatterns indexes without hostHints",
+      "dialect": "providerWebRequest",
+      "input": "https://shop.example.co.uk/path/?tracking=x&keep=1",
+      "expectedOutput": "https://shop.example.co.uk/path/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "noise-provider-one": {
+          "domainPatterns": [
+            "||noise-one.example^"
+          ],
+          "rules": [
+            "$removeparam=noise"
+          ]
+        },
+        "noise-provider-two": {
+          "domainPatterns": [
+            "||noise-two.example^"
+          ],
+          "rules": [
+            "$removeparam=noise"
+          ]
+        },
+        "target-provider": {
+          "domainPatterns": [
+            "||example.co.uk/path^"
+          ],
+          "rules": [
+            "$removeparam=tracking"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest domainPatterns wins over stale regexPattern",
+      "dialect": "providerWebRequest",
+      "input": "https://domain-wins.example/path/?tracking=x&keep=1",
+      "expectedOutput": "https://domain-wins.example/path/?keep=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "target-provider": {
+          "regexPattern": "^https?:\\/\\/stale-url-pattern\\.example(?:[/?#]|$)",
+          "hostHints": "||stale-url-pattern.example^",
+          "domainPatterns": [
+            "||domain-wins.example/path^"
+          ],
+          "rules": [
+            "$removeparam=tracking"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider google removeparam after global pattern-only provider",
+      "dialect": "provider",
+      "input": "https://www.google.com/search?q=holi%202026%20april&sca_esv=6b9ebf8ee3cf918e&sxsrf=ANbL-n4O28u-f00xmwZwzqTI-Yyi3DlJlQ%3A1779894186529&ei=qgcXasupHcuW4-EPjbXiwQE&biw=1226&bih=744&oq=holi%202026&gs_lp=abc&sclient=gws-wiz-serp",
+      "expectedOutput": "https://www.google.com/search?q=holi%202026%20april&sclient=gws-wiz-serp",
+      "providers": {
+        "*": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": []
+        },
+        "google": {
+          "domainPatterns": [
+            "||google.*^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "$removeparam=/^bi[a-z]*$/i"
+            },
+            {
+              "matchPattern": "$removeparam=ei"
+            },
+            {
+              "matchPattern": "$removeparam=/^gs_[a-z]*$/i"
+            },
+            {
+              "matchPattern": "$removeparam=oq"
+            },
+            {
+              "matchPattern": "$removeparam=sxsrf"
+            },
+            {
+              "matchPattern": "$removeparam=/^sca_(?:esv|upv)$/i"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider removeparam activation object disabled",
+      "dialect": "provider",
+      "input": "https://www.google.com/search?q=hi&sca_esv=abc&keep=1",
+      "expectedOutput": "https://www.google.com/search?q=hi&sca_esv=abc&keep=1",
+      "activationState": {
+        "disabledRuleIds": [
+          "google::field-removeparam-sca-esv"
+        ]
+      },
+      "providers": {
+        "google": {
+          "domainPatterns": [
+            "||google.*^"
+          ],
+          "rules": [
+            {
+              "matchPattern": "$removeparam=sca_esv",
+              "_linkumoriActivationIds": [
+                "google::field-removeparam-sca-esv"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider referral removeparam",
+      "dialect": "provider",
+      "input": "https://example.com/provider-referral/?tag=x&keep=1",
+      "expectedOutput": "https://example.com/provider-referral/?keep=1",
+      "providers": {
+        "provider-referral-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-referral(?:[/?#]|$)",
+          "referral": [
+            "||example.com/provider-referral^$removeparam=tag",
+            "@@||example.com/provider-referral/exception^$removeparam=tag"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider referral removeparam exception",
+      "dialect": "provider",
+      "input": "https://example.com/provider-referral/exception/?tag=x&keep=1",
+      "expectedOutput": "https://example.com/provider-referral/exception/?tag=x&keep=1",
+      "providers": {
+        "provider-referral-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/provider-referral(?:[/?#]|$)",
+          "referral": [
+            "||example.com/provider-referral^$removeparam=tag",
+            "@@||example.com/provider-referral/exception^$removeparam=tag"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider exceptions domain pattern",
+      "dialect": "provider",
+      "input": "https://example.com/merged-exceptions/domain?utm_source=x",
+      "expectedOutput": "https://example.com/merged-exceptions/domain?utm_source=x",
+      "providers": {
+        "provider-merged-exceptions": {
+          "regexPattern": "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions",
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions\\/regex",
+            "||example.com^/merged-exceptions/domain"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider exceptions domain pattern with ^/ inside the path",
+      "dialect": "provider",
+      "input": "https://example.com/merged-exceptions/separator/page?utm_source=x",
+      "expectedOutput": "https://example.com/merged-exceptions/separator/page?utm_source=x",
+      "providers": {
+        "provider-merged-exceptions": {
+          "regexPattern": "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions",
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "||example.com/merged-exceptions^/separator"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider exceptions regex pattern",
+      "dialect": "provider",
+      "input": "https://example.com/merged-exceptions/regex?utm_source=x",
+      "expectedOutput": "https://example.com/merged-exceptions/regex?utm_source=x",
+      "providers": {
+        "provider-merged-exceptions": {
+          "regexPattern": "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions",
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions\\/regex",
+            "||example.com^/merged-exceptions/domain"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider exceptions no match",
+      "dialect": "provider",
+      "input": "https://example.com/merged-exceptions/other?utm_source=x&keep=1",
+      "expectedOutput": "https://example.com/merged-exceptions/other?keep=1",
+      "providers": {
+        "provider-merged-exceptions": {
+          "regexPattern": "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions",
+          "rules": [
+            "utm_source"
+          ],
+          "exceptions": [
+            "^https?:\\/\\/(?:www\\.)?example\\.com\\/merged-exceptions\\/regex",
+            "||example.com^/merged-exceptions/domain"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider redirections domain redirect",
+      "dialect": "provider",
+      "input": "https://go.example.com/anything?x=1",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-merged-redirect": {
+          "domainPatterns": [
+            "||go.example.com^"
+          ],
+          "redirections": [
+            "^https?:\\/\\/other\\.example\\/\\?u=([^&]+)",
+            "||go.example.com^$redirect=https://www.iana.org/"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "rule object with match/kind/action is not supported",
+      "dialect": "provider",
+      "input": "https://example.com/removed-forms/?token=abc",
+      "expectedOutput": "https://example.com/removed-forms/?token=abc",
+      "providers": {
+        "removed-forms": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/removed-forms(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "old-style",
+              "kind": "field",
+              "match": "token",
+              "action": {
+                "type": "remove"
+              }
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest xhr shorthand is not supported",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/removed-forms/?token=abc",
+      "expectedOutput": "https://example.com/removed-forms/?token=abc",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest"
+      },
+      "providers": {
+        "removed-forms": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/removed-forms(?:[/?#]|$)",
+          "rules": [
+            "$removeparam=token,xhr"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "webrequest xmlhttprequest option",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/removed-forms/?token=abc",
+      "expectedOutput": "https://example.com/removed-forms/",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest"
+      },
+      "providers": {
+        "removed-forms": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/removed-forms(?:[/?#]|$)",
+          "rules": [
+            "$removeparam=token,xmlhttprequest"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rule object exceptions are case-insensitive",
+      "dialect": "provider",
+      "input": "https://example.com/Per-Rule-Case/Keep/?utm_source=x",
+      "expectedOutput": "https://example.com/Per-Rule-Case/Keep/?utm_source=x",
+      "providers": {
+        "provider-per-rule-case": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/per-rule-case",
+          "hostHints": "||example.com^",
+          "rules": [
+            {
+              "id": "remove-utm",
+              "matchPattern": "utm_source",
+              "exceptions": [
+                "^https?:\\/\\/example\\.com\\/per-rule-case\\/keep"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider paramRedirects parameter name",
+      "dialect": "provider",
+      "input": "https://example.com/field-redirect/out?a=1&redirect=https%3A%2F%2Fwww.iana.org%2F%3Fx%3D1%26y%3D2",
+      "expectedOutput": "https://www.iana.org/?x=1&y=2",
+      "providers": {
+        "provider-field-redirect": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/field-redirect(?:[/?#]|$)",
+          "paramRedirects": [
+            "redirect"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider paramRedirects removeparam regex, first in URL order",
+      "dialect": "provider",
+      "input": "https://example.com/field-redirect-regex/out?dest=https%3A%2F%2Fwww.iana.org%2F&u=https%3A%2F%2Fexample.org%2F",
+      "expectedOutput": "https://www.iana.org/",
+      "providers": {
+        "provider-field-redirect-regex": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/field-redirect-regex(?:[/?#]|$)",
+          "paramRedirects": [
+            "$removeparam=/^(u|dest)$/i"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider paramRedirects rule exception",
+      "dialect": "provider",
+      "input": "https://example.com/field-redirect-keep/internal?redirect=https%3A%2F%2Fwww.iana.org%2F",
+      "expectedOutput": "https://example.com/field-redirect-keep/internal?redirect=https%3A%2F%2Fwww.iana.org%2F",
+      "providers": {
+        "provider-field-redirect-keep": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/field-redirect-keep(?:[/?#]|$)",
+          "paramRedirects": [
+            {
+              "id": "unwrap-redirect",
+              "matchPattern": "redirect",
+              "exceptions": [
+                "^https?:\\/\\/example\\.com\\/field-redirect-keep\\/internal"
+              ]
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "provider rule order runs field rule before raw rule",
+      "dialect": "provider",
+      "input": "https://example.com/rule-order/?token=abc&keep=1",
+      "expectedOutput": "https://example.com/rule-order/?keep=1&token=",
+      "providers": {
+        "provider-rule-order": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rule-order(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "mark-token",
+              "matchPattern": "token",
+              "replacePattern": "secret",
+              "order": 1
+            }
+          ],
+          "rawRules": [
+            {
+              "id": "strip-secret",
+              "matchPattern": "secret",
+              "order": 2
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "provider rule referral key",
+      "dialect": "provider",
+      "input": "https://example.com/rule-flag-referral/?tag=x&keep=1",
+      "expectedOutput": "https://example.com/rule-flag-referral/?keep=1",
+      "providers": {
+        "provider-rule-flag-referral": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/rule-flag-referral(?:[/?#]|$)",
+          "rules": [
+            {
+              "id": "remove-tag",
+              "matchPattern": "tag",
+              "referral": true
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "allowReferralMarketing": true
+      }
+    },
+    {
+      "id": "rawRules domain pattern runs on matching host",
+      "dialect": "provider",
+      "input": "https://shop.example.com/item/ref=abc?keep=1",
+      "expectedOutput": "https://shop.example.com/item?keep=1",
+      "providers": {
+        "raw-scoped": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rawRules": [
+            "||shop.example.com^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "scoped-raw-rewrite",
+              "matchPattern": "||example.com^/go/$rawrule=\\/tag-([a-z]+)",
+              "replacePattern": "/t-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules domain pattern skips other hosts",
+      "dialect": "provider",
+      "input": "https://www.example.com/item/ref=abc?keep=1",
+      "expectedOutput": "https://www.example.com/item/ref=abc?keep=1",
+      "providers": {
+        "raw-scoped": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rawRules": [
+            "||shop.example.com^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "scoped-raw-rewrite",
+              "matchPattern": "||example.com^/go/$rawrule=\\/tag-([a-z]+)",
+              "replacePattern": "/t-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules domain pattern with path and replacePattern",
+      "dialect": "provider",
+      "input": "https://www.example.com/go/tag-abc",
+      "expectedOutput": "https://www.example.com/go/t-abc",
+      "providers": {
+        "raw-scoped": {
+          "domainPatterns": [
+            "||example.com^"
+          ],
+          "rawRules": [
+            "||shop.example.com^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "scoped-raw-rewrite",
+              "matchPattern": "||example.com^/go/$rawrule=\\/tag-([a-z]+)",
+              "replacePattern": "/t-§1§"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception keeps one raw rule on matching host",
+      "dialect": "provider",
+      "input": "https://keep.example.org/a/ref=1/tag-x",
+      "expectedOutput": "https://keep.example.org/a/ref=1",
+      "providers": {
+        "raw-exceptions": {
+          "domainPatterns": [
+            "||example.org^"
+          ],
+          "rawRules": [
+            "\\/ref=[^/?]*",
+            "\\/tag-[a-z]+",
+            "@@||keep.example.org^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "raw-safe-path",
+              "matchPattern": "@@||example.org^/safe/$rawrule="
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception without regex keeps every raw rule",
+      "dialect": "provider",
+      "input": "https://www.example.org/safe/ref=1/tag-x",
+      "expectedOutput": "https://www.example.org/safe/ref=1/tag-x",
+      "providers": {
+        "raw-exceptions": {
+          "domainPatterns": [
+            "||example.org^"
+          ],
+          "rawRules": [
+            "\\/ref=[^/?]*",
+            "\\/tag-[a-z]+",
+            "@@||keep.example.org^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "raw-safe-path",
+              "matchPattern": "@@||example.org^/safe/$rawrule="
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception leaves other URLs alone",
+      "dialect": "provider",
+      "input": "https://www.example.org/a/ref=1/tag-x",
+      "expectedOutput": "https://www.example.org/a",
+      "providers": {
+        "raw-exceptions": {
+          "domainPatterns": [
+            "||example.org^"
+          ],
+          "rawRules": [
+            "\\/ref=[^/?]*",
+            "\\/tag-[a-z]+",
+            "@@||keep.example.org^$rawrule=\\/ref=[^/?]*",
+            {
+              "id": "raw-safe-path",
+              "matchPattern": "@@||example.org^/safe/$rawrule="
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception targetId keeps the named raw rule",
+      "dialect": "provider",
+      "input": "https://smile.example.net/a/ref=1/tag-x",
+      "expectedOutput": "https://smile.example.net/a/ref=1",
+      "providers": {
+        "raw-exception-target": {
+          "domainPatterns": [
+            "||example.net^"
+          ],
+          "rawRules": [
+            {
+              "id": "ref-strip",
+              "aliases": [
+                "old-ref-strip"
+              ],
+              "matchPattern": "\\/ref=[^/?]*"
+            },
+            "\\/tag-[a-z]+",
+            {
+              "id": "keep-ref-smile",
+              "matchPattern": "@@||smile.example.net^$rawrule=",
+              "targetId": "ref-strip"
+            },
+            {
+              "id": "keep-ref-legacy",
+              "matchPattern": "@@||legacy.example.net^$rawrule=",
+              "targetId": "old-ref-strip"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception targetId resolves an alias",
+      "dialect": "provider",
+      "input": "https://legacy.example.net/a/ref=1/tag-x",
+      "expectedOutput": "https://legacy.example.net/a/ref=1",
+      "providers": {
+        "raw-exception-target": {
+          "domainPatterns": [
+            "||example.net^"
+          ],
+          "rawRules": [
+            {
+              "id": "ref-strip",
+              "aliases": [
+                "old-ref-strip"
+              ],
+              "matchPattern": "\\/ref=[^/?]*"
+            },
+            "\\/tag-[a-z]+",
+            {
+              "id": "keep-ref-smile",
+              "matchPattern": "@@||smile.example.net^$rawrule=",
+              "targetId": "ref-strip"
+            },
+            {
+              "id": "keep-ref-legacy",
+              "matchPattern": "@@||legacy.example.net^$rawrule=",
+              "targetId": "old-ref-strip"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception targetId leaves other URLs alone",
+      "dialect": "provider",
+      "input": "https://www.example.net/a/ref=1/tag-x",
+      "expectedOutput": "https://www.example.net/a",
+      "providers": {
+        "raw-exception-target": {
+          "domainPatterns": [
+            "||example.net^"
+          ],
+          "rawRules": [
+            {
+              "id": "ref-strip",
+              "aliases": [
+                "old-ref-strip"
+              ],
+              "matchPattern": "\\/ref=[^/?]*"
+            },
+            "\\/tag-[a-z]+",
+            {
+              "id": "keep-ref-smile",
+              "matchPattern": "@@||smile.example.net^$rawrule=",
+              "targetId": "ref-strip"
+            },
+            {
+              "id": "keep-ref-legacy",
+              "matchPattern": "@@||legacy.example.net^$rawrule=",
+              "targetId": "old-ref-strip"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rules domain-specific $removeparam on one country of a wildcard provider",
+      "dialect": "provider",
+      "input": "https://www.shopzone.de/dp/1?qid=1&tag=a&keep=1",
+      "expectedOutput": "https://www.shopzone.de/dp/1?keep=1",
+      "providers": {
+        "wildcard-domain-rules": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "qid",
+            "||shopzone.de^$removeparam=tag",
+            "||smile.shopzone.*^$removeparam=sr",
+            "||shopzone.*^/gp/$removeparam=ref_"
+          ],
+          "rawRules": [
+            "||shopzone.*^/dp/$rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rules domain-specific $removeparam skips other countries",
+      "dialect": "provider",
+      "input": "https://www.shopzone.co.uk/x?qid=1&tag=a&keep=1",
+      "expectedOutput": "https://www.shopzone.co.uk/x?tag=a&keep=1",
+      "providers": {
+        "wildcard-domain-rules": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "qid",
+            "||shopzone.de^$removeparam=tag",
+            "||smile.shopzone.*^$removeparam=sr",
+            "||shopzone.*^/gp/$removeparam=ref_"
+          ],
+          "rawRules": [
+            "||shopzone.*^/dp/$rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rules domain-specific $removeparam with subdomain and wildcard suffix",
+      "dialect": "provider",
+      "input": "https://smile.shopzone.fr/s?sr=1&keep=1",
+      "expectedOutput": "https://smile.shopzone.fr/s?keep=1",
+      "providers": {
+        "wildcard-domain-rules": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "qid",
+            "||shopzone.de^$removeparam=tag",
+            "||smile.shopzone.*^$removeparam=sr",
+            "||shopzone.*^/gp/$removeparam=ref_"
+          ],
+          "rawRules": [
+            "||shopzone.*^/dp/$rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rules domain-specific $removeparam with wildcard suffix and path",
+      "dialect": "provider",
+      "input": "https://www.shopzone.fr/gp/x?ref_=a&keep=1",
+      "expectedOutput": "https://www.shopzone.fr/gp/x?keep=1",
+      "providers": {
+        "wildcard-domain-rules": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "qid",
+            "||shopzone.de^$removeparam=tag",
+            "||smile.shopzone.*^$removeparam=sr",
+            "||shopzone.*^/gp/$removeparam=ref_"
+          ],
+          "rawRules": [
+            "||shopzone.*^/dp/$rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules wildcard-suffix domain pattern",
+      "dialect": "provider",
+      "input": "https://www.shopzone.co.uk/dp/1/ref=abc?keep=1",
+      "expectedOutput": "https://www.shopzone.co.uk/dp/1?keep=1",
+      "providers": {
+        "wildcard-domain-rules": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "qid",
+            "||shopzone.de^$removeparam=tag",
+            "||smile.shopzone.*^$removeparam=sr",
+            "||shopzone.*^/gp/$removeparam=ref_"
+          ],
+          "rawRules": [
+            "||shopzone.*^/dp/$rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules third-party option on a third-party request",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/b?k=1",
+      "request": {
+        "type": "main_frame",
+        "method": "GET",
+        "documentUrl": "https://other.org/"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "||example.info^$third-party,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules third-party option skips first-party requests",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/ref=1/b?k=1",
+      "request": {
+        "type": "main_frame",
+        "method": "GET",
+        "documentUrl": "https://shop.example.info/"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "||example.info^$third-party,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules method option skips other methods",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/ref=1/b?k=1",
+      "request": {
+        "type": "main_frame",
+        "method": "POST"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "$method=get,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules request type option",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/ref=1/b?k=1",
+      "request": {
+        "type": "xmlhttprequest",
+        "method": "GET"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "$~xmlhttprequest,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules match-case option",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/ref=1/b?k=1",
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "$match-case,rawrule=\\/REF=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules regex after rawrule= may contain commas",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/b?k=1",
+      "request": {
+        "type": "main_frame",
+        "method": "GET"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "$document,rawrule=\\/ref=[^/?]{1,5}"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules badfilter is not supported",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/b?k=1",
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "\\/ref=[^/?]*",
+            "$badfilter,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "rawRules @@ exception with domain= matches the page",
+      "dialect": "provider",
+      "input": "https://www.example.info/a/ref=1/b?k=1",
+      "expectedOutput": "https://www.example.info/a/ref=1/b?k=1",
+      "request": {
+        "type": "main_frame",
+        "method": "GET",
+        "documentUrl": "https://partner.org/"
+      },
+      "providers": {
+        "raw-options": {
+          "domainPatterns": [
+            "||example.info^"
+          ],
+          "rawRules": [
+            "\\/ref=[^/?]*",
+            "@@$domain=partner.org,rawrule=\\/ref=[^/?]*"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "fragment rule matches a percent-encoded name",
+      "dialect": "provider",
+      "input": "https://example.com/fragment-encoded-name/#%75tm_source=x&keep=1",
+      "expectedOutput": "https://example.com/fragment-encoded-name/#keep=1",
+      "providers": {
+        "fragment-encoded-name": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/fragment-encoded-name(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "fragment rule leaves a bare encoded anchor",
+      "dialect": "provider",
+      "input": "https://example.com/fragment-encoded-name/?utm_source=x#%75tm_source",
+      "expectedOutput": "https://example.com/fragment-encoded-name/#%75tm_source",
+      "providers": {
+        "fragment-encoded-name": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/fragment-encoded-name(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "fragment rule leaves a double-encoded name",
+      "dialect": "provider",
+      "input": "https://example.com/fragment-encoded-name/?utm_source=x#%2575tm_source=x",
+      "expectedOutput": "https://example.com/fragment-encoded-name/#%2575tm_source=x",
+      "providers": {
+        "fragment-encoded-name": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/fragment-encoded-name(?:[/?#]|$)",
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "fragment removeparam matches a percent-encoded name",
+      "dialect": "provider",
+      "input": "https://example.com/fragment-encoded-removeparam/#%75tm_source=x&keep=1",
+      "expectedOutput": "https://example.com/fragment-encoded-removeparam/#keep=1",
+      "providers": {
+        "fragment-encoded-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/fragment-encoded-removeparam(?:[/?#]|$)",
+          "rules": [
+            "||example.com/fragment-encoded-removeparam^$removeparam=utm_source",
+            "@@||example.com/fragment-encoded-removeparam/exception^$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "fragment removeparam exception wins on a percent-encoded name",
+      "dialect": "provider",
+      "input": "https://example.com/fragment-encoded-removeparam/exception/#%75tm_source=x&keep=1",
+      "expectedOutput": "https://example.com/fragment-encoded-removeparam/exception/#%75tm_source=x&keep=1",
+      "providers": {
+        "fragment-encoded-removeparam": {
+          "regexPattern": "^https?:\\/\\/example\\.com\\/fragment-encoded-removeparam(?:[/?#]|$)",
+          "rules": [
+            "||example.com/fragment-encoded-removeparam^$removeparam=utm_source",
+            "@@||example.com/fragment-encoded-removeparam/exception^$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "decoded fragment exception protects a name from remove-all",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/#%6Bid=value&drop=1",
+      "expectedOutput": "https://example.com/#%6Bid=value",
+      "providers": {
+        "fragment-exception": {
+          "domainPatterns": ["*"],
+          "rules": ["$removeparam", "@@$removeparam=kid"]
+        }
+      }
+    },
+    {
+      "id": "removeparam cache distinguishes an encoded NUL in a name from one in a value",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/?track=%00a&track%00=a&keep=1",
+      "expectedOutput": "https://example.com/?track%00=a&keep=1",
+      "providers": {
+        "distinct-names": {
+          "domainPatterns": ["*"],
+          "rules": ["$removeparam=track"]
+        }
+      }
+    },
+    {
+      "id": "removeparam cache distinguishes a control character from repeated values",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/?id=a%01b#id=a&id=b&keep=1",
+      "expectedOutput": "https://example.com/?id=a%01b#keep=1",
+      "providers": {
+        "distinct-values": {
+          "domainPatterns": ["*"],
+          "rules": ["$removeparam=/^id=a$/"]
+        }
+      }
+    },
+    {
+      "id": "redirect target keeps escapes of a link carried in its path (paramRedirects)",
+      "dialect": "provider",
+      "input": "https://wrap.example/url?q=https://click.example/CL0/https:%252F%252Fsite.example%252Fpost%252F%253Fref%253Dmail%2526id%253D7/1/abc%3D9&usg=x",
+      "expectedOutput": "https://click.example/CL0/https:%2F%2Fsite.example%2Fpost%2F%3Fref%3Dmail%26id%3D7/1/abc=9",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "unwrap-q",
+              "matchPattern": "||wrap.example^/url^$removeparam=q"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirect target keeps escapes of a link carried in its path (redirections regex)",
+      "dialect": "provider",
+      "input": "https://wrap.example/url?q=https://click.example/CL0/https:%252F%252Fsite.example%252Fpost%252F%253Fref%253Dmail%2526id%253D7/1/abc%3D9&usg=x",
+      "expectedOutput": "https://click.example/CL0/https:%2F%2Fsite.example%2Fpost%2F%3Fref%3Dmail%26id%3D7/1/abc=9",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "redirections": [
+            {
+              "id": "unwrap-q",
+              "matchPattern": "^https?:\\/\\/wrap\\.example\\/url\\?.*?q=(https?[^&]+)"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirect target still unwraps a double-encoded link (paramRedirects)",
+      "dialect": "provider",
+      "input": "https://wrap.example/url?q=https%253A%252F%252Fwww.iana.org%252Fdomains",
+      "expectedOutput": "https://www.iana.org/domains",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "unwrap-q",
+              "matchPattern": "||wrap.example^/url^$removeparam=q"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirect target from a query capture reads \"+\" as a space, like paramRedirects (redirections regex)",
+      "dialect": "provider",
+      "input": "https://wrap.example/url?q=https://www.iana.org/a+b%2Bc",
+      "expectedOutput": "https://www.iana.org/a b+c",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "redirections": [
+            {
+              "id": "unwrap-q",
+              "matchPattern": "^https?:\\/\\/wrap\\.example\\/url\\?.*?q=(https?[^&]+)"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirect target from a path capture keeps \"+\" (redirections regex)",
+      "dialect": "provider",
+      "input": "https://wrap.example/go/https://www.iana.org/a+b",
+      "expectedOutput": "https://www.iana.org/a+b",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "redirections": [
+            {
+              "id": "unwrap-path",
+              "matchPattern": "^https?:\\/\\/wrap\\.example\\/go\\/(https?[^?#]+)"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "redirect target from a fragment parameter is decoded once (paramRedirects)",
+      "dialect": "provider",
+      "input": "https://wrap.example/x#q=https://click.example/CL0/https:%252F%252Fsite.example%252F%253Fa%253D1",
+      "expectedOutput": "https://click.example/CL0/https:%2F%2Fsite.example%2F%3Fa%3D1",
+      "providers": {
+        "redirect-decoding": {
+          "domainPatterns": [
+            "||wrap.example^"
+          ],
+          "paramRedirects": [
+            {
+              "id": "unwrap-q",
+              "matchPattern": "q"
+            }
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true,
+        "redirectionEnabled": true
+      }
+    },
+    {
+      "id": "|| path after ^ starts right after the host (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/foo/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/foo/?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com^foo/$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| path after ^ does not match inside a longer word (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/xfoo/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/xfoo/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com^foo/$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| path does not match after another path segment (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/x/go/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/x/go/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com/go^$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| path without ^ does not skip a port (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com:8080/go/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com:8080/go/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com/go^$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| word after ^ does not skip a port (uBO, Ghostery)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com:8080/go/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com:8080/go/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com^go/$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| wildcard inside the host matches (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://ipv6.example.com/search?utm_source=a&id=1",
+      "expectedOutput": "https://ipv6.example.com/search?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||ipv6.example.com*/search?$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| @@ exception path after ^ does not match inside a longer word",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/xfoo/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/xfoo/?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com",
+          "hostHints": "||example.com^",
+          "rules": [
+            "$removeparam=utm_source",
+            "@@||example.com^foo/$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| host with nothing after it ends at the host",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com.evil.org/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com.evil.org/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "host-only": {
+          "domainPatterns": [
+            "||example.com"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| host with nothing after it matches the host and its subdomains",
+      "dialect": "providerWebRequest",
+      "input": "https://www.example.com/?utm_source=a&id=1",
+      "expectedOutput": "https://www.example.com/?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "host-only": {
+          "domainPatterns": [
+            "||example.com"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| host.* does not match a lookalike host",
+      "dialect": "providerWebRequest",
+      "input": "https://shopzone.evil.com/?utm_source=a&id=1",
+      "expectedOutput": "https://shopzone.evil.com/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "any-suffix": {
+          "domainPatterns": [
+            "||shopzone.*^"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| ^/ means the path starts with / (single slash)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/go/x?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/go/x?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.(?:com|org)",
+          "hostHints": "||example.com^",
+          "rules": [
+            "||example.com^/go/$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "|| unicode host is matched in punycode",
+      "dialect": "providerWebRequest",
+      "input": "https://xn--bcher-kva.example/?utm_source=a&id=1",
+      "expectedOutput": "https://xn--bcher-kva.example/?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "idn": {
+          "domainPatterns": [
+            "||bücher.example^"
+          ],
+          "rules": [
+            "utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "@@ word| pattern matches the end of a longer word on the page (Ghostery tokenizer bug)",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/api?utm_source=a&id=1",
+      "expectedOutput": "https://example.com/api?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "xmlhttprequest",
+        "documentUrl": "https://example.com/xfooaff"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.(?:com|org)",
+          "hostHints": "||example.com^",
+          "rules": [
+            "$removeparam=utm_source",
+            "@@*fooaff|$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host. (trailing dot) matches the host on any suffix (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://www.amazon.de/dp/1?sp_csd=a&th=1",
+      "expectedOutput": "https://www.amazon.de/dp/1?th=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:amazon|google|example|amazonx)\\.",
+          "hostHints": [
+            "||amazon.*",
+            "||google.*",
+            "||example.*",
+            "||amazonx.*"
+          ],
+          "rules": [
+            "||www.amazon.$removeparam=sp_csd"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host. (trailing dot) matches a host that starts with those labels (uBO)",
+      "dialect": "providerWebRequest",
+      "input": "https://email-link.example.com/x?utm_source=a&id=1",
+      "expectedOutput": "https://email-link.example.com/x?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:amazon|google|example|amazonx)\\.",
+          "hostHints": [
+            "||amazon.*",
+            "||google.*",
+            "||example.*",
+            "||amazonx.*"
+          ],
+          "rules": [
+            "||email-link.$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host. (trailing dot) does not match a longer label",
+      "dialect": "providerWebRequest",
+      "input": "https://www.amazonx.de/dp/1?sp_csd=a&th=1",
+      "expectedOutput": "https://www.amazonx.de/dp/1?sp_csd=a&th=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:amazon|google|example|amazonx)\\.",
+          "hostHints": [
+            "||amazon.*",
+            "||google.*",
+            "||example.*",
+            "||amazonx.*"
+          ],
+          "rules": [
+            "||www.amazon.$removeparam=sp_csd"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host.*&query text is matched as written, nothing added after it",
+      "dialect": "providerWebRequest",
+      "input": "https://www.amazon.com/dp/1?th=1&linkCode=ll1&tag=x-20&linkId=abc",
+      "expectedOutput": "https://www.amazon.com/dp/1?th=1&linkCode=ll1&linkId=abc",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:amazon|google|example|amazonx)\\.",
+          "hostHints": [
+            "||amazon.*",
+            "||google.*",
+            "||example.*",
+            "||amazonx.*"
+          ],
+          "rules": [
+            "||amazon.*&linkCode=*&tag=*&linkId=$removeparam=tag"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host.*query text before a fragment is matched as written",
+      "dialect": "providerWebRequest",
+      "input": "https://www.google.com/search?q=a&tbm=isch&biw=1#imgrc=abc",
+      "expectedOutput": "https://www.google.com/search?q=a&tbm=isch#imgrc=abc",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:amazon|google|example|amazonx)\\.",
+          "hostHints": [
+            "||amazon.*",
+            "||google.*",
+            "||example.*",
+            "||amazonx.*"
+          ],
+          "rules": [
+            "||google.*&tbm=isch&*#imgrc=$removeparam=biw"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "||host with nothing after it still ends at the host",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com.evil.org/?utm_source=a&id=1",
+      "expectedOutput": "https://example.com.evil.org/?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/",
+          "rules": [
+            "||example.com$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "host bucket: a ||host rule for another site does not apply",
+      "dialect": "providerWebRequest",
+      "input": "https://shop.example.org/p?tag=a&id=1",
+      "expectedOutput": "https://shop.example.org/p?tag=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/",
+          "rules": [
+            "||amazon.*$removeparam=tag",
+            "||other.example.com^$removeparam=tag"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "host bucket: a ||host rule for this site applies next to rules for other sites",
+      "dialect": "providerWebRequest",
+      "input": "https://www.amazon.de/dp/1?tag=a&id=1",
+      "expectedOutput": "https://www.amazon.de/dp/1?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/",
+          "rules": [
+            "||ebay.*$removeparam=tag",
+            "||amazon.*$removeparam=tag",
+            "||other.example.com^$removeparam=tag"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "host bucket: @@ ||host matching the page, not the request, still protects",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?utm_source=a&id=1",
+      "expectedOutput": "https://cdn.example.net/x.js?utm_source=a&id=1",
+      "request": {
+        "method": "GET",
+        "type": "script",
+        "documentUrl": "https://www.example.com/page"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/cdn\\.example\\.net",
+          "rules": [
+            "$removeparam=utm_source",
+            "@@||example.com^$removeparam=utm_source"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "host bucket: * inside the host matches a longer label",
+      "dialect": "providerWebRequest",
+      "input": "https://img4.nga.example/a.png?cmpid=1&id=1",
+      "expectedOutput": "https://img4.nga.example/a.png?id=1",
+      "request": {
+        "method": "GET",
+        "type": "main_frame"
+      },
+      "providers": {
+        "ex-provider": {
+          "regexPattern": "^https?:\\/\\/",
+          "rules": [
+            "||img*.nga.example^$removeparam=cmpid"
+          ]
+        }
+      },
+      "preferences": {
+        "cleaningEnabled": true
+      }
+    },
+    {
+      "id": "page exception checks to= and party against the requested resource",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://cdn.example.net/x.js?track=y&keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/"
+      },
+      "providers": {
+        "global": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "$removeparam=track"
+          ]
+        },
+        "page": {
+          "domainPatterns": [
+            "||page.example^"
+          ],
+          "rules": [
+            "@@||page.example/tools/editor/$removeparam=track,third-party,to=cdn.example.net"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page exception cache distinguishes resource hosts on the same page",
+      "dialect": "providerWebRequest",
+      "input": "https://other.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://other.example.net/x.js?keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/"
+      },
+      "providers": {
+        "global": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "$removeparam=track"
+          ]
+        },
+        "page": {
+          "domainPatterns": [
+            "||page.example^"
+          ],
+          "rules": [
+            "@@||page.example/tools/editor/$removeparam=track,third-party,to=cdn.example.net"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page strict-first-party exception does not protect a third-party script",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://cdn.example.net/x.js?keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/"
+      },
+      "providers": {
+        "global": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "$removeparam=track"
+          ]
+        },
+        "page": {
+          "domainPatterns": [
+            "||page.example^"
+          ],
+          "rules": [
+            "@@||page.example/tools/editor/$removeparam=track,strict-first-party"
+          ]
+        }
+      }
+    },
+    {
+      "id": "page exception and its provider must match the same frame URL",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://cdn.example.net/x.js?keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/",
+        "originUrl": "https://other.example/tools/editor/"
+      },
+      "providers": {
+        "global": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "$removeparam=track"
+          ]
+        },
+        "page": {
+          "domainPatterns": [
+            "||page.example^"
+          ],
+          "rules": [
+            "@@||other.example/tools/editor/$removeparam=track"
+          ]
+        }
+      }
+    },
+    {
+      "id": "provider index includes wildcard alternatives",
+      "dialect": "providerWebRequest",
+      "input": "https://elsewhere.test/campaign?x=1&keep=2",
+      "expectedOutput": "https://elsewhere.test/campaign?keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "||google.com^",
+            "*"
+          ],
+          "rules": [
+            "$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "provider index permits an unanchored pattern in a path",
+      "dialect": "providerWebRequest",
+      "input": "https://elsewhere.test/campaign?x=1&keep=2",
+      "expectedOutput": "https://elsewhere.test/campaign?keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "campaign"
+          ],
+          "rules": [
+            "$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor uses later matching label",
+      "dialect": "providerWebRequest",
+      "input": "https://example.commercial.example.com/landing?x=1&keep=2",
+      "expectedOutput": "https://example.commercial.example.com/landing?keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "||example.com/landing$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor uses hostname after credentials",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com@example.com/landing?x=1&keep=2",
+      "expectedOutput": "https://example.com@example.com/landing?keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "||example.com/landing$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor uses same labels twice",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com.example.com/landing?x=1&keep=2",
+      "expectedOutput": "https://example.com.example.com/landing?keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "||example.com/landing$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor does not match a port in the credentials",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com:123@example.com:888/landing?x=1&keep=2",
+      "expectedOutput": "https://example.com:123@example.com:888/landing?x=1&keep=2",
+      "providers": {
+        "ports": {
+          "domainPatterns": ["*"],
+          "rules": ["||example.com:123^$removeparam=x"]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor uses the ASCII hostname for a Unicode input URL",
+      "dialect": "providerWebRequest",
+      "input": "https://bücher.example/landing?x=1&keep=2",
+      "expectedOutput": "https://xn--bcher-kva.example/landing?keep=2",
+      "providers": {
+        "idn": {
+          "domainPatterns": ["||bücher.example/landing"],
+          "rules": ["$removeparam=x"]
+        }
+      }
+    },
+    {
+      "id": "hostname anchor rejects a partial label suffix",
+      "dialect": "providerWebRequest",
+      "input": "https://xample.net/path?x=1&keep=2",
+      "expectedOutput": "https://xample.net/path?x=1&keep=2",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "||ample.net^$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "trailing wildcard before an end anchor can consume part of a URL token",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/?x=1&keep=promo123",
+      "expectedOutput": "https://example.com/?keep=promo123",
+      "providers": {
+        "provider": {
+          "domainPatterns": [
+            "*"
+          ],
+          "rules": [
+            "*keep=promo*|$removeparam=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "URL token bucket: query pattern uses the case-insensitive raw URL",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/landing/?CAMPAIGN-token=x&track=y&keep=1",
+      "expectedOutput": "https://example.com/landing/?CAMPAIGN-token=x&keep=1",
+      "providers": {
+        "token-buckets": {
+          "domainPatterns": ["*"],
+          "rules": ["*/?campaign-token=$removeparam=track"]
+        }
+      }
+    },
+    {
+      "id": "URL token bucket: an unbounded word can match part of a URL token",
+      "dialect": "providerWebRequest",
+      "input": "https://example.com/marketing?track=y&keep=1",
+      "expectedOutput": "https://example.com/marketing?keep=1",
+      "providers": {
+        "token-buckets": {
+          "domainPatterns": ["*"],
+          "rules": ["*/mark*$removeparam=track"]
+        }
+      }
+    },
+    {
+      "id": "URL token bucket: a page path covers a request handled by another provider",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://cdn.example.net/x.js?track=y&keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/"
+      },
+      "providers": {
+        "global": {
+          "domainPatterns": ["*"],
+          "rules": ["$removeparam=track"]
+        },
+        "page": {
+          "domainPatterns": ["||page.example^"],
+          "rules": ["@@/tools/editor/$removeparam=track"]
+        }
+      }
+    },
+    {
+      "id": "URL token bucket: provider exception can match the page path",
+      "dialect": "providerWebRequest",
+      "input": "https://cdn.example.net/x.js?track=y&keep=1",
+      "expectedOutput": "https://cdn.example.net/x.js?track=y&keep=1",
+      "request": {
+        "type": "script",
+        "documentUrl": "https://page.example/tools/editor/"
+      },
+      "providers": {
+        "token-buckets": {
+          "domainPatterns": ["||cdn.example.net^"],
+          "rules": ["$removeparam=track", "@@/tools/editor/$removeparam=track"]
+        }
+      }
+    }
+  ]
+}

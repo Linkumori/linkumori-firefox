@@ -1,0 +1,188 @@
+/* Copyright (c) 2026 Subham Mahesh
+ * Licensed under The 21st Century Liberation License, Version 1.0 (the
+ * "License"), with Contributor Variations "MPL-2.0 Grant". You may copy
+ * and distribute this work, with or without changes, only in compliance
+ * with the License. You may obtain a copy of the License in the license
+ * file accompanying this work.
+ * Unless required by applicable law or agreed to in writing, this work
+ * is distributed under the License on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See
+ * the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The "MPL-2.0 Grant" Contributor Variation is set out in
+ * CONTRIBUTOR_VARIATIONS.txt at the root of this distribution.
+ * If You use this work under the License alone, without this
+ * Contributor Variation and its MPL-2.0 grant, remove these two reference
+ * lines and this instruction. Also remove 'with Contributor Variations
+ * "MPL-2.0 Grant"' above and change any SPDX line to match. */
+/*
+ * Base layout for the Linkumori colour picker (src/pages/linkumori-color-picker.js).
+ * Pages add their theme colours on the same `linkumori-picker-*` classes.
+ */
+
+.linkumori-picker-app {
+    position: fixed;
+    z-index: 10000;
+    box-sizing: border-box;
+    width: 264px;
+    max-width: calc(100vw - 20px);
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    font-size: 13px;
+}
+
+.linkumori-picker-app[hidden],
+.linkumori-picker-app [hidden] {
+    display: none !important;
+}
+
+.linkumori-picker-app *,
+.linkumori-picker-app *::before,
+.linkumori-picker-app *::after {
+    box-sizing: border-box;
+}
+
+.linkumori-picker-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Checkerboard shown behind anything that can be see-through. */
+.linkumori-picker-color-preview,
+.linkumori-picker-opacity {
+    background-color: #ffffff;
+    background-image:
+        conic-gradient(#d4d4d8 25%, transparent 0 50%, #d4d4d8 0 75%, transparent 0);
+    background-size: 10px 10px;
+}
+
+.linkumori-picker-color-preview {
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.linkumori-picker-current-color {
+    width: 100%;
+    height: 100%;
+}
+
+/* Saturation left to right, brightness top to bottom, over the pure hue. */
+.linkumori-picker-palette {
+    position: relative;
+    height: 140px;
+    border-radius: 6px;
+    background:
+        linear-gradient(to top, #000000, rgba(0, 0, 0, 0)),
+        linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0)),
+        var(--linkumori-picker-hue, #ff0000);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.linkumori-picker-slider {
+    position: relative;
+    height: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.linkumori-picker-hue {
+    background: linear-gradient(to right,
+        #ff0000 0%, #ffff00 16.67%, #00ff00 33.33%, #00ffff 50%,
+        #0000ff 66.67%, #ff00ff 83.33%, #ff0000 100%);
+}
+
+.linkumori-picker-opacity {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0), var(--linkumori-picker-solid, #000000)),
+        conic-gradient(#d4d4d8 25%, transparent 0 50%, #d4d4d8 0 75%, transparent 0);
+    background-size: 100% 100%, 10px 10px;
+}
+
+/* Handles: centred on the chosen point. */
+.linkumori-picker-picker {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.linkumori-picker-palette .linkumori-picker-picker {
+    top: 0;
+}
+
+.linkumori-picker-slider .linkumori-picker-picker {
+    background: #ffffff;
+}
+
+.linkumori-picker-palette:focus-visible,
+.linkumori-picker-slider:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.linkumori-picker-interaction {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 8px 10px 10px;
+}
+
+.linkumori-picker-result {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-transform: uppercase;
+}
+
+.linkumori-picker-save,
+.linkumori-picker-cancel {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.linkumori-picker-save {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.linkumori-picker-cancel {
+    background: #6b7280;
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .linkumori-picker-save,
+    .linkumori-picker-cancel {
+        transition: filter 0.15s ease;
+    }
+}
+
+.linkumori-picker-save:hover,
+.linkumori-picker-cancel:hover {
+    filter: brightness(1.08);
+}
