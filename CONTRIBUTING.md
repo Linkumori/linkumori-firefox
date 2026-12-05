@@ -556,9 +556,7 @@ Feature suggestions are welcome. When opening a feature request, please include:
 
 ## 11. License
 
-By contributing to this repository (https://github.com/Linkumori/linkumori-firefox.git), you agree that your contributions are licensed under **The 21st Century Liberation License, Version 1.0** (`licenses/21st-Century-Liberation-License-1.0.txt`) with the Contributor Variations "MPL-2.0 Grant" set out in [CONTRIBUTOR_VARIATIONS.txt](CONTRIBUTOR_VARIATIONS.txt), which also grants the **Mozilla Public License 2.0 (MPL-2.0)**, the same terms as the rest of the project: anyone may use them under either licence, at their option (`MPL-2.0 OR LicenseRef-21st-Century-Liberation-License-1.0`).
-
-**Submission of Contributions.** Unless you explicitly state otherwise, any Contribution intentionally submitted for inclusion in Linkumori by you shall be under the terms and conditions of both licenses, without any other additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Subham Mahesh regarding such Contributions.
+Contributions to this repository are subject to [The 21st Century Liberation License, Version 1.0](licenses/21st-Century-Liberation-License-1.0.txt).
 
 ---
 
