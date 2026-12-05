@@ -78,6 +78,7 @@ _Generated on 2026-12-05_
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-05 | [`d5e1eb4`](https://github.com/Linkumori/linkumori-firefox/commit/d5e1eb4) | github-actions[bot] | chore: update changelog for v100.154.0 |
 | 2026-12-05 | [`3a9b60a`](https://github.com/Linkumori/linkumori-firefox/commit/3a9b60a) | Linkumori | Initial commit [skip ci] |
 
 ## `CODE_OF_CONDUCT.md`
@@ -90,12 +91,14 @@ _Generated on 2026-12-05_
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-05 | [`bfd9c58`](https://github.com/Linkumori/linkumori-firefox/commit/bfd9c58) | github-actions[bot] | chore: update commit history for v100.154.0 |
 | 2026-12-05 | [`3a9b60a`](https://github.com/Linkumori/linkumori-firefox/commit/3a9b60a) | Linkumori | Initial commit [skip ci] |
 
 ## `CONTRIBUTING.md`
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-05 | [`4c41e06`](https://github.com/Linkumori/linkumori-firefox/commit/4c41e06) | Linkumori | CLARIFICATION |
 | 2026-12-05 | [`3a9b60a`](https://github.com/Linkumori/linkumori-firefox/commit/3a9b60a) | Linkumori | Initial commit [skip ci] |
 
 ## `CONTRIBUTOR_VARIATIONS.txt`
