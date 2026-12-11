@@ -1,0 +1,549 @@
+LINKUMORI
+=========
+Copyright and Attribution Documentation
+=======================================
+
+This document lists the copyright holders and licences of every component in
+Linkumori, with the full text of each licence.
+
+------------------------------------------------------------------------
+
+Table of Contents
+=================
+
+1. First-Party Components
+   - 1.1 Copyright 2024–2026 Subham Mahesh
+   - 1.2 Copyright 2025 Subham Mahesh
+   - 1.3 Copyright 2025–2026 Subham Mahesh
+   - 1.4 Copyright 2026 Subham Mahesh
+   - 1.5 Files Without a Year in Their Header
+   - 1.6 Notes on First-Party Components
+   - 1.7 License
+2. Third-Party Components
+   - 2.1 Unmodified Third-Party Components
+3. Font Components
+4. Important Notice
+5. Build Instructions
+
+------------------------------------------------------------------------
+
+1. First-Party Components
+=========================
+
+Everything in this section (code, pages, icons, styles, built-in rules and
+translations) is written by Subham Mahesh, contains no third-party code and
+is licensed under the Open Permissive License, Version 1.0 (full text in
+1.7).
+
+Files are grouped by the copyright year stated in their own header. If a
+file's header and this list ever disagree, the header is the record.
+
+1.1 Copyright 2024–2026 Subham Mahesh
+-------------------------------------
+
+Extension icons, SVG sources (ui/img/):
+linkumori_icons.svg, linkumori_icon_disabled.svg,
+linkumori_icon_theme_dark.svg, linkumori_icon_theme_light.svg,
+linkumori_icon_theme_icecold.svg, linkumori_icon_theme_midnight.svg,
+linkumori_icon_theme_sunset.svg
+
+Extension icons, PNG (ui/img/, generated from the SVG sources and committed
+to the repository):
+- From linkumori_icons.svg: icon16.png, icon19.png, icon20.png,
+  icon24.png, icon30.png, icon32.png, icon38.png, icon48.png,
+  icon64.png, icon96.png, icon128.png
+- From linkumori_icon_disabled.svg: icon128_gray.png
+
+Styles (ui/css/):
+page-popup.css
+
+Notice: the "Linkumori icons" notice in NOTICE.txt records the SVG
+modification history and the PNG generation date.
+
+1.2 Copyright 2025 Subham Mahesh
+--------------------------------
+
+src/background/:
+linkumori_content_script_manager.js
+
+src/shared/:
+IP-Ranger.js, linkumori_consent_config.js
+
+src/pages/:
+linkumori_about.js, theme_bootstrap.js, theme_favicon.js
+
+src/pages/custom-rules/ (all 29 files):
+app.js, disabled-rules-page.js, faq.js, import-exclusions.js,
+import-export.js, json-fields.js, json-highlight.js, lint.js, main.js,
+pattern-editor.js, provider-actions.js, provider-editor.js,
+provider-import.js, provider-list-modal.js, provider-list.js,
+rule-defaults-modal.js, rule-id-actions.js, rule-ids.js,
+rule-sets-modal.js, rule-sets.js, rule-syntax.js, rule-test-lab.js,
+rules-status.js, run-order-sim.js, run-order.js, state.js, store.js,
+utils.js, whitelist.js
+
+ui/css/:
+settings.css, site-blocked-alert.css
+
+1.3 Copyright 2025–2026 Subham Mahesh
+-------------------------------------
+
+src/background/:
+linkumori_actions.js, linkumori_cleaning_cycles.js,
+linkumori_consent_gate.js, linkumori_engine.js,
+linkumori_extra_protections.js, linkumori_provider.js,
+linkumori_provider_cleaner.js, linkumori_provider_registry.js,
+linkumori_request_context.js, linkumori_rule_activation.js,
+linkumori_rule_pipeline.js, linkumori_rule_sources.js,
+linkumori_runtime.js, linkumori_storage_state.js,
+linkumori_tab_recorder.js, linkumori_whitelist.js
+
+src/shared/:
+linkumori_consent_state.js, linkumori_privacy_policy_map.js,
+linkumori_removeparam.js
+
+src/pages/:
+linkumori_audit.js, linkumori_cleaning_tool.js, linkumori_log.js,
+linkumori_modal_dialog.js, linkumori_popup.js,
+linkumori_popup_whitelist.js, linkumori_report.js, linkumori_settings.js,
+linkumori_site_blocked_alert.js
+
+ui/html/:
+activity-log.html, popup.html, report-issue.html, settings.html,
+site-blocked.html
+
+ui/css/:
+linkumori-themes.css, page-log.css
+
+Localization (all 55 locale files):
+
+Language                  File
+-----------------------   -----------------------------
+English                   _locales/en/messages.json
+German                    _locales/de/messages.json
+Arabic                    _locales/ar/messages.json
+Traditional Chinese       _locales/zh_TW/messages.json
+French                    _locales/fr/messages.json
+Spanish                   _locales/es/messages.json
+Hungarian                 _locales/hu/messages.json
+Russian                   _locales/ru/messages.json
+Italian                   _locales/it/messages.json
+Indonesian                _locales/id/messages.json
+Japanese                  _locales/ja/messages.json
+Korean                    _locales/ko/messages.json
+Dutch                     _locales/nl/messages.json
+Ukrainian                 _locales/uk/messages.json
+Chinese Simplified        _locales/zh_CN/messages.json
+Polish                    _locales/pl/messages.json
+Portuguese (Portugal)     _locales/pt_PT/messages.json
+Portuguese (Brazil)       _locales/pt_BR/messages.json
+Slovenian                 _locales/sl/messages.json
+Swedish                   _locales/sv/messages.json
+Thai                      _locales/th/messages.json
+Turkish                   _locales/tr/messages.json
+Amharic                   _locales/am/messages.json
+Bulgarian                 _locales/bg/messages.json
+Bengali                   _locales/bn/messages.json
+Catalan                   _locales/ca/messages.json
+Czech                     _locales/cs/messages.json
+Danish                    _locales/da/messages.json
+Greek                     _locales/el/messages.json
+English (Australia)       _locales/en_AU/messages.json
+English (UK)              _locales/en_GB/messages.json
+English (US)              _locales/en_US/messages.json
+Spanish (Latin America)   _locales/es_419/messages.json
+Estonian                  _locales/et/messages.json
+Persian                   _locales/fa/messages.json
+Finnish                   _locales/fi/messages.json
+Filipino                  _locales/fil/messages.json
+Gujarati                  _locales/gu/messages.json
+Hebrew                    _locales/he/messages.json
+Hindi                     _locales/hi/messages.json
+Croatian                  _locales/hr/messages.json
+Kannada                   _locales/kn/messages.json
+Lithuanian                _locales/lt/messages.json
+Latvian                   _locales/lv/messages.json
+Malayalam                 _locales/ml/messages.json
+Marathi                   _locales/mr/messages.json
+Malay                     _locales/ms/messages.json
+Norwegian                 _locales/no/messages.json
+Romanian                  _locales/ro/messages.json
+Slovak                    _locales/sk/messages.json
+Serbian                   _locales/sr/messages.json
+Swahili                   _locales/sw/messages.json
+Tamil                     _locales/ta/messages.json
+Telugu                    _locales/te/messages.json
+Vietnamese                _locales/vi/messages.json
+
+Build tools, rules editor and tests (not in the packaged extension):
+linkumori.js, scripts/update-changelog-from-commits.js,
+tools/rules-editor/index.html, tools/rules-editor/rules-editor.js,
+tools/rules-editor/code-editor.js, tools/rules-editor/rules-editor.css,
+tools/rules-editor/yaml-src/entry.mjs, tests/run-regression-suite.cjs,
+tests/helpers/addon.cjs
+
+1.4 Copyright 2026 Subham Mahesh
+--------------------------------
+
+Root:
+background.js
+
+src/background/:
+linkumori_activity_log.js, linkumori_message_router.js,
+linkumori_public_suffix.js, linkumori_settings_store.js,
+linkumori_startup.js, linkumori_troubleshooter.js,
+linkumori_url_facts.js, linkumori_url_matcher.js,
+linkumori_url_patterns.js
+
+src/content/ (all files):
+linkumori_search_link_cleaner.js, linkumori_google_link_fix.js,
+linkumori_yandex_link_fix.js, linkumori_page_copy.js
+
+src/shared/:
+light-punycode.js, linkumori_cln.js, linkumori_lz4_block.js,
+linkumori_regex_sample.js, linkumori_rule_defaults.js,
+linkumori_rule_ids.js, linkumori_rule_patches.js, linkumori_rule_pins.js,
+linkumori_rule_sets.js
+
+src/pages/:
+linkumori-color-picker.js, linkumori-markdown.js,
+linkumori_background_client.js, linkumori_page_core.js,
+linkumori_page_utils.js, linkumori_popup_troubleshooter.js,
+linkumori_regression_page.js, linkumori_settings_tabs.js,
+linkumori_ui_icons.js, theme_sync.js
+
+ui/html/:
+regression-tests.html, rules-guide.html, rules-guide.js
+
+ui/html/entries/:
+activity-log.js, popup.js, regression-tests.js, report-issue.js,
+rules-guide.js, settings.js, site-blocked.js
+
+ui/css/:
+linkumori-color-picker.css, linkumori-fonts.css, linkumori-page.css,
+page-custom-rules.css, page-guide.css, page-regression.css,
+page-report.css, page-settings.css, wcag-aa.css
+
+ui/img/ui/:
+confirm-lock.svg
+
+Built-in rules (Linkumori-Rulesets, see 1.6):
+data/linkumori-rules.yaml, data/linkumori-rules.json,
+data/linkumori-rules-min.json.lz4
+
+Build tools, rules editor and tests (not in the packaged extension):
+scripts/amo-upload.js, scripts/build-extension.js,
+scripts/build-license.js, scripts/build-license-html.js,
+scripts/git-workflow.js, tools/rules-editor/entry.js, tests/run-all.cjs,
+tests/runtime-bug-regressions.cjs, tests/tooling-bug-regressions.cjs,
+tests/ui-bug-regressions.cjs, tests/benchmark-cleaning.cjs,
+tests/public-suffix-regressions.cjs
+
+1.5 Files Without a Year in Their Header
+----------------------------------------
+
+These files carry no copyright line of their own. They are covered by the
+"Linkumori" notice in NOTICE.txt: Copyright 2025–2026 Subham Mahesh.
+
+manifest.json, Makefile, data/url-config.json, tests/regression-suite.json,
+tests/engine-bug-regressions.json
+
+1.6 Notes on First-Party Components
+-----------------------------------
+
+Independent implementations: IP-Ranger.js, light-punycode.js,
+linkumori_lz4_block.js and linkumori_regex_sample.js (src/shared/) are
+independent first-party implementations; they are not copies of
+third-party libraries.
+
+UI icons: every icon in the shared icon registry
+(src/pages/linkumori_ui_icons.js) is original artwork drawn from scratch by
+Subham Mahesh for Linkumori. No third-party icon set, including Google
+Material Icons, is used, so the icons carry no third-party attribution.
+
+Built-in rules: the rules are converted to CLN 1.0 from
+https://github.com/Linkumori/Linkumori-Rulesets. data/linkumori-rules.yaml
+is the source to edit; data/linkumori-rules.json and
+data/linkumori-rules-min.json.lz4 are generated from it by
+node linkumori.js build. For the avoidance of doubt, Subham Mahesh, the
+author of Linkumori, is also the licensor and copyright holder of the
+Linkumori-Rulesets ruleset. The YAML source distributed with Linkumori
+includes additional modifications by Subham Mahesh that were not
+previously released in the Linkumori-Rulesets repository. Notices:
+NOTICE.txt ("Linkumori Rulesets" notice), data/linkumori-rules.yaml.txt,
+data/linkumori-rules.json.txt and data/linkumori-rules-min.json.lz4.txt.
+
+Localization: every locale file under _locales/ is written and maintained
+by Subham Mahesh. The "Linkumori locale files" notice in NOTICE.txt covers
+all 55 locale files.
+
+Data files: data/url-config.json records the upstream Public Suffix List
+URLs for maintainers; it is not read by the extension or the build.
+
+Build tools, rules editor and tests: these are in the source tree but are
+excluded from the packaged extension by .build-ignore.
+tools/rules-editor/yaml.js is a third-party library used only by the rules
+editor; it is covered in 2.1.2.
+
+Legal page: the extension's Legal page shows the add-on's own documents:
+License.txt as plain text, and privacy.md rendered from Markdown.
+
+1.7 License
+-----------
+
+License: Open Permissive License, Version 1.0
+(License identifier: Open-Permissive-1.0)
+
+This applies to every file listed in sections 1.1–1.5.
+
+Full text of the Open Permissive License, Version 1.0
+(licenses/Open-Permissive-1.0.txt):
+
+{{LICENSE:Open-Permissive-1.0}}
+
+------------------------------------------------------------------------
+
+2. Third-Party Components
+=========================
+
+2.1 Unmodified Third-Party Components
+-------------------------------------
+
+2.1.1 Public Suffix List Data
+-----------------------------
+
+File: data/public_suffix_list.dat
+
+Information: data/public_suffix_list-information.txt
+
+Source: https://publicsuffix.org/list/public_suffix_list.dat
+Upstream Project: Public Suffix List
+Copyright: see https://publicsuffix.org/
+This is a third-party file.
+License: Mozilla Public License 2.0 (MPL-2.0)
+
+The file is bundled as downloaded. The build does not fetch or update it.
+
+{{LICENSE:MPL-2.0}}
+
+------------------------------------------------------------------------
+
+2.1.2 YAML Library (Rules Editor)
+---------------------------------
+
+File: tools/rules-editor/yaml.js
+
+Upstream Project: yaml 2.8.0
+Repository: https://github.com/eemeli/yaml
+Copyright: Copyright Eemeli Aro
+License: ISC License
+Licence file: tools/rules-editor/yaml-src/LICENSE-yaml
+
+yaml.js is the unmodified yaml package, built as a single browser file by
+tools/rules-editor/yaml-src/ (bun install && bun run build). It is used
+only by the standalone rules editor in tools/. It is not part of the
+extension and is excluded from the extension package by .build-ignore.
+
+The rules CLI (linkumori.js) also uses the yaml package as an npm
+dependency (package.json). It is installed by your package manager and is
+not included in the source tree or in the packaged extension.
+
+{{LICENSE:ISC}}
+
+------------------------------------------------------------------------
+
+3. Font Components
+==================
+
+3.1 MFB Oldstyle Font
+---------------------
+
+Font Files:
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Regular.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Italic.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-Bold.woff2
+- ui/fonts/MFB-Oldstyle/MFBOldstyle-BoldItalic.woff2
+- ui/fonts/MFB-Oldstyle/COPYING
+
+Font Name: MFB Oldstyle
+Version: 2.200 (release v2.2)
+Designer: Daniel Benjamin Miller, after Century Oldstyle by Morris Fuller Benton (American Type Founders, 1909)
+Source: https://github.com/dbenjaminmiller/mfb-oldstyle
+License: CC0 1.0 Universal (public domain dedication)
+License-Identifier: CC0-1.0
+
+The fonts are the release's OpenType files converted to WOFF2, a lossless
+compression of the same font data; no glyphs, metrics or names were changed.
+
+{{LICENSE:CC0-1.0}}
+
+------------------------------------------------------------------------
+
+Important Notice
+================
+
+The third-party components in sections 2 and 3 are bundled without changes
+to their content (the fonts are only converted to WOFF2, as described in 3.1).
+Changes to the add-on's files are recorded as described below.
+
+Where Modifications Are Recorded
+--------------------------------
+
+Modifications are recorded in three places:
+
+1. Inline notices in the header of each modified file.
+2. NOTICE.txt, which holds the notices for the locale files, the
+   built-in rules and the icons, and the sidecar notices next to
+   individual files (for example data/*.txt).
+3. COMMIT_HISTORY.md, which lists every commit by file, author and date.
+
+How to read them:
+
+- If a file's inline notice is limited, check for a file-specific notice file
+  and COMMIT_HISTORY.md. If neither covers that file, the inline notice is
+  the final modification record.
+- If a file-specific notice file exists, also check the file's inline notice
+  and COMMIT_HISTORY.md. If neither covers that file, the notice file is the
+  final modification record.
+- Some files have no inline notice and are not listed in COMMIT_HISTORY.md;
+  a separate notice file may be provided instead.
+- Older modifications may not appear in COMMIT_HISTORY.md.
+- Not every source file has been modified, but review the notices in all
+  source files and notice files.
+
+COMMIT_HISTORY.md
+-----------------
+
+COMMIT_HISTORY.md is regenerated from the Git log and committed by the
+"Update Commit History On Push" GitHub Actions workflow on every push, so it is
+included in the repository and in the source archives attached to GitHub
+releases. If the copy you received is missing or out of date, regenerate it
+from a Git clone with full history:
+
+    git clone https://github.com/Linkumori/linkumori-firefox.git
+
+    cd linkumori-firefox
+
+    node linkumori.js commit-history
+
+This reads git log, so it does not work in a source tree without the .git
+directory (for example, an extracted .zip). Use a Unix-like system (macOS or
+Linux) if possible; the scripts are designed and tested there.
+
+------------------------------------------------------------------------
+
+Build Instructions
+==================
+
+The build is fully offline. It does not download rules, the Public Suffix List
+or any other data, and it does not regenerate the PNG icons, which are
+committed to the repository.
+
+Requirements
+------------
+
+- Node.js 18 or later (https://nodejs.org/en) or Bun 1.2 or
+  later (https://bun.com/docs/installation).
+- Project dependencies — the rules CLI needs the yaml package:
+
+      npm install
+
+  or
+
+      bun install
+
+- web-ext — needed only to package the extension.
+
+      npm install --global web-ext
+
+  or
+
+      bun add --global web-ext
+
+  or
+
+      brew install web-ext
+
+  Linkumori is not affiliated with, endorsed by, sponsored by, or operated by
+  Mozilla. web-ext is an external tool that you install, update and
+  configure yourself.
+
+1. Build the Rules
+------------------
+
+    node linkumori.js build
+
+or bun start. This validates data/linkumori-rules.yaml without rewriting
+it, then writes data/linkumori-rules.json and
+data/linkumori-rules-min.json.lz4. The same YAML source always produces the
+same rule outputs.
+
+Other rules CLI commands:
+
+Command                                     Purpose
+-----------------------------------------   ------------------------------------------------
+node linkumori.js lint-rules [file]         Check a YAML or JSON rule file
+node linkumori.js yaml-to-json [in] [out]   Expand rule sets and write JSON
+node linkumori.js json-to-yaml [in] [out]   Expand rule sets and write YAML
+node linkumori.js show-rule <text> [file]   Find provider rules by provider, ID or rule text
+node linkumori.js commit-history            Write COMMIT_HISTORY.md from the Git log
+node linkumori.js help                      List the commands
+
+2. Package the Extension
+------------------------
+
+    npm run package
+
+or bun run package. This runs the rules build from step 1, then
+web-ext build with the exclusions in .build-ignore. Build tools, tests,
+documentation, svg/, Template.txt, data/linkumori-rules.yaml and
+data/url-config.json are left out of the package.
+
+Output: web-ext-artifacts/linkumori-<version>.zip, where <version> is
+the version in manifest.json.
+
+3. Regenerate License.txt
+-------------------------
+
+    node scripts/build-license.js
+
+This reads the licence texts from licenses/. Run it after changing
+Template.txt or any of those source files.
+
+This is not part of the package step. License.txt is committed and is shown
+on the extension's Legal page.
+
+4. Run the Tests (optional)
+---------------------------
+
+    npm test
+
+Signing
+-------
+
+Official releases are signed by Mozilla through the "Build and Sign Extension"
+GitHub Actions workflow. It packages the extension, then runs
+scripts/amo-upload.js, which uploads the package and a git archive of the
+source to addons.mozilla.org with the WEB_EXT_API_KEY, WEB_EXT_API_SECRET
+and WEB_EXT_CHANNEL secrets.
+
+That script submits a new version of the add-on ID in manifest.json, so it
+only works with credentials for that add-on. To sign your own build, change
+the add-on ID in manifest.json and use your own addons.mozilla.org API keys,
+for example with web-ext sign. Signing sends your package and credentials to
+Mozilla's signing service under Mozilla's terms.
+
+Load the Built Extension in Firefox
+-----------------------------------
+
+Linkumori requires Firefox 140 or later.
+
+Temporary load (unsigned):
+1. Open about:debugging#/runtime/this-firefox.
+2. Click Load Temporary Add-on….
+3. Select web-ext-artifacts/linkumori-<version>.zip, or manifest.json in
+   the project folder.
+
+Signed extension:
+1. Open about:addons.
+2. Drag the signed .xpi file onto the page.

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/activity-log.html
+  Copyright (c) 2025–2026 Subham Mahesh
+  License-Identifier: Open-Permissive-1.0
+
+  Licensed under the Open Permissive License, Version 1.0
+  (the "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License in the
+  license file accompanying this work.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+    <title data-i18n="log_html_page_title">Log from Linkumori</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/linkumori-themes.css">
+    <link rel="stylesheet" href="../css/page-log.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="log-page">
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_main_content">Skip to main content</a>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                    <path d="M35 50 Q35 35,50 35 H65 Q80 35,80 50 Q80 65,65 65 H60 M65 50 Q65 65,50 65 H35 Q20 65,20 50 Q20 35,35 35 H40" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+                    <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+                </svg>
+                <div class="brand-text">
+                    <h1 id="page-title" data-i18n="log_html_page_title">Log from Linkumori</h1>
+                    <span class="version" id="version"></span>
+                </div>
+            </div>
+            <div class="header-actions"></div>
+        </div>
+    </header>
+
+    <div id="logging-banner" class="banner" role="status" data-i18n="logger_logging_disabled_banner">Logging is off — switch it on with the Logging button to capture new entries.</div>
+
+    <main id="main-content" tabindex="-1" class="page">
+        <nav class="views" data-i18n-aria="log_view_nav_aria_label" aria-label="Log views">
+            <button type="button" id="nav-dashboard" class="view-tab active" aria-controls="dashboard-view" data-i18n="log_nav_dashboard">Dashboard</button>
+            <button type="button" id="nav-logger" class="view-tab" aria-controls="logger-view" data-i18n="log_nav_logs">Logs</button>
+        </nav>
+
+        <section id="dashboard-view" class="view active" aria-labelledby="nav-dashboard">
+            <div class="kpis">
+                <div class="kpi"><span class="kpi-label" data-i18n="log_stats_total_entries">Total entries</span><span id="stats-total-entries" class="kpi-value">0</span></div>
+                <div class="kpi kpi-accent"><span class="kpi-label" data-i18n="log_stats_changed_urls">Changed URLs</span><span id="stats-changed-entries" class="kpi-value">0</span></div>
+                <div class="kpi"><span class="kpi-label" data-i18n="log_stats_unique_domains">Unique domains</span><span id="stats-unique-domains" class="kpi-value">0</span></div>
+                <div class="kpi"><span class="kpi-label" data-i18n="log_stats_unique_rules">Unique rules</span><span id="stats-unique-rules" class="kpi-value">0</span></div>
+            </div>
+
+            <dl class="meta-strip">
+                <div><dt data-i18n="log_stats_unique_providers">Unique providers</dt><dd id="stats-unique-providers">0</dd></div>
+                <div><dt data-i18n="log_stats_unique_methods">Unique methods</dt><dd id="stats-unique-methods">0</dd></div>
+                <div><dt data-i18n="log_stats_unique_resource_types">Unique resource types</dt><dd id="stats-unique-resource-types">0</dd></div>
+                <div><dt data-i18n="log_stats_earliest">Earliest</dt><dd id="stats-earliest">—</dd></div>
+                <div><dt data-i18n="log_stats_latest">Latest</dt><dd id="stats-latest">—</dd></div>
+            </dl>
+
+            <section class="card timeline" aria-labelledby="timeline-title">
+                <div class="card-head">
+                    <h2 id="timeline-title" data-i18n="log_activity_over_time">Activity over time</h2>
+                    <ul id="timeline-legend" class="legend"></ul>
+                </div>
+                <div id="timeline-chart" class="timeline-chart"></div>
+                <p id="timeline-empty" class="empty-note" data-i18n="log_no_activity" hidden>Nothing logged yet.</p>
+            </section>
+
+            <div class="rankings">
+                <section class="card ranking ranking-wide" aria-labelledby="top-rules-title">
+                    <h2 id="top-rules-title" data-i18n="log_stats_top_rules">Top rules</h2>
+                    <ol id="stats-top-rules" class="rank-list" data-filter="rule" data-empty-key="log_stats_no_rules"></ol>
+                </section>
+                <section class="card ranking ranking-wide" aria-labelledby="top-domains-title">
+                    <h2 id="top-domains-title" data-i18n="log_stats_top_domains">Top domains</h2>
+                    <ol id="stats-top-domains" class="rank-list" data-filter="domain" data-empty-key="log_stats_no_domains"></ol>
+                </section>
+                <section class="card ranking" aria-labelledby="top-providers-title">
+                    <h2 id="top-providers-title" data-i18n="log_stats_top_providers">Top providers</h2>
+                    <ol id="stats-top-providers" class="rank-list" data-filter="provider" data-empty-key="log_stats_no_providers"></ol>
+                </section>
+                <section class="card ranking" aria-labelledby="top-types-title">
+                    <h2 id="top-types-title" data-i18n="log_stats_top_resource_types">Top resource types</h2>
+                    <ol id="stats-top-resource-types" class="rank-list" data-filter="type" data-empty-key="log_stats_no_resource_types"></ol>
+                </section>
+                <section class="card ranking" aria-labelledby="top-methods-title">
+                    <h2 id="top-methods-title" data-i18n="log_stats_top_methods">Top methods</h2>
+                    <ol id="stats-top-methods" class="rank-list" data-filter="method" data-empty-key="log_stats_no_methods"></ol>
+                </section>
+            </div>
+        </section>
+
+        <section id="logger-view" class="view" aria-labelledby="nav-logger">
+            <div class="filters card">
+                <div class="search">
+                    <span class="search-icon" aria-hidden="true"><span data-linkumori-icon="search" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span></span>
+                    <label for="filter-input" class="visually-hidden" data-i18n="label_filter">Filter</label>
+                    <input type="search" id="filter-input" autocomplete="off" data-i18n-placeholder="logger_filter_placeholder" placeholder="Filter entries…">
+                </div>
+                <div class="selects">
+                    <label class="field"><span data-i18n="logger_tab_filter_label">Tab</span>
+                        <select id="tab-filter"><option value="all" data-i18n="logger_tab_all">All tabs</option></select></label>
+                    <label class="field"><span data-logger-text="label_type">Type</span>
+                        <select id="type-filter"><option value="all" data-logger-text="logger_filter_all">All</option></select></label>
+                </div>
+                <div id="action-filter" class="chips" role="radiogroup" data-logger-aria="logger_action_filter_label" aria-label="Action"></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <button type="button" class="btn btn-toggle" id="btn-group" aria-pressed="false">
+                        <span data-linkumori-icon="sort" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span class="btn-label" data-logger-text="logger_btn_group">Group by rule</span></button>
+                    <button type="button" class="btn btn-toggle active" id="btn-scroll" aria-pressed="true">
+                        <span data-linkumori-icon="unfold-more" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span class="btn-label" data-i18n="logger_btn_autoscroll">Auto-scroll</span></button>
+                    <span id="status-bar" class="count" aria-live="polite">0 entries</span>
+                </div>
+                <div class="toolbar-group">
+                    <button type="button" id="btn-logging" class="live-toggle" aria-pressed="false">
+                        <span id="live-dot" class="live-dot" aria-hidden="true"></span>
+                        <span class="btn-label">Logging off</span></button>
+                    <button type="button" class="btn" id="btn-copy-summary">
+                        <span data-linkumori-icon="copy" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span class="btn-label" data-logger-text="logger_btn_copy_summary">Copy summary</span></button>
+                    <button type="button" class="btn" id="btn-export-live">
+                        <span data-linkumori-icon="download" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span class="btn-label" data-logger-text="button_export">Export</span></button>
+                    <label id="import-log-btn" class="btn file-btn" data-i18n-title="log_html_import_button_title">
+                        <span data-linkumori-icon="upload" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span id="import-log-btn-text" class="btn-label" data-i18n="button_import">Import</span>
+                        <input type="file" id="import-log" accept=".json,application/json"></label>
+                    <button type="button" class="btn" id="btn-clear">
+                        <span data-linkumori-icon="delete-log" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span class="btn-label" data-i18n="logger_btn_clear">Clear</span></button>
+                    <button type="button" class="btn btn-danger" id="reset-log-btn" data-i18n-title="log_html_reset_button_title">
+                        <span data-linkumori-icon="reset" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span>
+                        <span id="reset-log-btn-text" class="btn-label" data-i18n="button_reset">Reset</span></button>
+                </div>
+            </div>
+            <p id="logger-toolbar-status" class="toast" role="status" aria-live="polite"></p>
+
+            <div class="card log-card">
+                <div id="log-scroll-container" class="log-scroll">
+                    <table class="log-table" id="log-table">
+                        <thead><tr>
+                            <th class="col-time" data-i18n="logger_col_time">Time</th>
+                            <th class="col-action" data-i18n="logger_col_action">Action</th>
+                            <th class="col-url" data-i18n="logger_col_url">URL</th>
+                            <th class="col-rule" data-i18n="label_rule">Rule</th>
+                            <th class="col-type" data-i18n="label_type">Type</th>
+                        </tr></thead>
+                        <tbody id="log-tbody"></tbody>
+                    </table>
+                    <table class="log-table" id="group-table" hidden>
+                        <thead><tr>
+                            <th class="col-rule" data-i18n="label_rule">Rule</th>
+                            <th class="col-hits" data-logger-text="logger_col_hits">Hits</th>
+                            <th class="col-action" data-i18n="logger_col_action">Action</th>
+                            <th class="col-type" data-i18n="label_type">Type</th>
+                            <th class="col-time" data-logger-text="logger_col_last_seen">Last seen</th>
+                        </tr></thead>
+                        <tbody id="group-tbody"></tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state" hidden><span data-i18n="logger_empty_state">No log entries yet.</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="detail-scrim" class="scrim" hidden></div>
+    <aside id="detail-panel" class="drawer" role="dialog" aria-modal="false" aria-labelledby="detail-title" hidden>
+        <div class="drawer-head">
+            <h2 id="detail-title" data-i18n="logger_detail_title">Entry detail</h2>
+            <button type="button" id="detail-close" class="icon-btn" data-i18n-aria="button_close" data-i18n-title="button_close" aria-label="Close" title="Close">
+                <span data-linkumori-icon="close-rules" data-linkumori-icon-attrs='{"class":"icon","aria-hidden":"true","focusable":"false"}'></span></button>
+        </div>
+        <div id="detail-panel-inner" class="drawer-body"></div>
+        <div id="detail-actions" class="drawer-actions" aria-live="polite"></div>
+    </aside>
+
+    <script type="module" src="entries/activity-log.js"></script>
+</body>
+</html>

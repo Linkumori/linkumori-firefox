@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Linkumori — ui/html/regression-tests.html
+  Copyright (c) 2026 Subham Mahesh
+  License-Identifier: Open-Permissive-1.0
+
+  Licensed under the Open Permissive License, Version 1.0
+  (the "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License in the
+  license file accompanying this work.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="page-title"></title>
+
+  <link rel="stylesheet" href="../css/linkumori-fonts.css">
+  <link rel="stylesheet" href="../css/linkumori-themes.css">
+    <link rel="stylesheet" href="../css/settings.css">
+      <link rel="stylesheet" href="../css/page-regression.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <link rel="stylesheet" href="../css/linkumori-page.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="lk-page lk-regression">
+  <a href="#main-content" class="skip-link" data-i18n="skip_to_main_content">Skip to main content</a>
+  <div class="header">
+    <div class="header-content">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+        <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+      </svg>
+      <div class="header-text"><h1 id="page-heading"></h1><span class="version-badge" id="version"></span></div>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1" class="container">
+    <div class="card">
+      <div class="regression-toolbar">
+        <button type="button" id="run" class="btn btn-primary"></button>
+        <button type="button" id="export" class="btn btn-secondary" disabled></button>
+        <span id="status" class="regression-muted" role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div id="summary" class="regression-summary" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div id="results" class="regression-results" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+    <script type="module" src="entries/regression-tests.js"></script>
+</body>
+</html>

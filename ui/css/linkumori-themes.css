@@ -1,0 +1,237 @@
+/*
+ * Linkumori — ui/css/linkumori-themes.css
+ * Copyright (c) 2025–2026 Subham Mahesh
+ * License-Identifier: Open-Permissive-1.0
+ *
+ * Licensed under the Open Permissive License, Version 1.0
+ * (the "License"); you may not use this file except in compliance
+ * with the License. You may obtain a copy of the License in the
+ * license file accompanying this work.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The five saved themes (dark, light, icecold, midnight, sunset) used by the
+ * popup. scripts/build-license-html.js also embeds these blocks in
+ * License.html, NOTICE.html and the Open Permissive License page.
+ */
+
+:root {
+
+            --logo-bg: #ffffff;
+            --logo-accent: #2f3648;
+
+            --button-primary-toogle: rgba(47, 54, 72, 0.45);
+
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+        :root[data-theme="light"] {
+            --logo-bg: #2563eb;          
+            --logo-accent: #f1f5f9;
+            --button-primary-toogle: #71a7ff;
+
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        :root[data-theme="icecold"] {
+
+            --logo-bg: #ffffff;
+            --logo-accent: #8458b3;
+
+            --button-primary-toogle: rgba(132, 88, 179, 0.2);
+
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        :root[data-theme="midnight"] {
+            
+            --logo-bg: #ffffff;          
+            --logo-accent: #2563eb; 
+
+            --button-primary-toogle: rgba(255, 255, 255, 0.2);
+
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+ :root[data-theme="sunset"] {
+    
+    --logo-bg: #ffffff;
+    --logo-accent: #f76f53;
+
+    --button-primary-toogle: rgba(247, 111, 83, 0.2);
+    
+    --theme-icon-filter: brightness(0) saturate(100%);
+}
+
+/* Colour tokens of each theme, and the shared page variables built on them. */
+
+:root {
+    --lg-page: #0f111a;
+    --lg-surface: #161a24;
+    --lg-raised: #1f2433;
+    --lg-hover: #252b3c;
+    --lg-line: rgba(255, 255, 255, 0.1);
+    --lg-line-strong: rgba(255, 255, 255, 0.18);
+    --lg-text: #f1f5f9;
+    --lg-text-2: #cbd5e1;
+    --lg-text-3: #a3adc2;
+    --lg-accent: #8ab4e6;
+    --lg-on-accent: #0f111a;
+    --lg-modified: #8ab4e6;
+    --lg-redirected: #c4a5f5;
+    --lg-blocked: #f29191;
+    --lg-allowed: #7fd1a0;
+    --lg-info: #a3adc2;
+    --lg-danger: #f29191;
+    --lg-removed-bg: rgba(242, 145, 145, 0.14);
+    --lg-kept-bg: rgba(127, 209, 160, 0.12);
+    --lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --lg-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --lg-radius: 10px;
+    color-scheme: dark;
+}
+
+:root[data-theme="midnight"] {
+    --lg-page: #0f172a;
+    --lg-surface: #1e293b;
+    --lg-raised: #273449;
+    --lg-hover: #2d3b52;
+    --lg-accent: #7cb3fb;
+    --lg-on-accent: #0f172a;
+    --lg-modified: #7cb3fb;
+}
+
+:root[data-theme="light"],
+:root[data-theme="icecold"],
+:root[data-theme="sunset"] {
+    --lg-line: rgba(15, 23, 42, 0.1);
+    --lg-line-strong: rgba(15, 23, 42, 0.2);
+    --lg-text: #0f172a;
+    --lg-text-2: #334155;
+    --lg-text-3: #475569;
+    --lg-on-accent: #ffffff;
+    --lg-modified: #1d4ed8;
+    --lg-redirected: #6d28d9;
+    --lg-blocked: #b91c1c;
+    --lg-allowed: #166534;
+    --lg-info: #475569;
+    --lg-danger: #b91c1c;
+    --lg-removed-bg: rgba(185, 28, 28, 0.09);
+    --lg-kept-bg: rgba(21, 128, 61, 0.09);
+    --lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.06);
+    color-scheme: light;
+}
+
+:root[data-theme="light"] {
+    --lg-page: #f1f5f9;
+    --lg-surface: #ffffff;
+    --lg-raised: #f8fafc;
+    --lg-hover: #eef2f7;
+    --lg-accent: #1d4ed8;
+}
+
+:root[data-theme="icecold"] {
+    --lg-page: #e5eaf5;
+    --lg-surface: #f3f7fd;
+    --lg-raised: #ffffff;
+    --lg-hover: #e8eef8;
+    --lg-accent: #6b3fa0;
+    --lg-modified: #6b3fa0;
+    --lg-redirected: #1d4ed8;
+}
+
+:root[data-theme="sunset"] {
+    --lg-page: #f5f3f0;
+    --lg-surface: #fffdfb;
+    --lg-raised: #ffffff;
+    --lg-hover: #f6efe9;
+    --lg-text: #1a1a1a;
+    --lg-text-2: #404040;
+    --lg-text-3: #565656;
+    --lg-accent: #9c3a24;
+    --lg-modified: #9c3a24;
+    --lg-redirected: #6d28d9;
+}
+
+:root,
+:root[data-theme="dark"] {
+    --lg-solid: #34558a;
+    --lg-solid-hover: #3d62a0;
+    --lg-danger-solid: #b91c1c;
+    --lg-danger-solid-hover: #a51a1a;
+}
+
+:root[data-theme="midnight"] {
+    --lg-solid: #2563eb;
+    --lg-solid-hover: #1d4ed8;
+}
+
+:root[data-theme="light"] {
+    --lg-solid: #1d4ed8;
+    --lg-solid-hover: #1e40af;
+}
+
+:root[data-theme="icecold"] {
+    --lg-solid: #6b3fa0;
+    --lg-solid-hover: #5a3488;
+}
+
+:root[data-theme="sunset"] {
+    --lg-solid: #9c3a24;
+    --lg-solid-hover: #85311e;
+}
+
+:root {
+    --bg-primary: var(--lg-page);
+    --bg-secondary: var(--lg-surface);
+    --bg-tertiary: var(--lg-raised);
+    --bg-quaternary: var(--lg-hover);
+    --bg-primary-theme: var(--lg-surface);
+    --bg-tertiary-license: var(--lg-raised);
+    --text-primary: var(--lg-text);
+    --text-primary-domain: var(--lg-text);
+    --text-secondary: var(--lg-text-2);
+    --text-muted: var(--lg-text-3);
+    --border-color: var(--lg-line);
+    --input-bg: var(--lg-raised);
+    --input-border: var(--lg-line-strong);
+    --input-focus: var(--lg-accent);
+    --button-primary: var(--lg-solid);
+    --button-hover: var(--lg-solid-hover);
+    --button-success: var(--lg-solid);
+    --button-success-hover: var(--lg-solid-hover);
+    --button-danger: var(--lg-danger-solid);
+    --button-danger-hover: var(--lg-danger-solid-hover);
+    --button-text: #ffffff;
+    --toggle-bg: var(--lg-line-strong);
+    --toggle-active: var(--lg-solid);
+    --st-accent: var(--lg-solid);
+    --stat-accent: var(--lg-accent);
+    --link-color: var(--lg-accent);
+    --link-color-hover: var(--lg-accent);
+    --nav-bg: var(--lg-surface);
+    --nav-item-hover: var(--lg-hover);
+    --nav-item-active: var(--lg-accent);
+    --nav-border: var(--lg-line);
+    --nav-text: var(--lg-text-2);
+    --nav-text-active: var(--lg-text);
+}
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="midnight"] {
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="light"],
+:root[data-theme="icecold"],
+:root[data-theme="sunset"] {
+    --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+* {
+}

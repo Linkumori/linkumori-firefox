@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/report-issue.html
+  Copyright (c) 2025-2026 Subham Mahesh
+  License-Identifier: Open-Permissive-1.0
+
+  Licensed under the Open Permissive License, Version 1.0
+  (the "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License in the
+  license file accompanying this work.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark" />
+    <title data-i18n="report_issue_title"></title>
+
+        <link rel="stylesheet" href="../css/linkumori-fonts.css">
+        <link rel="stylesheet" href="../css/linkumori-themes.css">
+    <link rel="stylesheet" href="../css/page-report.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <link rel="stylesheet" href="../css/linkumori-page.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+
+<body class="lk-page lk-report">
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_main_content">Skip to main content</a>
+    <section>
+        <header class="header">
+            <div class="header-content">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"
+                    focusable="false">
+                    <circle cx="50" cy="50" r="45" fill="var(--logo-bg)" />
+                    <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65" fill="none"
+                        stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round" />
+                    <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35" fill="none"
+                        stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round" />
+                    <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)" />
+                </svg>
+                <h1 data-i18n="report_issue_title"></h1>
+            </div>
+            <div class="header-buttons">
+                <button type="button" class="theme-toggle-btn" id="theme-toggle"
+                    data-i18n-title="theme_toggle_label" data-i18n-aria="theme_toggle_label">
+                    <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <h2 data-i18n="report_issue_header"></h2>
+            <p data-i18n="report_issue_description"></p>
+
+            <div class="supportEntry">
+                <p data-i18n="before_reporting"></p>
+                <div class="consent-container">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="find-existing-consent-checkbox" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span class="consent-text" data-i18n="find_existing_consent_message"></span>
+                    </label>
+                </div>
+                <button type="button" id="find-existing-button" data-i18n="find_existing_button"></button>
+            </div>
+
+            <div class="supportEntry">
+                <div class="field-group">
+                    <label for="issue-type-select" data-i18n="issue_type_label"></label>
+                    <select name="type" id="issue-type-select">
+                        <option value="[unknown]" selected disabled data-i18n="issue_type_select"></option>
+                        <option value="tracking-not-removed" data-i18n="issue_type_tracking_not_removed"></option>
+                        <option value="url-broken" data-i18n="issue_type_url_broken"></option>
+                        <option value="false-positive" data-i18n="issue_type_false_positive"></option>
+                        <option value="performance" data-i18n="issue_type_performance"></option>
+                        <option value="ui-issue" data-i18n="issue_type_ui"></option>
+                        <option value="feature-request" data-i18n="issue_type_feature_request"></option>
+                        <option value="rule-suggestion" data-i18n="issue_type_rule_suggestion"></option>
+                    </select>
+                </div>
+
+                <div class="url-input-container field-group">
+                    <label for="url-select" data-i18n="url_label"></label>
+                    <select id="url-select" name="urlSelect" class="url-select">
+                    </select>
+
+                    <div id="custom-url-container" style="display: none; margin-top: 10px;">
+                        <input type="text" id="custom-url-input" name="customUrlInput"
+                            data-i18n-placeholder="custom_url_placeholder" data-i18n-aria="custom_url_placeholder">
+                    </div>
+                </div>
+
+                <div class="nsfw-container field-group">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="is-nsfw" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span data-i18n="nsfw_label"></span>
+                    </label>
+                </div>
+
+                <div class="field-group">
+                    <label for="additional-info" data-i18n="additional_info_label"></label>
+                    <textarea id="additional-info" name="additionalInfo" rows="4"
+                        data-i18n-placeholder="additional_info_placeholder"></textarea>
+                </div>
+
+                <div class="consent-container">
+                    <label class="checkbox-wrapper">
+                        <span class="input checkbox">
+                            <input id="consent-checkbox" type="checkbox">
+                            <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                        </span>
+                        <span class="consent-text" data-i18n="consent_message"></span>
+                    </label>
+                </div>
+
+                <button type="button" id="report-issue-button" class="preferred" data-i18n="report_on_git_hub"></button>
+            </div>
+
+            <div class="supportEntry" style="font-size: smaller;">
+                <details open>
+                    <summary data-i18n="config_information"></summary>
+                    <div class="config-share-options" id="config-share-options">
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="extension" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="report_share_extension_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="settings" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="report_share_settings_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="whitelist" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="report_share_whitelist_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="customRules" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="report_share_custom_rules_info"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span class="input checkbox">
+                                <input type="checkbox" data-config-section="disabledRules" checked>
+                                <span data-linkumori-icon="check" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            </span>
+                            <span data-i18n="report_share_disabled_rules_info"></span>
+                        </label>
+                    </div>
+                    <pre id="config-data" style="user-select: all;"></pre>
+                </details>
+            </div>
+        </main>
+    </section>
+
+    <script type="module" src="entries/report-issue.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "Linkumori",
+  "version": "100.198.0",
+  "author": "Subham_Mahesh",
+  "description": "__MSG_extension_description__",
+  "default_locale": "en",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkumori-addon-official@ClearURLs",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "ui/img/icon16.png",
+    "19": "ui/img/icon19.png",
+    "20": "ui/img/icon20.png",
+    "24": "ui/img/icon24.png",
+    "30": "ui/img/icon30.png",
+    "32": "ui/img/icon32.png",
+    "38": "ui/img/icon38.png",
+    "48": "ui/img/icon48.png",
+    "64": "ui/img/icon64.png",
+    "96": "ui/img/icon96.png",
+    "128": "ui/img/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "ui/img/icon16.png",
+      "19": "ui/img/icon19.png",
+      "20": "ui/img/icon20.png",
+      "24": "ui/img/icon24.png",
+      "30": "ui/img/icon30.png",
+      "32": "ui/img/icon32.png",
+      "38": "ui/img/icon38.png",
+      "48": "ui/img/icon48.png",
+      "64": "ui/img/icon64.png",
+      "96": "ui/img/icon96.png",
+      "128": "ui/img/icon128.png"
+    },
+    "default_title": "Linkumori",
+    "default_popup": "ui/html/popup.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "contextMenus",
+    "dns",
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "tabs",
+    "downloads",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "ui/html/settings.html",
+    "open_in_tab": true
+  }
+}

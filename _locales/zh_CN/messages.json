@@ -1,0 +1,6458 @@
+{
+  "about_page_title": {
+    "message": "Linkumori - 关于"
+  },
+  "active_bundled_providers_label": {
+    "message": "活动捆绑提供者："
+  },
+  "active_remote_providers_label": {
+    "message": "活动远程提供者："
+  },
+  "addcurrentdomain_to_whitelist": {
+    "message": "将当前域名添加到白名单"
+  },
+  "appearance_settings_title": {
+    "message": "外观设置"
+  },
+  "badge_color_description": {
+    "message": "选择扩展程序徽章的颜色，该徽章显示每个页面上已清理的参数数量。"
+  },
+  "badge_color_label": {
+    "message": "徽章颜色"
+  },
+  "badge_preview_label": {
+    "message": "预览"
+  },
+  "blocked_html_body": {
+    "message": "此网站已被 <b>Linkumori</b> 插件屏蔽，因为我们识别出该网站是广告和/或追踪服务。要访问此网站，您必须暂时停用该插件，或在 Linkumori 设置中禁用域名屏蔽。之后您可以点击下面的按钮加载页面。"
+  },
+  "blocked_html_button": {
+    "message": "访问页面"
+  },
+  "blocked_html_title": {
+    "message": "此网站已被 <b>Linkumori</b> 屏蔽"
+  },
+  "built_in_rules_enabled": {
+    "message": "启用内置规则"
+  },
+  "built_in_rules_enabled_description": {
+    "message": "使用捆绑的 Linkumori 规则。禁用此项将仅使用远程规则和/或自定义规则运行。"
+  },
+  "bundled_rules_description": {
+    "message": "Linkumori 使用统一的 Linkumori 提供商规则集。原生提供商 JSON、规范规则对象和提供商本地的 $removeparam 过滤器会先合并，然后再由 Linkumori 运行。"
+  },
+  "bundled_rules_section_title": {
+    "message": "规则信息"
+  },
+  "button_cancel": {
+    "message": "取消"
+  },
+  "button_close": {
+    "message": "关闭"
+  },
+  "button_confirm": {
+    "message": "确认"
+  },
+  "modal_alert_title": {
+    "message": "通知"
+  },
+  "modal_prompt_title": {
+    "message": "需要输入"
+  },
+  "button_delete": {
+    "message": "删除"
+  },
+  "button_exit": {
+    "message": "退出"
+  },
+  "button_save": {
+    "message": "保存"
+  },
+  "clean_urls_button": {
+    "message": "清理 URL"
+  },
+  "clean_urls_tool_title": {
+    "message": "Linkumori 高级 URL 清理工具"
+  },
+  "cleaned_urls_placeholder": {
+    "message": "清理后的 URL 将显示在此处..."
+  },
+  "cleaned_urls_title": {
+    "message": "已清理的 URL"
+  },
+  "clipboard_copy_link": {
+    "message": "复制干净链接地址"
+  },
+  "button_clear": {
+    "message": "清除"
+  },
+  "composition_breakdown_label": {
+    "message": "组成："
+  },
+  "configs_switch_statistics": {
+    "message": "统计信息"
+  },
+  "confirm_reset_settings": {
+    "message": "您确定要将所有设置重置为默认值吗？"
+  },
+  "confirmation_error_template": {
+    "message": "短语不匹配。请准确输入：“%s”"
+  },
+  "confirmation_error_text": {
+    "message": "短语不匹配。请准确输入：“我承担全部责任”"
+  },
+  "confirmation_final_text": {
+    "message": "我确认我拥有/控制这些服务器，并承担其使用的所有责任。此功能按“原样”提供，不提供任何保证。我能够在法律上同意此协议。"
+  },
+  "confirmation_input_label": {
+    "message": "在此处输入短语："
+  },
+  "confirmation_modal_cancel": {
+    "message": "取消"
+  },
+  "confirmation_modal_confirm": {
+    "message": "确认并启用远程 URL"
+  },
+  "confirmation_modal_text": {
+    "message": "要继续，请准确输入以下确认短语："
+  },
+  "confirmation_modal_title": {
+    "message": "确认您的理解"
+  },
+  "context_menu_enabled": {
+    "message": "显示上下文菜单项"
+  },
+  "context_menu_enabled_description": {
+    "message": "将 Linkumori 选项添加到右键菜单。"
+  },
+  "copy_failed": {
+    "message": "复制失败！"
+  },
+  "button_copy": {
+    "message": "复制"
+  },
+  "copy_urls_button": {
+    "message": "复制结果"
+  },
+  "copy_urls_empty": {
+    "message": "没有可复制的 URL。"
+  },
+  "copy_urls_fail": {
+    "message": "复制 URL 失败。"
+  },
+  "copy_urls_success": {
+    "message": "URL 已复制到剪贴板！"
+  },
+  "custom_rules_editor_add_new_provider": {
+    "message": "添加新提供者"
+  },
+  "custom_rules_editor_add_provider": {
+    "message": "添加提供者"
+  },
+  "custom_rules_editor_advanced_json_editor": {
+    "message": "高级 JSON 编辑器"
+  },
+  "custom_rules_editor_builtin": {
+    "message": "内置："
+  },
+  "custom_rules_editor_block": {
+    "message": "拦截（拦截每个匹配的请求）"
+  },
+  "custom_rules_editor_confirm_delete": {
+    "message": "您确定要删除提供者“$1”吗？"
+  },
+  "custom_rules_editor_confirm_delete_all": {
+    "message": "您确定要删除全部 $1 个提供者吗？"
+  },
+  "custom_rules_editor_copy": {
+    "message": "复制"
+  },
+  "custom_rules_editor_create_first": {
+    "message": "创建您的第一个提供者"
+  },
+  "custom_rules_editor_custom": {
+    "message": "自定义："
+  },
+  "custom_rules_editor_custom_providers": {
+    "message": "自定义提供者"
+  },
+  "custom_rules_editor_delete_all": {
+    "message": "删除全部"
+  },
+  "custom_rules_editor_delete_all_failed": {
+    "message": "删除所有提供者失败"
+  },
+  "custom_rules_editor_delete_tooltip": {
+    "message": "删除当前提供者"
+  },
+  "custom_rules_editor_description": {
+    "message": "为内置提供者未覆盖的网站创建和管理自定义 URL 清理规则。"
+  },
+  "custom_rules_editor_disabled": {
+    "message": "已禁用："
+  },
+  "custom_rules_editor_domain_patterns": {
+    "message": "域名模式"
+  },
+  "custom_rules_editor_domain_patterns_help": {
+    "message": "简单域名模式（不能与 URL 模式一起使用）。格式：example.com、*.example.com、||example.com^、||*.example.com^。每行一个模式。"
+  },
+  "custom_rules_editor_domain_patterns_option": {
+    "message": "域名模式"
+  },
+  "custom_rules_editor_domain_patterns_placeholder": {
+    "message": "||example.com^\n||*.subdomain.com^\n"
+  },
+  "custom_rules_editor_domain_patterns_required": {
+    "message": "至少需要一个域名模式"
+  },
+  "custom_rules_editor_duplicate": {
+    "message": "复制"
+  },
+  "custom_rules_editor_edit_name": {
+    "message": "编辑名称"
+  },
+  "custom_rules_editor_edit_provider": {
+    "message": "编辑提供者"
+  },
+  "custom_rules_editor_editing": {
+    "message": "正在编辑：$1"
+  },
+  "custom_rules_editor_empty_domain_pattern": {
+    "message": "域名模式不能为空"
+  },
+  "custom_rules_editor_enforce_error": {
+    "message": "强制执行规则失败"
+  },
+  "custom_rules_editor_enforce_rules": {
+    "message": "强制执行规则"
+  },
+  "custom_rules_editor_enforce_success": {
+    "message": "规则已强制执行"
+  },
+  "custom_rules_editor_enforce_tooltip": {
+    "message": "重新加载扩展以立即应用所有规则"
+  },
+  "custom_rules_editor_exceptions": {
+    "message": "例外（要排除的 URL）"
+  },
+  "custom_rules_editor_exit_tooltip": {
+    "message": "退出编辑器并返回提供者列表"
+  },
+  "custom_rules_editor_export_failed": {
+    "message": "导出规则失败"
+  },
+  "custom_rules_editor_export_tooltip": {
+    "message": "将自定义规则导出到文件"
+  },
+  "custom_rules_editor_failed_to_save_provider": {
+    "message": "保存提供者失败"
+  },
+  "custom_rules_editor_redirect_tab": {
+    "message": "重定向标签页"
+  },
+  "custom_rules_editor_http_methods": {
+    "message": "HTTP 方法"
+  },
+  "custom_rules_editor_import_confirm": {
+    "message": "这将替换文件中包含的自定义规则类别。要继续吗？"
+  },
+  "custom_rules_editor_import_failed": {
+    "message": "导入规则失败：$1"
+  },
+  "custom_rules_editor_import_tooltip": {
+    "message": "从文件导入自定义规则"
+  },
+  "custom_rules_editor_invalid_domain_pattern": {
+    "message": "无效的域名模式：{0}"
+  },
+  "custom_rules_editor_invalid_file_structure": {
+    "message": "文件结构无效：缺少 Linkumori 提供者或 Linkumori URL 自定义规则"
+  },
+  "custom_rules_editor_invalid_regex_pattern": {
+    "message": "无效的 URL 模式正则表达式：$1"
+  },
+  "custom_rules_editor_json_error": {
+    "message": "JSON 错误：$1"
+  },
+  "custom_rules_editor_json_placeholder": {
+    "message": "JSON 将显示在此处..."
+  },
+  "custom_rules_editor_json_required": {
+    "message": "需要 JSON 内容"
+  },
+  "custom_rules_editor_json_toolbar_title": {
+    "message": "向 JSON 添加字段"
+  },
+  "custom_rules_editor_nav_rules": {
+    "message": "自定义规则"
+  },
+  "custom_rules_editor_nav_whitelist": {
+    "message": "白名单"
+  },
+  "custom_rules_editor_no_providers_in_file": {
+    "message": "文件中未找到提供者"
+  },
+  "custom_rules_editor_page_title": {
+    "message": "自定义规则编辑器与白名单管理"
+  },
+  "custom_rules_editor_pattern_type": {
+    "message": "模式类型"
+  },
+  "custom_rules_editor_pattern_type_help": {
+    "message": "选择如何匹配此提供者的 URL"
+  },
+  "custom_rules_editor_pattern_type_required": {
+    "message": "请选择一种模式类型"
+  },
+  "custom_rules_editor_provider_has_both_pattern_types": {
+    "message": "提供者“$1”不能同时拥有 regexPattern 和 domainPatterns"
+  },
+  "custom_rules_editor_provider_has_empty_domain_pattern": {
+    "message": "提供者“$1”的域名模式为空"
+  },
+  "custom_rules_editor_provider_missing_regex_pattern_or_domain_patterns": {
+    "message": "提供者“$1”必须具有 regexPattern 或 domainPatterns"
+  },
+  "custom_rules_editor_provider_name": {
+    "message": "提供者名称 *"
+  },
+  "custom_rules_editor_provider_name_exists": {
+    "message": "已存在同名的提供者"
+  },
+  "custom_rules_editor_provider_name_help": {
+    "message": "此提供者的唯一标识符（例如，“example.com”、“mysite”）"
+  },
+  "custom_rules_editor_provider_name_placeholder": {
+    "message": "例如：example.com、mysite"
+  },
+  "custom_rules_editor_provider_name_required": {
+    "message": "提供者名称是必需的"
+  },
+  "custom_rules_editor_raw_rules": {
+    "message": "原始规则"
+  },
+  "custom_rules_editor_redirections": {
+    "message": "重定向"
+  },
+  "custom_rules_editor_referral": {
+    "message": "引荐营销"
+  },
+  "custom_rules_editor_rules": {
+    "message": "规则（要移除的 URL 参数）"
+  },
+  "custom_rules_editor_rules_status": {
+    "message": "规则状态"
+  },
+  "custom_rules_editor_save_provider": {
+    "message": "保存提供者"
+  },
+  "custom_rules_editor_save_tooltip": {
+    "message": "保存当前提供者"
+  },
+  "custom_rules_editor_select_provider": {
+    "message": "选择要编辑的提供者"
+  },
+  "custom_rules_editor_title": {
+    "message": "自定义规则编辑器 - Linkumori"
+  },
+  "custom_rules_editor_total": {
+    "message": "总计："
+  },
+  "custom_rules_editor_unsaved_changes": {
+    "message": "您有未保存的更改。不保存继续吗？"
+  },
+  "custom_rules_editor_regex_pattern": {
+    "message": "URL 模式 *"
+  },
+  "custom_rules_editor_regex_pattern_and_domain_patterns_exclusive": {
+    "message": "URL 模式和域名模式不能同时使用"
+  },
+  "custom_rules_editor_regex_pattern_help": {
+    "message": "用于匹配 URL 的正则表达式"
+  },
+  "custom_rules_editor_regex_pattern_option": {
+    "message": "URL 模式（正则表达式）"
+  },
+  "custom_rules_editor_regex_pattern_or_domain_patterns_required": {
+    "message": "需要 URL 模式或域名模式"
+  },
+  "custom_rules_editor_regex_pattern_placeholder": {
+    "message": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example\\.com"
+  },
+  "custom_rules_editor_regex_pattern_required": {
+    "message": "URL 模式是必需的"
+  },
+  "custom_rules_editor_welcome": {
+    "message": "欢迎使用自定义规则编辑器"
+  },
+  "custom_providers_label": {
+    "message": "自定义提供者："
+  },
+  "customrules": {
+    "message": "自定义规则"
+  },
+  "datatable_empty_table": {
+    "message": "表中没有可用数据"
+  },
+  "domain_blocking_enabled": {
+    "message": "屏蔽被规则标记为跟踪的域名（检测拦截器的网站可能无法正常工作）"
+  },
+  "domain_blocking_enabled_description": {
+    "message": "阻止对特定域名的请求。"
+  },
+  "download_failed": {
+    "message": "下载失败！"
+  },
+  "download_text": {
+    "message": "下载"
+  },
+  "etag_filtering_enabled": {
+    "message": "过滤请求中的 ETag 标头"
+  },
+  "etag_filtering_enabled_description": {
+    "message": "移除 ETag 标头以防止追踪。"
+  },
+  "e_tag_filtering_log": {
+    "message": "已从此请求中移除 ETag 标头"
+  },
+  "error_messages_get_current_domain": {
+    "message": "无法获取当前域名"
+  },
+  "error_loading_data": {
+    "message": "加载日志数据失败。请刷新页面。"
+  },
+  "extension_description": {
+    "message": "清除你打开的链接中的跟踪参数。"
+  },
+  "fallback_rules_loaded": {
+    "message": "相关的捆绑规则可能已损坏或未正确加载。已改为加载后备规则。"
+  },
+  "faq_caution": {
+    "message": "注意："
+  },
+  "faq_common_mistakes": {
+    "message": "应避免哪些常见错误？"
+  },
+  "faq_block": {
+    "message": "block 有什么作用？"
+  },
+  "faq_block_explanation": {
+    "message": "设置为 block: true 时，会在运行任何规则之前屏蔽提供者匹配的所有请求。只有在设置中开启“屏蔽规则标记为跟踪的域名”后才会执行屏蔽。对于远程规则列表，还必须先在“远程规则健康状态”中批准该列表的屏蔽权限。"
+  },
+  "faq_block_usage": {
+    "message": "大多数自定义规则应将其设置为 false，并使用特定的参数移除规则。"
+  },
+  "faq_block_warning": {
+    "message": "如果启用了域名屏蔽，这可能会阻止对匹配 URL 的完全访问。"
+  },
+  "faq_complex_example": {
+    "message": "给我展示一个复杂的提供者示例"
+  },
+  "faq_complex_example_explanation": {
+    "message": "该提供者会移除追踪参数和片段，处理重定向，但会保护 API、登录和结账页面免受修改。"
+  },
+  "faq_complex_example_intro": {
+    "message": "这是一个带有重定向和例外的高级提供者："
+  },
+  "faq_custom_rules_note_by_name": {
+    "message": "自定义规则最后应用。自定义提供程序会替换同名的内置或远程提供程序。使用相同 URL／域名模式的其他提供程序仍保持启用。使用新名称的自定义提供程序会与其他提供程序一同添加。"
+  },
+  "faq_default_note": {
+    "message": "默认："
+  },
+  "faq_domain_pattern_adblock": {
+    "message": "||example.com^ - 匹配 example.com 及其子域名的主机名"
+  },
+  "faq_domain_pattern_adblock_wildcard": {
+    "message": "||*.example.com^ - 主机名通配符；每个 * 匹配一个标签（点分隔的段）"
+  },
+  "faq_domain_pattern_basic": {
+    "message": "example.com - 在整个 URL 上进行简单的子字符串匹配（也可能在较长的主机名/路径内匹配）"
+  },
+  "faq_domain_pattern_full_wildcard": {
+    "message": "||*.example.*^ - 匹配带有通配符 TLD 的子域名，包括多部分 TLD（a.example.co.uk）"
+  },
+  "faq_domain_pattern_tld": {
+    "message": "||example.*^ - 匹配带有通配符 TLD 的域名，包括多部分 TLD（example.co.uk、example.gov.in）"
+  },
+  "faq_domain_pattern_types": {
+    "message": "域名模式类型："
+  },
+  "faq_domain_pattern_wildcard": {
+    "message": "*.example.com - 在整个 URL 上进行通配符正则表达式匹配，不是严格的主机名匹配"
+  },
+  "faq_domain_patterns": {
+    "message": "域名模式与 URL 模式"
+  },
+  "faq_domain_patterns_explanation": {
+    "message": "域模式支持简单的令牌和 AdBlock 样式的表单。当domainPatterns非空时，Linkumori在任何regexPattern回退之前使用它们进行提供者匹配和查找令牌提取："
+  },
+  "faq_example": {
+    "message": "示例："
+  },
+  "faq_exceptions": {
+    "message": "例外是如何工作的？"
+  },
+  "faq_exceptions_explanation": {
+    "message": "例外是匹配不应进行任何处理的 URL 的正则表达式模式。如果 URL 匹配例外，则所有其他规则都将被忽略。"
+  },
+  "faq_exceptions_usage": {
+    "message": "使用例外来保护登录页面、API 端点或其他敏感 URL 免受修改。"
+  },
+  "faq_redirect_tab": {
+    "message": "何时应使用 redirectTab？"
+  },
+  "faq_redirect_tab_explanation": {
+    "message": "一些网站通过 JavaScript 操纵链接，从而阻止正常重定向。redirectTab 会将 URL 直接写入浏览器的主框架。"
+  },
+  "faq_redirect_tab_usage": {
+    "message": "对于使用 onClick 处理程序而非直接 href 属性的网站（如 Google），请启用此选项。"
+  },
+  "faq_redirect_tab_warning": {
+    "message": "仅当正常重定向失败时使用，因为此方法更具侵入性。"
+  },
+  "faq_how_providers_work": {
+    "message": "提供者是如何工作的？"
+  },
+  "faq_http_methods": {
+    "message": "什么是 HTTP 方法？"
+  },
+  "faq_http_methods_common": {
+    "message": "常见的 HTTP 方法："
+  },
+  "faq_http_methods_delete": {
+    "message": "DELETE - 删除操作"
+  },
+  "faq_http_methods_explanation": {
+    "message": "HTTP 方法允许您仅将规则应用于特定类型的 HTTP 请求（GET、POST、PUT、DELETE 等）。这使您可以控制哪些请求方法触发您的规则。"
+  },
+  "faq_http_methods_get": {
+    "message": "GET - 标准网页请求"
+  },
+  "faq_http_methods_head": {
+    "message": "HEAD - 仅标头请求"
+  },
+  "faq_http_methods_options": {
+    "message": "OPTIONS - CORS 预检请求"
+  },
+  "faq_http_methods_post": {
+    "message": "POST - 表单提交和 API 调用"
+  },
+  "faq_http_methods_put": {
+    "message": "PUT - 更新操作"
+  },
+  "faq_http_methods_tip": {
+    "message": "留空以应用于所有 HTTP 方法，或仅指定您想要的目标方法。"
+  },
+  "faq_import_benefit_quick": {
+    "message": "快速设置 - 无需手动创建复杂模式"
+  },
+  "faq_import_benefit_search": {
+    "message": "搜索和筛选以准确找到您需要的内容"
+  },
+  "faq_import_benefit_tested": {
+    "message": "经过预先测试且已知能正确工作的规则"
+  },
+  "faq_import_benefit_updates": {
+    "message": "轻松使用新提供者更新规则"
+  },
+  "faq_list_feature_actions": {
+    "message": "单击即可编辑、复制或删除提供者"
+  },
+  "faq_list_feature_overview": {
+    "message": "快速概览所有提供者及其关键统计数据"
+  },
+  "faq_list_feature_search": {
+    "message": "按名称搜索提供者以快速找到特定提供者"
+  },
+  "faq_list_feature_stats": {
+    "message": "一目了然地查看规则数量和模式类型"
+  },
+  "faq_mistake_broad": {
+    "message": "regexPattern 过于宽泛（匹配了不该匹配的网站）"
+  },
+  "faq_mistake_block": {
+    "message": "除非您确实想要屏蔽该网站，否则将 block 设置为 true"
+  },
+  "faq_mistake_escape": {
+    "message": "忘记在模式中转义特殊正则表达式字符"
+  },
+  "faq_mistake_exceptions": {
+    "message": "未为重要功能添加例外"
+  },
+  "faq_mistake_testing": {
+    "message": "部署前未彻底测试规则"
+  },
+  "faq_note": {
+    "message": "注意："
+  },
+  "faq_pattern_exclusive_note": {
+    "message": "对于创作的自定义提供程序，请选择domainPatterns 或regexPattern。在Linkumori运行时数据中，非空domainPatterns获胜，并且仅当domainPatterns缺失或为空时才使用regexPattern。域匹配可感知 PSL，支持受支持的 AdBlock 样式表单，包括可注册域处理和多部分 TLD 支持。"
+  },
+  "faq_perf_combine": {
+    "message": "将多个相似模式合并为一个正则表达式"
+  },
+  "faq_perf_limit": {
+    "message": "将提供者数量限制为您实际需要的数量"
+  },
+  "faq_perf_review": {
+    "message": "定期审查并清理未使用的规则"
+  },
+  "faq_perf_simple": {
+    "message": "尽可能使用简单规则而非复杂的 rawRules"
+  },
+  "faq_perf_specific": {
+    "message": "使 regexPattern 尽可能具体"
+  },
+  "faq_performance_tips": {
+    "message": "如何优化性能？"
+  },
+  "faq_provider_example": {
+    "message": "例如，“Google”提供者将处理所有 Google 服务，并包含从搜索结果、YouTube 链接等中移除追踪参数的规则。"
+  },
+  "faq_provider_import": {
+    "message": "如何从规则中导入提供者？"
+  },
+  "faq_provider_import_benefits": {
+    "message": "导入的好处："
+  },
+  "faq_provider_import_explanation": {
+    "message": "提供者导入功能允许您从内置规则目录中快速添加提供者。单击“从规则导入”按钮以浏览和选择提供者。"
+  },
+  "faq_provider_import_tip": {
+    "message": "您可以通过选择多个提供者并单击“导入”来一次性导入多个提供者。"
+  },
+  "faq_provider_list": {
+    "message": "如何有效管理我的提供者？"
+  },
+  "faq_provider_list_explanation": {
+    "message": "提供者列表视图让您快速概览所有自定义提供者。您可以搜索、编辑、复制或删除提供者，而无需单独打开每个提供者。"
+  },
+  "faq_provider_list_features": {
+    "message": "提供者列表功能："
+  },
+  "faq_provider_list_tip": {
+    "message": "从编辑器工具栏打开提供者列表以浏览和管理提供者。"
+  },
+  "faq_providers_explanation": {
+    "message": "提供程序是对匹配器字段和 URL 清理规则进行分组的命名容器。候选查找使用来自domainPatterns或hostHints的主机名标记；提供者名称只是一个标签/键，并不能决定请求是否匹配。"
+  },
+  "faq_raw_rules_explanation": {
+    "message": "规范原始规则对象将正则表达式模式应用于整个 URL。用于不符合标准参数格式的复杂模式。"
+  },
+  "faq_raw_rules_title": {
+    "message": "原始规则对象："
+  },
+  "faq_raw_rules_usage": {
+    "message": "将 rules[] 对象与 kind: \"raw\" 结合使用用于片段、路径段或复杂参数模式。"
+  },
+  "faq_redirections": {
+    "message": "重定向是如何工作的？"
+  },
+  "faq_redirections_example": {
+    "message": "https://redirect.com?url=https%3A//target.com 变为 https://target.com"
+  },
+  "faq_redirections_explanation": {
+    "message": "重定向从重定向服务中提取真实的目标 URL。正则表达式中的第一个捕获组成为新的 URL。"
+  },
+  "faq_redirections_process": {
+    "message": "捕获的 URL 会使用 decodeURIComponent() 自动解码并替换原始 URL。"
+  },
+  "faq_referral_default": {
+    "message": "“保留引荐营销参数”默认关闭，因此除非用户将其开启，否则这些参数会被移除。"
+  },
+  "faq_referral_explanation": {
+    "message": "referral 使用与 rules 相同的条目，用于支持创作者和商家的联盟及引荐参数。只有在设置中关闭“保留引荐营销参数”时，这些参数才会被移除。rules 中的规则也可以通过 \"referral\": true 标记为引荐营销规则。"
+  },
+  "faq_referral_marketing": {
+    "message": "什么是 referral？"
+  },
+  "faq_resource_types": {
+    "message": "什么是资源类型？"
+  },
+  "faq_resource_types_common": {
+    "message": "常见的资源类型："
+  },
+  "faq_resource_types_explanation": {
+    "message": "资源类型允许您仅将规则应用于特定类型的 Web 请求（图像、脚本、主页面等）。这让您可以精细控制规则的适用时机。"
+  },
+  "faq_resource_types_tip": {
+    "message": "留空以应用于所有资源类型，或仅指定您想要的目标类型。"
+  },
+  "faq_rt_font": {
+    "message": "font - 网页字体（.woff、.ttf 等）"
+  },
+  "faq_rt_image": {
+    "message": "image - 图像和图片"
+  },
+  "faq_rt_imageset": {
+    "message": "imageset - 响应式图像的图像集"
+  },
+  "faq_rt_main_frame": {
+    "message": "main_frame - 主网页"
+  },
+  "faq_rt_media": {
+    "message": "media - 音频和视频文件"
+  },
+  "faq_rt_object": {
+    "message": "object - 嵌入的对象（Flash、插件）"
+  },
+  "faq_rt_object_subrequest": {
+    "message": "object_subrequest - 由嵌入对象发出的请求"
+  },
+  "faq_rt_other": {
+    "message": "other - 未涵盖的其他类型"
+  },
+  "faq_rt_script": {
+    "message": "script - JavaScript 文件"
+  },
+  "faq_rt_stylesheet": {
+    "message": "stylesheet - CSS 文件"
+  },
+  "faq_rt_sub_frame": {
+    "message": "sub_frame - 嵌入的 iframe"
+  },
+  "faq_rt_websocket": {
+    "message": "websocket - WebSocket 连接"
+  },
+  "faq_rt_xml_dtd": {
+    "message": "xml_dtd - XML 文档类型定义"
+  },
+  "faq_rt_xmlhttprequest": {
+    "message": "xmlhttprequest - AJAX 请求"
+  },
+  "faq_rt_xslt": {
+    "message": "xslt - XSLT 转换文件"
+  },
+  "faq_rules_converted": {
+    "message": "示例：“utm_source”精确匹配；“utm_.*”匹配 utm_source 和 utm_campaign。首先解析作用域限定的 Linkumori 例外/规则，然后普通/正则表达式规则仅对不匹配的键运行。"
+  },
+  "faq_rules_explanation": {
+    "message": "规则匹配查询参数键和哈希片段键。使用简单名称（精确键）、正则表达式（更广泛的匹配）或作用域限定的 Linkumori 规则（如 ||example.com^$removeparam=...）来定位特定域名。"
+  },
+  "faq_rules_title": {
+    "message": "规则："
+  },
+  "faq_rules_vs_raw": {
+    "message": "rules[] 可以包含哪些规则形状？"
+  },
+  "faq_section_advanced": {
+    "message": "高级功能"
+  },
+  "faq_section_basics": {
+    "message": "基础知识"
+  },
+  "faq_section_examples": {
+    "message": "示例"
+  },
+  "faq_section_properties": {
+    "message": "提供者属性"
+  },
+  "faq_section_tips": {
+    "message": "提示与最佳实践"
+  },
+  "faq_simple_example": {
+    "message": "给我展示一个简单的提供者示例"
+  },
+  "faq_simple_example_explanation": {
+    "message": "这会移除 Facebook 点击 ID 和 UTM 参数，但如果用户允许引荐营销，则会保留联盟链接。"
+  },
+  "faq_simple_example_intro": {
+    "message": "这是一个从虚构购物网站中移除追踪参数的基础提供者："
+  },
+  "faq_test_backup": {
+    "message": "在进行重大更改之前导出您的规则"
+  },
+  "faq_test_exceptions": {
+    "message": "始终为关键页面（登录、结账、API）添加例外"
+  },
+  "faq_test_regex": {
+    "message": "使用 regex101.com 等在线工具测试正则表达式模式"
+  },
+  "faq_test_reload": {
+    "message": "使用“强制执行规则”按钮重新加载更改，无需重启浏览器"
+  },
+  "faq_test_small": {
+    "message": "从简单规则开始，逐步增加复杂性"
+  },
+  "faq_testing_tips": {
+    "message": "我应该如何测试我的自定义规则？"
+  },
+  "faq_tip": {
+    "message": "提示："
+  },
+  "faq_title": {
+    "message": "常见问题解答"
+  },
+  "faq_regex_pattern": {
+    "message": "什么是 regexPattern？"
+  },
+  "faq_regex_pattern_explanation": {
+    "message": "regexPattern 是当提供者没有非空domainPatterns 时针对完整请求URL 进行测试的正则表达式。如果您使用 regexPattern，请尽可能添加 hostHints，以便Linkumori 可以在测试正则表达式之前通过主机名标记找到提供程序。"
+  },
+  "faq_regex_pattern_structure": {
+    "message": "典型结构包括：协议 + 子域名 + 域名 + TLD + 目录 + 参数"
+  },
+  "faq_regex_pattern_tip": {
+    "message": "在添加模式之前，请使用在线正则表达式测试器验证您的模式。"
+  },
+  "faq_regex_patterns_explanation": {
+    "message": "URL 模式使用完整的正则表达式来精确控制哪些 URL 匹配："
+  },
+  "faq_use_domain_patterns": {
+    "message": "使用域名模式进行更简单的主机名/路径匹配，而无需编写完整的 regexPattern 正则表达式。"
+  },
+  "faq_use_regex_patterns": {
+    "message": "使用 URL 模式进行复杂匹配（特定路径、查询参数等）"
+  },
+  "faq_warning": {
+    "message": "警告："
+  },
+  "faq_what_is_custom_rules": {
+    "message": "什么是自定义规则？"
+  },
+  "faq_what_is_custom_rules_answer": {
+    "message": "自定义规则允许您为内置规则未涵盖的网站创建自己的 URL 清理模式。它们遵循与主目录相同的结构，但分开管理。"
+  },
+  "faq_when_to_use_patterns": {
+    "message": "何时使用哪种："
+  },
+  "feature1": {
+    "message": "默认启用内置的注重隐私的 URL 清理功能"
+  },
+  "feature2": {
+    "message": "支持自定义规则，可按提供者和模式进行控制"
+  },
+  "feature3": {
+    "message": "支持白名单，可跳过对选定域名的清理"
+  },
+  "feature4": {
+    "message": "支持远程规则和过载模式，用于高级设置"
+  },
+  "feature_toggles_title": {
+    "message": "功能设置"
+  },
+  "file_empty_error": {
+    "message": "文件为空或无法读取"
+  },
+  "general_settings_title": {
+    "message": "常规设置"
+  },
+  "hash_status_bundled_fallback_loaded": {
+    "message": "已加载内置规则（缺少哈希）"
+  },
+  "hash_status_bundled_rules_fallback": {
+    "message": "使用内置规则（后备）"
+  },
+  "hash_status_cache_remote_custom_rules_after_bundled_failure": {
+    "message": "缓存的远程 + 自定义规则（内置失败）"
+  },
+  "hash_status_cache_remote_custom_rules_after_remote_failure": {
+    "message": "缓存的远程 + 自定义规则（远程失败）"
+  },
+  "hash_status_cache_remote_rules_after_bundled_failure": {
+    "message": "缓存的远程规则（内置失败）"
+  },
+  "hash_status_cache_remote_rules_after_remote_failure": {
+    "message": "缓存的远程规则（远程失败）"
+  },
+  "hash_status_cache_remote_built_in_merged": {
+    "message": "缓存的远程 + 内置规则已合并"
+  },
+  "hash_status_cache_remote_built_in_merged_custom": {
+    "message": "缓存的远程 + 内置规则与自定义规则合并"
+  },
+  "hash_status_custom_only_loaded": {
+    "message": "仅使用自定义规则"
+  },
+  "hash_status_custom_only_no_rules": {
+    "message": "内置规则已禁用，且未找到自定义规则"
+  },
+  "hash_status_fallback_rules_used_after_remote_failure": {
+    "message": "使用最小规则集（远程失败）"
+  },
+  "hash_status_hash_url_missing": {
+    "message": "需要哈希 URL"
+  },
+  "hash_status_remote_built_in_merged": {
+    "message": "远程 + 内置规则已合并"
+  },
+  "hash_status_remote_built_in_merged_custom": {
+    "message": "远程 + 内置规则与自定义规则合并"
+  },
+  "hash_status_remote_failed": {
+    "message": "远程规则失败"
+  },
+  "hash_status_remote_verified": {
+    "message": "远程规则已验证"
+  },
+  "hash_status_remote_custom_merged": {
+    "message": "已加载远程规则并合并自定义规则"
+  },
+  "hash_url_placeholder": {
+    "message": "https://example.com/hash.txt"
+  },
+  "history_listener_enabled": {
+    "message": "防止通过历史 API 注入追踪"
+  },
+  "history_listener_enabled_description": {
+    "message": "监控并清理浏览器历史记录中的 URL。"
+  },
+  "search_link_fix_enabled": {
+    "message": "搜索结果链接修复"
+  },
+  "search_link_fix_enabled_description": {
+    "message": "启用 Google 和 Yandex 内容脚本，从搜索结果链接中移除重定向追踪。"
+  },
+  "input_urls_description": {
+    "message": "使用此工具，您可以粘贴 URL，点击绿色按钮后 Linkumori 将清理这些 URL。您可以一次粘贴多个 URL，但每个 URL 必须位于单独的行上。"
+  },
+  "input_urls_placeholder": {
+    "message": "在此处粘贴您的 URL，每行一个..."
+  },
+  "input_urls_title": {
+    "message": "输入 URL"
+  },
+  "license_copied": {
+    "message": "许可证已复制！"
+  },
+  "license_description": {
+    "message": "此扩展是开源的，并根据 Open Permissive License 1.0 进行许可。"
+  },
+  "license_downloaded": {
+    "message": "许可证已下载！"
+  },
+  "psl_downloaded": {
+    "message": "已下载 Public Suffix List 数据！"
+  },
+  "license_section_title": {
+    "message": "许可证信息"
+  },
+  "license_links_title": {
+    "message": "链接"
+  },
+  "license_third_party_title": {
+    "message": "第三方组件"
+  },
+  "license_title": {
+    "message": "许可证"
+  },
+  "load_error": {
+    "message": "加载内容时出错"
+  },
+  "loading_content": {
+    "message": "正在加载内容..."
+  },
+  "loading_license": {
+    "message": "正在加载许可证..."
+  },
+  "loading_privacy_policy": {
+    "message": "正在加载隐私政策..."
+  },
+  "local_hosts_skipping": {
+    "message": "不处理本地地址（localhost 以及 10.0.0.0/8、192.168.0.0/16、127.0.0.1 等私有或保留 IP 段）"
+  },
+  "local_hosts_skipping_description": {
+    "message": "跳过对 localhost 和本地网络地址的清理。"
+  },
+  "log_domain_blocked": {
+    "message": "此域名已被屏蔽"
+  },
+  "log_html_import_button_title": {
+    "message": "导入全局日志"
+  },
+  "log_html_import_error": {
+    "message": "导入日志文件时出错："
+  },
+  "log_html_import_error_invalid_format": {
+    "message": "无效的日志文件格式。"
+  },
+  "log_html_page_title": {
+    "message": "Linkumori 日志"
+  },
+  "log_html_reset_button_title": {
+    "message": "重置全局日志"
+  },
+  "log_html_reset_confirm": {
+    "message": "您确定要重置日志吗？此操作无法撤销。"
+  },
+  "log_nav_dashboard": {
+    "message": "仪表板"
+  },
+  "log_nav_logs": {
+    "message": "日志"
+  },
+  "log_ping_blocked": {
+    "message": "此超链接审计已被阻止"
+  },
+  "log_provider_pattern_domain": {
+    "message": "域模式"
+  },
+  "log_provider_pattern_url": {
+    "message": "url模式"
+  },
+  "log_redirect": {
+    "message": "此 URL 被重定向"
+  },
+  "log_stats_changed_urls": {
+    "message": "已更改的 URL"
+  },
+  "log_stats_chart_no_data": {
+    "message": "无图表数据"
+  },
+  "log_stats_chart_reload": {
+    "message": "重新加载"
+  },
+  "log_stats_chart_reload_title": {
+    "message": "重新加载图表并重置饼图筛选器"
+  },
+  "log_stats_chart_title": {
+    "message": "统计图表"
+  },
+  "log_stats_chart_type": {
+    "message": "图表类型"
+  },
+  "log_stats_chart_type_pie": {
+    "message": "饼图"
+  },
+  "log_stats_count_col": {
+    "message": "计数"
+  },
+  "log_stats_domain_col": {
+    "message": "域名"
+  },
+  "log_stats_earliest": {
+    "message": "最早"
+  },
+  "log_stats_latest": {
+    "message": "最新"
+  },
+  "log_stats_no_domains": {
+    "message": "无域名"
+  },
+  "log_stats_no_rules": {
+    "message": "无规则"
+  },
+  "log_stats_no_providers": {
+    "message": "无提供者"
+  },
+  "log_stats_no_methods": {
+    "message": "无方法"
+  },
+  "log_stats_no_resource_types": {
+    "message": "无资源类型"
+  },
+  "log_stats_resource_type_col": {
+    "message": "资源类型"
+  },
+  "log_stats_top_domains": {
+    "message": "热门域名"
+  },
+  "log_stats_top_providers": {
+    "message": "热门提供者"
+  },
+  "log_stats_top_methods": {
+    "message": "热门方法"
+  },
+  "log_stats_top_resource_types": {
+    "message": "热门资源类型"
+  },
+  "log_stats_top_rules": {
+    "message": "热门规则"
+  },
+  "log_stats_total_entries": {
+    "message": "总条目数"
+  },
+  "log_stats_unique_domains": {
+    "message": "唯一域名"
+  },
+  "log_stats_unique_rules": {
+    "message": "唯一规则"
+  },
+  "log_stats_unique_providers": {
+    "message": "唯一提供者"
+  },
+  "log_stats_unique_methods": {
+    "message": "唯一方法"
+  },
+  "log_stats_unique_resource_types": {
+    "message": "唯一资源类型"
+  },
+  "log_whitelist_bypass": {
+    "message": "已跳过：域名在白名单中"
+  },
+  "moon_icon_alt": {
+    "message": "月亮图标"
+  },
+  "new_custom_providers_label": {
+    "message": "新增："
+  },
+  "nothing_to_copy": {
+    "message": "没有可复制的内容！"
+  },
+  "nothing_to_download": {
+    "message": "没有可下载的内容！"
+  },
+  "open_settings": {
+    "message": "打开 Linkumori 设置"
+  },
+  "overload_mode_strategy_label": {
+    "message": "过载模式行为"
+  },
+  "overload_mode_patch_only": {
+    "message": "仅补丁模式"
+  },
+  "overload_mode_patch_only_description": {
+    "message": "将远程补丁应用于内置规则。不包含远程提供商规则。"
+  },
+  "overload_mode_patch_merge": {
+    "message": "补丁模式 + 合并"
+  },
+  "overload_mode_patch_merge_description": {
+    "message": "合并内置规则和远程提供商规则，然后应用远程补丁。"
+  },
+  "overload_mode_merge_only": {
+    "message": "无补丁模式 + 合并"
+  },
+  "overload_mode_merge_only_description": {
+    "message": "合并内置规则和远程提供商规则，但不应用远程补丁。"
+  },
+  "overload_mode_merge_strip_order": {
+    "message": "合并时移除规则顺序"
+  },
+  "overload_mode_merge_strip_order_description": {
+    "message": "在两种合并模式下，合并前都会从内置和远程提供方规则中移除 order。远程补丁会保留自己的 order。"
+  },
+  "overload_mode_enabled": {
+    "message": "启用过载模式"
+  },
+  "overload_mode_enabled_description": {
+    "message": "启用后，内置规则和远程规则将一起加载，并在应用自定义规则之前合并。"
+  },
+  "unbounded_cycles_enabled": {
+    "message": "无限清理循环"
+  },
+  "unbounded_cycles_enabled_description": {
+    "message": "取消每个请求最多 10 次清理循环的限制。每次重写仍只应用一次，但来回重定向的规则可能导致页面无法加载，直到浏览器将其停止。除非某条规则链需要超过 10 次循环，否则请保持关闭。"
+  },
+  "overridden_providers_label": {
+    "message": "已覆盖："
+  },
+  "overridden_providers_list_label": {
+    "message": "已覆盖的提供者："
+  },
+  "percentage_symbol": {
+    "message": "%"
+  },
+  "ping_blocking_enabled": {
+    "message": "阻止超链接审计"
+  },
+  "ping_blocking_enabled_description": {
+    "message": "阻止用于追踪的 ping 请求。"
+  },
+  "popup_consent_accept_button": {
+    "message": "接受并继续"
+  },
+  "popup_consent_checkbox": {
+    "message": "我确认我已年满 18 岁或在法律上已成年，并且我已阅读并接受隐私政策和许可证。"
+  },
+  "popup_consent_description": {
+    "message": "使用此弹出窗口之前，请阅读隐私政策和许可证。我们不收集您的数据。所有数据都存储在您的设备上，不会传输给我们。"
+  },
+  "popup_consent_legal_button": {
+    "message": "阅读法律信息"
+  },
+  "popup_consent_title": {
+    "message": "需要同意"
+  },
+  "app_name": {
+    "message": "Linkumori"
+  },
+  "popup_html_version_label": {
+    "message": "版本："
+  },
+  "popup_html_firefox_signature_title": {
+    "message": "Firefox 附加组件签名"
+  },
+  "popup_html_firefox_signature_unavailable": {
+    "message": "不可用，因为未签名"
+  },
+  "popup_html_version_label_title": {
+    "message": "当前扩展版本"
+  },
+  "popup_html_license_description": {
+    "message": "点击下方的“法律信息”链接可查看详细的许可证和隐私信息。"
+  },
+  "popup_html_license_description_title": {
+    "message": "许可证和隐私信息"
+  },
+  "popup_html_mpl_link": {
+    "message": "Mozilla Public License 2.0"
+  },
+  "popup_html_mpl_link_title": {
+    "message": "打开 MPL 2.0 许可证文本"
+  },
+  "popup_html_mpl_download_link": {
+    "message": "下载 Mozilla Public License 2.0 (.txt)"
+  },
+  "popup_html_mpl_download_link_title": {
+    "message": "下载 MPL-2.0.txt 许可证文件"
+  },
+  "popup_html_epl_link": {
+    "message": "Open Permissive License 1.0"
+  },
+  "popup_html_epl_link_title": {
+    "message": "打开 Open Permissive License 1.0 许可证文本"
+  },
+  "popup_html_source_code_repository": {
+    "message": "源代码仓库"
+  },
+  "popup_html_source_code_repository_title": {
+    "message": "打开源代码仓库"
+  },
+  "popup_html_source_code_releases": {
+    "message": "源代码发布"
+  },
+  "popup_html_source_code_releases_title": {
+    "message": "打开此版本的源代码发布"
+  },
+  "popup_html_psl_notice": {
+    "message": "本软件包含来自 publicsuffix.org 的 Public Suffix List 数据（public_suffix_list.dat），依据 Mozilla Public License 2.0 授权。如需获取其源文件，请使用下方的“下载 Public Suffix List 数据 (.dat)”链接；它会下载此版本实际使用的文件，该文件位于扩展内的 data/public_suffix_list.dat。此外，也可以从此版本的源代码发布（下方的“源代码发布”链接）中的 data/public_suffix_list.dat 获取该文件。"
+  },
+  "popup_html_psl_download_link": {
+    "message": "下载 Public Suffix List 数据 (.dat)"
+  },
+  "popup_html_psl_download_link_title": {
+    "message": "下载此版本使用的 public_suffix_list.dat 文件"
+  },
+  "popup_html_report_issues": {
+    "message": "报告问题"
+  },
+  "popup_html_report_issues_title": {
+    "message": "打开问题追踪器"
+  },
+  "siteblocked_footer_prefix": {
+    "message": "Linkumori v."
+  },
+  "legal_consent_notice_default": {
+    "message": "查看下面的隐私政策和许可证，然后接受继续使用 Linkumori。"
+  },
+  "legal_consent_notice_update": {
+    "message": "Linkumori 法律条款已更新。查看隐私政策和许可证，然后接受继续使用该扩展。"
+  },
+  "legal_consent_notice_first_install": {
+    "message": "查看下面的隐私政策和许可证，然后接受以完成 Linkumori 的设置。"
+  },
+  "legal_adult_consent_modal_title": {
+    "message": "需要确认年龄"
+  },
+  "legal_adult_consent_modal_intro": {
+    "message": "仅当您确认自己已年满 18 周岁，或者在您所在司法管辖区已合法成年时，Linkumori 才能继续。"
+  },
+  "legal_adult_consent_modal_stop": {
+    "message": "如果您无法确认这一点，Linkumori 将保持暂停状态，且无法接受隐私政策。"
+  },
+  "legal_adult_consent_modal_cancel": {
+    "message": "取消"
+  },
+  "legal_adult_consent_modal_decline": {
+    "message": "我还不是成年人"
+  },
+  "legal_adult_consent_modal_confirm": {
+    "message": "确认年龄"
+  },
+  "legal_adult_consent_saved": {
+    "message": "已保存年龄确认。"
+  },
+  "legal_consent_status_required": {
+    "message": "需要同意。在您接受当前法律条款之前，Linkumori 将暂停运行。"
+  },
+  "legal_consent_status_required_adult": {
+    "message": "需要同意。 Linkumori 将暂停，直到您确认您已年满 18 岁或在法律上已成年。"
+  },
+  "legal_consent_status_required_privacy": {
+    "message": "需要同意。 Linkumori 将暂停，直到您接受当前的隐私政策。"
+  },
+  "legal_document_review_modal_title": {
+    "message": "审查文件"
+  },
+  "legal_document_review_modal_intro": {
+    "message": "在接受当前文档之前请先阅读该文档。"
+  },
+  "legal_document_review_modal_cancel": {
+    "message": "取消"
+  },
+  "legal_document_review_modal_accept": {
+    "message": "接受本文件"
+  },
+  "legal_document_review_privacy_title": {
+    "message": "查看隐私政策"
+  },
+  "legal_document_review_privacy_intro": {
+    "message": "在接受之前请阅读当前的隐私政策。"
+  },
+  "legal_document_review_privacy_accept": {
+    "message": "接受隐私政策"
+  },
+  "legal_consent_status_accepted": {
+    "message": "已接受同意。Linkumori 可在当前法律条款下运行。"
+  },
+  "legal_consent_button_accepted": {
+    "message": "已接受"
+  },
+  "legal_consent_confirm_age_button": {
+    "message": "确认年龄"
+  },
+  "legal_consent_adult_required": {
+    "message": "接受之前请确认您已年满 18 岁或在法律上已成年。"
+  },
+  "legal_consent_saved": {
+    "message": "已接受同意。"
+  },
+  "legal_consent_save_failed": {
+    "message": "未能保存同意。"
+  },
+  "legal_consent_error_version_unavailable": {
+    "message": "无法确定当前的同意政策版本。"
+  },
+  "legal_consent_withdraw_button": {
+    "message": "如何撤回同意"
+  },
+  "legal_consent_withdraw_note": {
+    "message": "撤回同意通过卸载扩展程序处理，如隐私政策中所述。"
+  },
+  "legal_consent_withdraw_modal_title": {
+    "message": "如何撤回同意"
+  },
+  "legal_consent_withdraw_modal_intro": {
+    "message": "您只需卸载扩展程序或附加组件，即可随时撤回同意。"
+  },
+  "legal_consent_withdraw_modal_deletion": {
+    "message": "卸载后，Linkumori 在您设备上本地存储的所有数据将被永久且自动删除。除卸载外，您无需采取任何其他操作。"
+  },
+  "legal_consent_withdraw_modal_remote": {
+    "message": "由于 Linkumori 不会向外部服务器传输任何数据，因此没有需要请求删除的远程数据。"
+  },
+  "legal_consent_withdraw_modal_uninstall_self": {
+    "message": "你也可以在此页面请求浏览器卸载 Linkumori 来撤回同意。"
+  },
+  "button_uninstall": {
+    "message": "卸载 Linkumori"
+  },
+  "legal_consent_withdraw_uninstall_confirm_title": {
+    "message": "确认卸载"
+  },
+  "legal_consent_withdraw_uninstall_confirm_intro": {
+    "message": "卸载 Linkumori 会撤回你的同意，并从此浏览器中移除该扩展。"
+  },
+  "legal_consent_withdraw_uninstall_confirm_warning": {
+    "message": "这将从此浏览器中删除本地存储的 Linkumori 数据。你可以取消并保留 Linkumori。"
+  },
+  "legal_consent_withdraw_uninstall_confirm_cancel": {
+    "message": "保留 Linkumori"
+  },
+  "legal_consent_withdraw_uninstall_failed": {
+    "message": "Linkumori 未被卸载。你可以重试，或从浏览器的附加组件页面卸载它。"
+  },
+  "legal_consent_withdraw_uninstall_cancelled": {
+    "message": "卸载已取消。Linkumori 仍保持安装。"
+  },
+  "legal_consent_withdraw_uninstall_unavailable": {
+    "message": "此处无法直接卸载。你仍然可以从浏览器的附加组件页面卸载 Linkumori 来撤回同意。"
+  },
+  "legal_optional_features_heading": {
+    "message": "您可能希望启用的已禁用功能"
+  },
+  "legal_optional_features_description": {
+    "message": "这些可选保护默认处于禁用状态。打开您想要的功能，然后保存并重新加载 Linkumori。"
+  },
+  "legal_optional_features_note": {
+    "message": "仅当您使用右侧的按钮时，更改才会被保存。"
+  },
+  "legal_optional_features_note_default": {
+    "message": "这些功能默认是禁用的。打开您想要的功能，然后保存并重新加载 Linkumori。"
+  },
+  "legal_optional_features_note_pending": {
+    "message": "更改待处理。请保存以应用它们并重新打开此法律页面。"
+  },
+  "legal_optional_features_note_saving": {
+    "message": "正在保存您的可选功能更改并重新加载 Linkumori。"
+  },
+  "legal_optional_features_save_button": {
+    "message": "保存并重新加载 Linkumori"
+  },
+  "legal_optional_features_save_failed": {
+    "message": "未能保存可选功能更改。"
+  },
+  "popup_html_configs_switch_badges": {
+    "message": "徽章"
+  },
+  "popup_html_configs_switch_log": {
+    "message": "日志记录"
+  },
+  "popup_html_log_head": {
+    "message": "查看日志"
+  },
+  "popup_html_settings_button": {
+    "message": "设置"
+  },
+  "popup_statistics_blocked": {
+    "message": "已屏蔽"
+  },
+  "popup_html_statistics_elements": {
+    "message": "元素"
+  },
+  "popup_statistics_percentage": {
+    "message": "百分比"
+  },
+  "popup_html_tools_button_title": {
+    "message": "打开清理工具"
+  },
+  "whitelist_label": {
+    "message": "白名单"
+  },
+  "popup_nav_license": {
+    "message": "许可证"
+  },
+  "popup_nav_main": {
+    "message": "主页面"
+  },
+  "privacy_copied": {
+    "message": "隐私政策已复制！"
+  },
+  "privacy_description": {
+    "message": "请查看下方的隐私政策。"
+  },
+  "privacy_downloaded": {
+    "message": "隐私政策已下载！"
+  },
+  "privacy_policy_title": {
+    "message": "隐私政策"
+  },
+  "privacy_version_description": {
+    "message": "选择您想查看的隐私政策翻译版本。请注意，目前仅有英文版本，其他语言可能会在将来添加。"
+  },
+  "privacy_version_label": {
+    "message": "隐私政策 "
+  },
+  "privacy_version_load_failed": {
+    "message": "未找到所选的政策文件。已改为加载默认隐私政策。"
+  },
+  "privacy_version_map_load_failed": {
+    "message": "无法加载隐私政策版本映射。"
+  },
+  "provider_import_active_provider_rules": {
+    "message": "活动捆绑/远程规则/自定义规则"
+  },
+  "provider_import_button": {
+    "message": "导入/禁用提供者"
+  },
+  "provider_import_blocks": {
+    "message": "是"
+  },
+  "provider_import_block": {
+    "message": "拦截"
+  },
+  "provider_import_completed": {
+    "message": "导入完成！"
+  },
+  "provider_import_confirm_exclude": {
+    "message": "排除此提供者签名？匹配的 URL/域名模式提供者将被隐藏并从自定义规则中移除。"
+  },
+  "provider_import_disable_selected": {
+    "message": "禁用所选"
+  },
+  "provider_import_disable_selected_confirm": {
+    "message": "禁用已选择的 $1 个提供者的签名？"
+  },
+  "provider_import_disable_selected_result": {
+    "message": "已禁用的签名：$1。已移除的匹配自定义提供者：$2。"
+  },
+  "provider_import_disabled_clear": {
+    "message": "全部清除"
+  },
+  "provider_import_disabled_clear_all": {
+    "message": "清除所有已禁用的规则"
+  },
+  "provider_import_disabled_clear_all_confirm": {
+    "message": "清除所有来源中所有已禁用的签名？"
+  },
+  "provider_import_disabled_clear_confirm": {
+    "message": "清除此来源的所有已禁用签名？"
+  },
+  "provider_import_disabled_empty": {
+    "message": "没有已禁用的签名"
+  },
+  "provider_import_disabled_restore": {
+    "message": "恢复"
+  },
+  "provider_import_disabled_title": {
+    "message": "已禁用的规则"
+  },
+  "provider_import_domain_patterns": {
+    "message": "域名模式"
+  },
+  "provider_import_domain_patterns_abbr": {
+    "message": "DP"
+  },
+  "provider_import_exceptions_abbr": {
+    "message": "排除"
+  },
+  "provider_import_exclude_no_pattern": {
+    "message": "此提供者没有 URL/域名模式，无法通过签名排除。"
+  },
+  "provider_import_excluded_success": {
+    "message": "已排除提供者签名。已移除 $1 个匹配的自定义提供者。"
+  },
+  "provider_import_exists_in_custom": {
+    "message": "（存在于自定义中）"
+  },
+  "provider_import_failed": {
+    "message": "导入提供者失败：$1"
+  },
+  "provider_import_import": {
+    "message": "导入所选"
+  },
+  "provider_import_imported_count": {
+    "message": "已导入：$1 个提供者"
+  },
+  "provider_import_importing": {
+    "message": "正在导入..."
+  },
+  "provider_import_loading": {
+    "message": "正在加载提供者..."
+  },
+  "provider_import_no_providers_available": {
+    "message": "$1 规则没有可用的提供者"
+  },
+  "provider_import_no_providers_found": {
+    "message": "在 $1 规则中未找到提供者"
+  },
+  "provider_import_no_rules_available": {
+    "message": "没有可用于导入的规则"
+  },
+  "provider_import_overwritten_count": {
+    "message": "已覆盖：$1 个提供者"
+  },
+  "provider_import_rules": {
+    "message": "规则"
+  },
+  "provider_import_select_all": {
+    "message": "全选"
+  },
+  "provider_import_selected_count": {
+    "message": "已选择 $1 个"
+  },
+  "provider_import_skipped_count": {
+    "message": "已跳过：$1 个提供者"
+  },
+  "provider_import_sources": {
+    "message": "规则来源"
+  },
+  "provider_import_title": {
+    "message": "导入或禁用提供者"
+  },
+  "custom_rules_editor_provider_override_help": {
+    "message": "自定义提供程序会替换同名的内置或远程提供程序。使用相同 URL／域名模式的其他提供程序仍保持启用。"
+  },
+  "provider_list_blocks": {
+    "message": "拦截"
+  },
+  "provider_list_confirm_delete": {
+    "message": "您确定要删除提供者“$1”吗？",
+    "placeholders": {
+      "providerName": {
+        "content": "$1",
+        "example": "Google"
+      }
+    }
+  },
+  "provider_list_create_first": {
+    "message": "创建第一个提供者"
+  },
+  "provider_list_delete_failed": {
+    "message": "删除提供者失败。请重试。"
+  },
+  "provider_list_delete_tooltip": {
+    "message": "删除提供者"
+  },
+  "provider_list_duplicate_tooltip": {
+    "message": "复制提供者"
+  },
+  "provider_list_edit": {
+    "message": "编辑"
+  },
+  "provider_list_edit_tooltip": {
+    "message": "编辑提供者"
+  },
+  "label_exceptions": {
+    "message": "例外"
+  },
+  "provider_list_no_providers_found": {
+    "message": "未找到自定义提供者。"
+  },
+  "provider_no_url_pattern": {
+    "message": "无 URL 模式"
+  },
+  "label_rules": {
+    "message": "规则"
+  },
+  "provider_search_placeholder": {
+    "message": "搜索提供者..."
+  },
+  "provider_list_title": {
+    "message": "所有提供者"
+  },
+  "referral_marketing_enabled": {
+    "message": "允许引荐营销"
+  },
+  "referral_marketing_enabled_description": {
+    "message": "移除引荐和联盟追踪参数。"
+  },
+  "redirection_enabled": {
+    "message": "启用第三方重定向绕过"
+  },
+  "redirection_enabled_description": {
+    "message": "通过使用来自捆绑、远程和自定义规则的正则表达式重定向和域名重定向，绕过第三方中间人重定向和追踪 URL。如有必要，请先审计规则，然后使用自定义规则编辑器单独编辑或覆盖它们。"
+  },
+  "remote_rule_sets_error_expected_pair": {
+    "message": "第 $LINE$ 行：应为“ruleURL | hashURL”",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "remote_rule_sets_error_invalid_hash_url": {
+    "message": "第 $LINE$ 行：无效的 HTTPS 哈希 URL",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "remote_rule_sets_error_invalid_rule_url": {
+    "message": "第 $LINE$ 行：无效的 HTTPS 规则 URL",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "remote_rules_disabled_description": {
+    "message": "远程规则已禁用。启用下面的开关以配置远程规则 URL。"
+  },
+  "remote_rules_disabled_placeholder": {
+    "message": "远程规则已禁用 - 启用下面的开关以启用"
+  },
+  "remote_rules_gatekeeper_disabled_enable_remote_rule_alert": {
+    "message": "安全警报：Gatekeeper 已禁用。请启用远程规则以访问远程 URL 字段。"
+  },
+  "remote_rules_enabled": {
+    "message": "启用远程规则"
+  },
+  "remote_rules_enabled_description": {
+    "message": "允许扩展从远程服务器获取规则。禁用时，将仅使用捆绑规则。"
+  },
+  "remote_rules_loaded": {
+    "message": "仅加载远程规则"
+  },
+  "remote_rules_restriction_notice": {
+    "message": "远程规则仅限于自托管服务器。请勿使用第三方 URL。"
+  },
+  "remote_rules_security_notice": {
+    "message": "安全提示：仅使用您拥有并控制的 URL"
+  },
+  "settings_change_pending_save_apply": {
+    "message": "设置更改待处理。单击“保存”以应用。"
+  },
+  "rule_url_placeholder": {
+    "message": "https://example.com/rules.json"
+  },
+  "rules_author_label": {
+    "message": "作者："
+  },
+  "rules_composition_label": {
+    "message": "提供者组成："
+  },
+  "rules_disabled_providers_label": {
+    "message": "已禁用的提供者："
+  },
+  "rules_hash_status_label": {
+    "message": "加载状态："
+  },
+  "rules_last_updated_label": {
+    "message": "最后更新："
+  },
+  "rules_license_label": {
+    "message": "许可证："
+  },
+  "rules_metadata_name_remote_merged": {
+    "message": "合并的远程规则"
+  },
+  "rules_name_label": {
+    "message": "规则名称："
+  },
+  "rules_source_bundled": {
+    "message": "捆绑"
+  },
+  "rules_source_bundled_fallback": {
+    "message": "捆绑后备"
+  },
+  "rules_source_fallback": {
+    "message": "后备"
+  },
+  "rules_source_label": {
+    "message": "来源："
+  },
+  "rules_source_remote": {
+    "message": "远程"
+  },
+  "rules_source_remote_built_in_merged": {
+    "message": "远程 + 内置（已合并）"
+  },
+  "status_active": {
+    "message": "活动"
+  },
+  "rules_status_error": {
+    "message": "加载规则时出错"
+  },
+  "rules_status_label": {
+    "message": "状态："
+  },
+  "rules_status_not_loaded": {
+    "message": "未加载规则"
+  },
+  "rules_total_providers_label": {
+    "message": "提供者总数："
+  },
+  "rules_total_rules_label": {
+    "message": "规则总数："
+  },
+  "rules_version_label": {
+    "message": "规则版本："
+  },
+  "rules_whitelist_manage_recommendation": {
+    "message": "要添加、编辑或移除白名单域名，请 "
+  },
+  "rules_whitelist_open_editor": {
+    "message": "单击此处"
+  },
+  "rules_whitelist_total_label": {
+    "message": "白名单域名总数："
+  },
+  "save_invalid_hash_url": {
+    "message": "无效的哈希 URL 格式"
+  },
+  "save_invalid_rule_url": {
+    "message": "无效的规则 URL 格式"
+  },
+  "save_primary_hash_https_required": {
+    "message": "主哈希 URL 必须使用 HTTPS"
+  },
+  "save_primary_remote_pair_required": {
+    "message": "必须同时配置主规则 URL 和主哈希 URL。"
+  },
+  "save_primary_rule_https_required": {
+    "message": "主规则 URL 必须使用 HTTPS"
+  },
+  "security_confirmation_cancelled": {
+    "message": "安全确认已取消"
+  },
+  "security_confirmation_phrase": {
+    "message": "我承担全部责任"
+  },
+  "security_confirmation_required_placeholder": {
+    "message": "需要安全确认"
+  },
+  "security_confirmation_reset": {
+    "message": "安全确认已重置"
+  },
+  "security_confirmation_session_success": {
+    "message": "安全确认成功"
+  },
+  "security_confirmation_tooltip": {
+    "message": "需要安全确认 - 单击开始"
+  },
+  "security_modal_advanced_warning": {
+    "message": "警告：高级功能仅适用于自托管服务器"
+  },
+  "security_modal_cancel": {
+    "message": "我不想继续 - 取消"
+  },
+  "security_modal_cancelled": {
+    "message": "出于安全原因已取消远程 URL 配置"
+  },
+  "security_modal_continue": {
+    "message": "我了解风险 - 继续"
+  },
+  "security_modal_final_warning": {
+    "message": "如果你并未完全了解或信任 Linkumori 规则集的来源，应重新考虑使用远程规则。"
+  },
+  "security_modal_main_warning": {
+    "message": "此远程规则功能面向了解所加载的 Linkumori JSON 的高级用户。远程规则应包含相匹配的哈希 URL，以便验证。"
+  },
+  "security_modal_privacy_text": {
+    "message": "如果添加远程规则 URL，扩展程序会在配置后连接到你指定的服务器，以获取 Linkumori 规则集及其哈希文件。每次获取都可能向托管服务器暴露你的 IP 地址以及扩展程序版本、浏览器和浏览器版本等一般信息。这些数据受该网站或 Web 服务器的隐私政策约束。"
+  },
+  "security_modal_privacy_link_text": {
+    "message": "如有需要，请在继续之前再次阅读 %PRIVACY_POLICY_LINK%。"
+  },
+  "security_modal_privacy_title": {
+    "message": "隐私声明："
+  },
+  "security_modal_recommendation": {
+    "message": "除非你信任并控制远程来源，否则请使用内置规则。为远程 Linkumori JSON 规则提供相匹配的哈希 URL。"
+  },
+  "security_modal_risk_1": {
+    "message": "您的 IP 地址和浏览器信息将暴露给配置的服务器"
+  },
+  "security_modal_risk_2": {
+    "message": "如果规则源被入侵，恶意规则可能会被提供给您的浏览器"
+  },
+  "security_modal_risk_3": {
+    "message": "哈希验证仅适用于 Linkumori CLN Format 1.0 JSON 规则；它可以防止传输篡改，而不是恶意规则源。"
+  },
+  "security_modal_risk_4": {
+    "message": "未能成功验证哈希的远程规则完全依赖于对来源 URL 的信任。"
+  },
+  "security_modal_risks_title": {
+    "message": "安全风险："
+  },
+  "security_modal_title": {
+    "message": "远程规则安全警告"
+  },
+  "setting_hash_url_description": {
+    "message": "用于规则验证的哈希文件 URL："
+  },
+  "setting_hash_url_label": {
+    "message": "rules.hash 文件的 URL（哈希）"
+  },
+  "setting_hash_url_mandatory": {
+    "message": "远程 Linkumori JSON 规则验证必须提供。"
+  },
+  "setting_html_export_button_title": {
+    "message": "导出所有内容"
+  },
+  "button_import": {
+    "message": "导入"
+  },
+  "setting_html_import_button_title": {
+    "message": "导入所有内容"
+  },
+  "setting_html_reset_button_title": {
+    "message": "重置所有内容"
+  },
+  "setting_html_audit_button": {
+    "message": "审计"
+  },
+  "setting_html_audit_button_title": {
+    "message": "打开审计页面"
+  },
+  "setting_log_limit_label_with_range": {
+    "message": "日志限制（0-5000）"
+  },
+  "setting_remote_rule_sets_description": {
+    "message": "合并其他远程 Linkumori JSON 来源。每行输入一组 <code>ruleURL | hashURL</code>。"
+  },
+  "setting_remote_rule_sets_label": {
+    "message": "额外的远程规则集"
+  },
+  "setting_remote_rule_sets_placeholder": {
+    "message": "https://example.com/rules-2.json | https://example.com/hash-2.txt"
+  },
+  "setting_rule_url_description": {
+    "message": "Linkumori JSON 规则的自定义远程 URL"
+  },
+  "setting_rule_url_label": {
+    "message": "远程规则 JSON 文件的 URL"
+  },
+  "setting_rule_url_mandatory_hash": {
+    "message": "每个远程规则集都必须提供哈希 URL。"
+  },
+  "settings_html_page_title": {
+    "message": "Linkumori 设置"
+  },
+  "settings_html_save_button": {
+    "message": "保存设置"
+  },
+  "settings_html_save_button_title": {
+    "message": "保存设置"
+  },
+  "settings_import_confirm": {
+    "message": "您确定要导入设置吗？这将覆盖您当前的设置"
+  },
+  "settings_import_incomplete_metadata": {
+    "message": "导入元数据不完整"
+  },
+  "settings_import_invalid_file": {
+    "message": "选择了无效的文件"
+  },
+  "settings_import_invalid_format": {
+    "message": "无效的设置格式"
+  },
+  "settings_import_no_data": {
+    "message": "文件中未找到可导入的设置"
+  },
+  "settings_import_no_file": {
+    "message": "未选择文件"
+  },
+  "settings_import_parse_error": {
+    "message": "无法解析设置文件"
+  },
+  "settings_import_read_error": {
+    "message": "无法读取设置文件"
+  },
+  "settings_import_wrong_extension": {
+    "message": "请选择有效的 Linkumori 设置文件（.json）"
+  },
+  "settings_imported": {
+    "message": "设置已成功导入"
+  },
+  "statistics_reset_success": {
+    "message": "重置成功！"
+  },
+  "status_builtin_only": {
+    "message": "仅内置规则"
+  },
+  "status_color_picker_failed": {
+    "message": "初始化颜色选择器失败"
+  },
+  "status_custom_failed": {
+    "message": "自定义规则失败"
+  },
+  "status_custom_merged": {
+    "message": "自定义规则已合并（默认 + 自定义）"
+  },
+  "status_delete_failed": {
+    "message": "删除失败"
+  },
+  "status_invalid_json": {
+    "message": "无效的 JSON"
+  },
+  "status_load_settings_failed": {
+    "message": "加载设置失败"
+  },
+  "status_loading": {
+    "message": "加载中..."
+  },
+  "status_reset_failed": {
+    "message": "重置设置失败"
+  },
+  "status_reset_successful": {
+    "message": "设置已成功重置"
+  },
+  "status_resetting_settings": {
+    "message": "正在重置设置..."
+  },
+  "custom_rules_editor_save_failed": {
+    "message": "保存失败"
+  },
+  "status_save_failed": {
+    "message": "保存设置失败"
+  },
+  "status_save_setting_failed": {
+    "message": "保存 $SETTING$ 设置失败",
+    "placeholders": {
+      "setting": {
+        "content": "$1",
+        "example": "domainBlocking"
+      }
+    }
+  },
+  "status_save_successful": {
+    "message": "设置已成功保存"
+  },
+  "status_saved": {
+    "message": "已保存！"
+  },
+  "status_saving": {
+    "message": "正在保存..."
+  },
+  "status_unavailable": {
+    "message": "状态不可用"
+  },
+  "status_unknown": {
+    "message": "未知"
+  },
+  "status_using_cached": {
+    "message": "相关的捆绑规则可能已损坏或未正确加载。已改为加载后备规则并与自定义规则合并。"
+  },
+  "status_using_fallback": {
+    "message": "使用后备规则"
+  },
+  "status_valid": {
+    "message": "有效"
+  },
+  "status_valid_json": {
+    "message": "有效的 JSON"
+  },
+  "status_valid_json_unsaved": {
+    "message": "有效的 JSON - 未保存"
+  },
+  "sun_icon_alt": {
+    "message": "太阳图标"
+  },
+  "switch_to_dark_theme": {
+    "message": "切换到深色主题"
+  },
+  "switch_to_light_theme": {
+    "message": "切换到浅色主题"
+  },
+  "theme_description": {
+    "message": "选择您偏好的主题外观"
+  },
+  "theme_name_dark": {
+    "message": "深色"
+  },
+  "theme_name_icecold": {
+    "message": "冰寒"
+  },
+  "theme_name_light": {
+    "message": "浅色"
+  },
+  "theme_name_midnight": {
+    "message": "午夜"
+  },
+  "theme_name_sunset": {
+    "message": "日落"
+  },
+  "theme_group_light_label": {
+    "message": "浅色模式"
+  },
+  "theme_group_dark_label": {
+    "message": "深色模式"
+  },
+  "theme_selection_label": {
+    "message": "主题"
+  },
+  "url_field_editable_tooltip": {
+    "message": "字段可编辑"
+  },
+  "url_validation_https_recommended": {
+    "message": "建议使用 HTTPS 以确保安全"
+  },
+  "url_validation_invalid": {
+    "message": "无效的 URL 格式。"
+  },
+  "watchdog": {
+    "message": "[Linkumori]：监视器检测到问题，并且已失败 $TIMES$ 次。",
+    "placeholders": {
+      "times": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "welcome_description": {
+    "message": "默认情况下，Linkumori 会从 URL 中删除跟踪参数，并在需要时为您提供高级控制。查看以下功能，然后继续查看隐私政策和许可证。"
+  },
+  "welcome_heading": {
+    "message": "欢迎使用 Linkumori"
+  },
+  "welcome_next_button": {
+    "message": "下一步：隐私与许可证"
+  },
+  "whitelist_add_button": {
+    "message": "添加"
+  },
+  "whitelist_add_failed": {
+    "message": "向白名单添加域名失败"
+  },
+  "whitelist_already_exists": {
+    "message": "域名已在白名单中或无效"
+  },
+  "whitelist_enter_domain": {
+    "message": "请输入域名"
+  },
+  "whitelist_examples_text": {
+    "message": "示例：<code>example.com</code>、<code>*.google.com</code>、<code>subdomain.site.com</code>"
+  },
+  "whitelist_export_done": {
+    "message": "白名单已成功导出"
+  },
+  "whitelist_export_empty": {
+    "message": "白名单为空。没有可导出的内容。"
+  },
+  "whitelist_export_failed": {
+    "message": "导出白名单失败"
+  },
+  "whitelist_import_done": {
+    "message": "已将 %s 个域名导入白名单"
+  },
+  "whitelist_import_invalid_format": {
+    "message": "无效的白名单格式。请使用域名的 JSON 数组。"
+  },
+  "whitelist_import_no_valid_domain": {
+    "message": "白名单文件中未找到有效的域名"
+  },
+  "whitelist_import_parse_failed": {
+    "message": "无法解析白名单文件"
+  },
+  "whitelist_input_placeholder": {
+    "message": "example.com 或 *.example.com"
+  },
+  "whitelist_invalid_format": {
+    "message": "无效的域名格式。请使用：example.com 或 *.example.com"
+  },
+  "whitelist_load_failed": {
+    "message": "加载白名单失败"
+  },
+  "button_remove": {
+    "message": "移除"
+  },
+  "whitelist_remove_failed": {
+    "message": "从白名单中移除域名失败"
+  },
+  "whitelist_search_placeholder": {
+    "message": "搜索白名单域名"
+  },
+  "whitelist_section_description": {
+    "message": "添加到此处的域名将跳过所有 URL 清理。这些网站上的追踪参数将被保留。"
+  },
+  "whitelist_section_title": {
+    "message": "域名白名单"
+  },
+  "whitelist_update_failed": {
+    "message": "更新白名单失败"
+  },
+  "popup_html_statistics_reset_button_title": {
+    "message": "重置全局统计信息"
+  },
+  "popup_html_log_head_title": {
+    "message": "打开日志"
+  },
+  "popup_html_settings_button_title": {
+    "message": "打开设置"
+  },
+  "popup_nav_main_title": {
+    "message": "切换到扩展程序主控制"
+  },
+  "popup_nav_license_title": {
+    "message": "切换到许可证信息"
+  },
+  "popup_consent_legal_button_title": {
+    "message": "法律信息 - 隐私政策和许可证"
+  },
+  "disable_gatekeeper_enabled": {
+    "message": "禁用 Gatekeeper"
+  },
+  "disable_gatekeeper_enabled_description": {
+    "message": "在此会话流程中禁用对远程 URL 编辑的 Gatekeeper 检查。"
+  },
+  "disable_gatekeeper_enabled_notice": {
+    "message": "已启用“禁用 Gatekeeper”。每个设置会话都需要安全确认。"
+  },
+  "disable_gatekeeper_disabled_notice": {
+    "message": "已禁用“禁用 Gatekeeper”。现有的受信任值无需立即确认即可编辑。"
+  },
+  "settings_remote_urls_export_button": {
+    "message": "导出远程 URL"
+  },
+  "settings_remote_urls_import_button": {
+    "message": "导入远程 URL"
+  },
+  "settings_remote_urls_export_button_title": {
+    "message": "导出主要和附加的远程 URL 对"
+  },
+  "settings_remote_urls_import_button_title": {
+    "message": "导入主要和附加的远程 URL 对"
+  },
+  "disable_gatekeeper_modal_title": {
+    "message": "禁用 Gatekeeper 风险警告"
+  },
+  "disable_gatekeeper_modal_advanced_warning": {
+    "message": "警告：高级功能仅适用于自托管服务器"
+  },
+  "disable_gatekeeper_modal_main_warning": {
+    "message": "你正在关闭 Gatekeeper 对远程规则 URL 编辑的保护。此功能可以将远程 Linkumori JSON 规则加载到统一的提供商规则集中。请仅在了解并信任所配置的来源时继续。"
+  },
+  "disable_gatekeeper_modal_gatekeeper_explanation": {
+    "message": "Gatekeeper 是内置的安全流程，它会阻止直接编辑远程 URL，直到您确认安全警告并完成键入确认。"
+  },
+  "disable_gatekeeper_modal_recommendation": {
+    "message": "除非你信任并控制远程来源，否则请保持 Gatekeeper 启用。远程 JSON 规则应包含相匹配的哈希 URL。"
+  },
+  "disable_gatekeeper_modal_privacy_title": {
+    "message": "隐私声明："
+  },
+  "disable_gatekeeper_modal_privacy_text": {
+    "message": "如果添加远程规则 URL，扩展程序会在配置后连接到你指定的服务器，以获取 Linkumori 规则集及其哈希文件。每次获取都可能向托管服务器暴露你的 IP 地址以及扩展程序版本、浏览器和浏览器版本等一般信息。这些数据受该网站或 Web 服务器的隐私政策约束。"
+  },
+  "disable_gatekeeper_modal_risks_title": {
+    "message": "警告通知："
+  },
+  "disable_gatekeeper_modal_risk_1": {
+    "message": "每次扩展在您的浏览器中启用和加载时，扩展都会连接到您指定的 URL。"
+  },
+  "disable_gatekeeper_modal_risk_2": {
+    "message": "托管远程 JSON 或哈希文件的服务器会收到你的 IP 地址。"
+  },
+  "disable_gatekeeper_modal_risk_3": {
+    "message": "服务器还可能收到您的扩展版本、浏览器和浏览器版本。"
+  },
+  "disable_gatekeeper_modal_risk_4": {
+    "message": "这些数据受托管这些文件的网站或 Web 服务器的隐私政策约束。"
+  },
+  "disable_gatekeeper_modal_final_warning": {
+    "message": "关闭 Gatekeeper 会增加不安全或遭入侵的远程规则来源带来的风险。只有在配置了相匹配的哈希 URL 时，哈希验证才会保护远程 Linkumori JSON 下载。"
+  },
+  "disable_gatekeeper_modal_cancel": {
+    "message": "取消"
+  },
+  "disable_gatekeeper_modal_continue": {
+    "message": "继续"
+  },
+  "disable_gatekeeper_confirmation_phrase": {
+    "message": "我了解远程规则风险并禁用 gatekeeper"
+  },
+  "disable_gatekeeper_confirmation_modal_title": {
+    "message": "需要键入确认"
+  },
+  "disable_gatekeeper_confirmation_modal_text": {
+    "message": "要禁用 gatekeeper，请在下方准确输入确认短语。"
+  },
+  "redirection_warning_modal_title": {
+    "message": "重定向绕过警告"
+  },
+  "redirection_warning_modal_advanced_warning": {
+    "message": "在启用此功能之前，请先查看重定向规则。"
+  },
+  "redirection_warning_modal_main_warning": {
+    "message": "此功能可通过应用当前来自捆绑、远程和自定义源的重定向规则来绕过第三方中间人重定向和追踪 URL。"
+  },
+  "redirection_warning_modal_recommendation": {
+    "message": "首先审计规则。如果重定向规则过于宽泛或不适合您的浏览，请在启用此设置之前在自定义规则编辑器中编辑或覆盖它。"
+  },
+  "redirection_warning_modal_risks_title": {
+    "message": "检查事项"
+  },
+  "redirection_warning_modal_risk_1": {
+    "message": "捆绑规则、远程规则和自定义规则都可能影响重定向行为。"
+  },
+  "redirection_warning_modal_risk_2": {
+    "message": "宽泛的重定向规则可能以您意想不到的方式解开链接。"
+  },
+  "redirection_warning_modal_risk_3": {
+    "message": "当获取新的远程规则数据时，最新的缓存远程规则可能会发生变化。"
+  },
+  "redirection_warning_modal_risk_4": {
+    "message": "在依赖此功能之前，请使用审计页面检查捆绑规则、最终规则、自定义规则和最新的缓存远程规则。"
+  },
+  "redirection_warning_modal_final_warning": {
+    "message": "仅当您信任当前来自不同源的重定向规则时才启用此功能。如果您不理解此功能，请不要启用它。如果不启用此设置，重定向绕过规则将不会生效。"
+  },
+  "redirection_warning_modal_cancel": {
+    "message": "取消"
+  },
+  "redirection_warning_modal_continue": {
+    "message": "继续"
+  },
+  "redirection_warning_modal_cancelled": {
+    "message": "重定向绕过保持禁用状态。"
+  },
+  "disable_gatekeeper_confirmation_input_label": {
+    "message": "输入准确的确认短语"
+  },
+  "disable_gatekeeper_confirmation_final_text": {
+    "message": "此操作会降低远程规则的安全防护。请仅在信任远程 JSON 来源时继续。"
+  },
+  "remote_urls_template_note_1": {
+    "message": "将占位符值替换为您的真实 HTTPS URL，然后导入此文件。"
+  },
+  "remote_urls_template_note_2": {
+    "message": "Primary 包含主规则/哈希 URL 对。"
+  },
+  "remote_urls_template_note_3": {
+    "message": "Additional 是可选的，支持多个规则/哈希 URL 对。"
+  },
+  "remote_urls_template_note_4": {
+    "message": "根据需要添加或删除 additional 数组中的对象。"
+  },
+  "remote_urls_template_primary_rule_placeholder": {
+    "message": "替换为主规则URL"
+  },
+  "remote_urls_template_primary_hash_placeholder": {
+    "message": "替换为主哈希URL"
+  },
+  "remote_urls_template_additional_rule_placeholder_1": {
+    "message": "替换为附加规则URL_1"
+  },
+  "remote_urls_template_additional_hash_placeholder_1": {
+    "message": "替换为附加哈希URL_1"
+  },
+  "remote_urls_template_additional_rule_placeholder_2": {
+    "message": "替换为附加规则URL_2"
+  },
+  "remote_urls_template_additional_hash_placeholder_2": {
+    "message": "替换为附加哈希URL_2"
+  },
+  "remote_urls_template_additional_rule_placeholder_3": {
+    "message": "替换为附加规则URL_3"
+  },
+  "remote_urls_template_additional_hash_placeholder_3": {
+    "message": "替换为附加哈希URL_3"
+  },
+  "remote_urls_export_success": {
+    "message": "远程 URL 配置已导出。"
+  },
+  "remote_urls_template_export_success": {
+    "message": "远程 URL 模板已导出。请填写占位符并导入。"
+  },
+  "remote_urls_import_saved_success": {
+    "message": "远程 URL 配置已导入并保存。"
+  },
+  "remote_urls_import_save_failed": {
+    "message": "导入已解析，但保存远程 URL 配置失败。"
+  },
+  "remote_urls_import_invalid_file": {
+    "message": "无效的远程 URL 配置文件。"
+  },
+  "remote_urls_import_read_failed": {
+    "message": "无法读取所选文件。"
+  },
+  "remote_urls_import_no_valid_pairs": {
+    "message": "文件中未找到有效的远程 URL 对。"
+  },
+  "popup_consent_title_title": {
+    "message": "需要同意"
+  },
+  "popup_html_configs_switch_filter_title": {
+    "message": "切换主要功能的开/关"
+  },
+  "popup_html_configs_switch_log_title": {
+    "message": "切换扩展日志性能，所有数据都存储在您设备的本地"
+  },
+  "popup_html_configs_switch_badges_title": {
+    "message": "切换徽章图标的开/关"
+  },
+  "configs_switch_statistics_title": {
+    "message": "切换统计信息的开/关"
+  },
+  "audit_html_page_title": {
+    "message": "Linkumori 规则审计"
+  },
+  "audit_badge_label": {
+    "message": "审计"
+  },
+  "audit_section_title": {
+    "message": "规则审计"
+  },
+  "audit_viewer_title": {
+    "message": "规则源查看器"
+  },
+  "audit_viewer_description": {
+    "message": "使用下面的源按钮以原始 JSON 形式检查捆绑规则、最终合并规则、自定义规则或存储在缓存中的最新获取的远程规则。"
+  },
+  "audit_refresh_button": {
+    "message": "刷新源"
+  },
+  "audit_faq_button": {
+    "message": "常见问题解答"
+  },
+  "audit_faq_close_aria": {
+    "message": "关闭常见问题解答"
+  },
+  "audit_source_bundled": {
+    "message": "捆绑规则"
+  },
+  "audit_source_final": {
+    "message": "最终规则"
+  },
+  "custom_rules_title": {
+    "message": "自定义规则"
+  },
+  "audit_source_remote": {
+    "message": "最新缓存的远程规则"
+  },
+  "audit_source_bundled_description": {
+    "message": "源：捆绑文件 data/linkumori-rules-min.json"
+  },
+  "audit_source_final_description": {
+    "message": "源：运行时存储 Linkumori"
+  },
+  "audit_source_custom_description": {
+    "message": "源：运行时存储 custom_rules"
+  },
+  "audit_source_remote_description": {
+    "message": "源：运行时存储 remoteRulescache.data（本地缓存的最新获取的远程规则）"
+  },
+  "audit_meta_waiting": {
+    "message": "等待中..."
+  },
+  "audit_meta_error": {
+    "message": "错误"
+  },
+  "audit_meta_source_bundled": {
+    "message": "捆绑规则"
+  },
+  "audit_meta_source_final": {
+    "message": "最终规则"
+  },
+  "audit_meta_source_custom": {
+    "message": "自定义规则"
+  },
+  "audit_meta_source_remote": {
+    "message": "远程缓存"
+  },
+  "audit_meta_template": {
+    "message": "$1 | 提供者：$2 | 字符数：$3"
+  },
+  "audit_status_loading": {
+    "message": "正在加载审计源..."
+  },
+  "audit_status_loaded": {
+    "message": "所有审计源已加载。"
+  },
+  "audit_status_remote_unavailable": {
+    "message": "审计源已加载。最新的缓存远程规则尚不可用。"
+  },
+  "audit_status_partial_error": {
+    "message": "部分审计源加载失败。切换源以检查错误 JSON。"
+  },
+  "audit_status_refresh_failed": {
+    "message": "刷新审计源失败。"
+  },
+  "audit_error_bundled_fetch": {
+    "message": "获取捆绑规则失败，状态为 $1"
+  },
+  "audit_error_custom_missing": {
+    "message": "运行时未返回 custom_rules"
+  },
+  "audit_error_remote_cache_missing": {
+    "message": "运行时未返回 remoteRulescache"
+  },
+  "audit_error_unknown_bundled": {
+    "message": "未知的捆绑规则错误"
+  },
+  "audit_error_unknown_final": {
+    "message": "未知的最终规则错误"
+  },
+  "audit_error_unknown_custom": {
+    "message": "未知的自定义规则错误"
+  },
+  "audit_error_unknown_remote": {
+    "message": "未知的远程规则错误"
+  },
+  "audit_remote_unavailable": {
+    "message": "尚无缓存的远程规则可用"
+  },
+  "audit_remote_payload_unavailable": {
+    "message": "尚无缓存的远程规则负载可用"
+  },
+  "audit_faq_modal_title": {
+    "message": "审计常见问题解答"
+  },
+  "audit_faq_intro": {
+    "message": "这些说明描述了 Linkumori 在构建和应用规则时实际读取的提供者字段。"
+  },
+  "audit_faq_audit_provider_title": {
+    "message": "如何审计提供者？"
+  },
+  "audit_faq_audit_provider_body": {
+    "message": "<p>在查看器中打开一个源，在 <span class=\"faq-code\">providers</span> 中找到提供者，然后检查该提供者对象上的键。</p><p>使用 <span class=\"faq-code\">捆绑规则</span> 检查提供的规则，使用 <span class=\"faq-code\">最终规则</span> 检查运行时合并的结果，使用 <span class=\"faq-code\">自定义规则</span> 检查用户覆盖，使用 <span class=\"faq-code\">最新缓存的远程规则</span> 检查缓存的最近获取的远程负载。</p>"
+  },
+  "audit_faq_override_title": {
+    "message": "如何启用、禁用、导入、编辑或覆盖单个规则？"
+  },
+  "audit_faq_override_by_name_body": {
+    "message": "<p>使用自定义规则编辑器导入提供程序、编辑规则，以及停用单条规则或整个提供程序。</p><p>自定义提供程序会替换同名的内置或远程提供程序。使用相同 URL／域名模式的其他提供程序仍保持启用。重命名自定义提供程序会恢复来源中的原始提供程序，并在其旁边添加重命名后的提供程序。</p><p>检查自定义规则和最终规则，确认更改已生效。</p>"
+  },
+  "audit_faq_regex_pattern_title": {
+    "message": "什么是 regexPattern？"
+  },
+  "audit_faq_regex_pattern_body": {
+    "message": "<p><span class=\"faq-code\">regexPattern</span> 是用于决定提供者是否与 URL 匹配的正则表达式。</p><p>如果提供者具有 <span class=\"faq-code\">regexPattern</span>，Linkumori 会首先使用该正则表达式。在 Linkumori 中，它通过 <span class=\"faq-code\">setURLPattern()</span> 转换为真正的 RegExp。</p>"
+  },
+  "audit_faq_domain_patterns_title": {
+    "message": "什么是 domainPatterns？"
+  },
+  "audit_faq_domain_patterns_body": {
+    "message": "<p><span class=\"faq-code\">domainPatterns</span> 是当提供者不依赖 <span class=\"faq-code\">regexPattern</span> 时使用的基于域名的匹配器。</p><p>Linkumori 使用 <span class=\"faq-code\">setURLDomainPattern()</span> 存储这些模式，然后使用域名匹配逻辑（而不是正则表达式 URL 匹配）来检查它们。</p>"
+  },
+  "audit_faq_rules_title": {
+    "message": "rules[] 可以包含什么？"
+  },
+  "audit_faq_rules_body": {
+    "message": "<p><span class=\"faq-code\">rules[]</span> 接受简单的参数字符串，内联 <span class=\"faq-code\">$removeparam</span> 过滤器和规范对象。</p><p>使用 <span class=\"faq-code\">kind: \"raw\"</span> 用于整个 URL 正则表达式清理和 <span class=\"faq-code\">kind: \"redirection\"</span> 用于重定向提取。</p><p>使用 <span class=\"faq-code\">referral: true</span> 当参数取决于推荐营销设置时，基于字段规则。</p>"
+  },
+  "audit_faq_exceptions_title": {
+    "message": "什么是 exceptions 和 domainExceptions？"
+  },
+  "audit_faq_exceptions_body": {
+    "message": "<p><span class=\"faq-code\">exceptions</span> 是阻止提供者作用于匹配 URL 的正则表达式模式。</p><p><span class=\"faq-code\">domainExceptions</span> 使用基于域名的匹配（而非正则表达式 URL 匹配）执行相同的操作。</p><p>如果异常匹配，即使提供者的主模式首先匹配，也会被绕过。</p>"
+  },
+  "audit_faq_redirections_title": {
+    "message": "什么是 redirections 和 domainRedirections？"
+  },
+  "audit_faq_redirections_body": {
+    "message": "<p><span class=\"faq-code\">rules[]</span> 条目与 <span class=\"faq-code\">kind: \"redirection\"</span> 是基于正则表达式的解包器。它们通常捕获组 1 中的真实目标 URL，并且 Linkumori 重定向到该捕获的值。</p><p><span class=\"faq-code\">domainRedirections</span> 是域样式的重定向规则。在此代码库中，检查它们是否有类似形状的条目 <span class=\"faq-code\">pattern $redirect= target</span>.</p><p>如果正则表达式重定向首先匹配，则获胜。如果不是，Linkumori 接下来检查域 redirections。</p>"
+  },
+  "audit_faq_methods_resources_title": {
+    "message": "什么是 methods 和 resourceTypes？"
+  },
+  "audit_faq_methods_resources_body": {
+    "message": "<p><span class=\"faq-code\">methods</span> 将提供者限制为特定的 HTTP 方法，例如 <span class=\"faq-code\">GET</span> 或 <span class=\"faq-code\">POST</span>。如果没有列出方法，则允许所有方法。</p><p><span class=\"faq-code\">resourceTypes</span> 将提供者限制为 webRequest 资源类型，例如 <span class=\"faq-code\">main_frame</span>、<span class=\"faq-code\">sub_frame</span> 或 <span class=\"faq-code\">xmlhttprequest</span>。</p><p>如果没有列出资源类型，Linkumori 会回退到设置中的全局允许的请求类型。</p>"
+  },
+  "audit_faq_block_redirect_tab_title": {
+    "message": "什么是 block 和 redirectTab？"
+  },
+  "audit_faq_block_redirect_tab_body": {
+    "message": "<p><span class=\"faq-code\">block</span> 将提供者转变为屏蔽提供者。在 Linkumori 中，这意味着当域名屏蔽启用时，提供者可以取消匹配的请求。</p><p><span class=\"faq-code\">redirectTab</span> 使重定向更加积极。当在 <span class=\"faq-code\">main_frame</span> 请求上发现重定向时，Linkumori 可以直接更新浏览器选项卡，而不是返回正常的重定向响应。</p>"
+  },
+  "audit_faq_fields_title": {
+    "message": "Linkumori 在此处使用哪些提供者字段？"
+  },
+  "audit_faq_fields_body": {
+    "message": "<p>该分支中的提供程序构建路径读取这些创作密钥： <span class=\"faq-code\">syntax</span>, <span class=\"faq-code\">block</span>, <span class=\"faq-code\">redirectTab</span>, <span class=\"faq-code\">regexPattern</span>, <span class=\"faq-code\">hostHints</span>, <span class=\"faq-code\">domainPatterns</span>, <span class=\"faq-code\">rules</span>, <span class=\"faq-code\">rawRules</span>, <span class=\"faq-code\">referral</span>, <span class=\"faq-code\">exceptions</span>, <span class=\"faq-code\">domainExceptions</span>, <span class=\"faq-code\">redirections</span>, <span class=\"faq-code\">domainRedirections</span>, <span class=\"faq-code\">methods</span>， 和 <span class=\"faq-code\">resourceTypes</span>.</p><p>原始清理、推荐​​营销清理和正则表达式 redirections 可以使用内部保留的 Linkumori 字段或规范对象 <span class=\"faq-code\">rules[]</span>.</p><p>在审计行为时，最重要的检查地方是 <span class=\"faq-code\">Final Rules</span>，因为这显示了捆绑、远程和自定义源合并后的合并结果。</p>"
+  },
+  "popup_temporary_pause_title": {
+    "message": "临时暂停"
+  },
+  "popup_pause_15m": {
+    "message": "暂停 15 分钟"
+  },
+  "popup_pause_1h": {
+    "message": "暂停 1 小时"
+  },
+  "popup_pause_until_restart": {
+    "message": "直到重启"
+  },
+  "popup_pause_resume_now": {
+    "message": "立即恢复"
+  },
+  "popup_pause_status_until_restart": {
+    "message": "已暂停，直到浏览器重启"
+  },
+  "popup_pause_status_timed": {
+    "message": "已暂停（剩余 %s）"
+  },
+  "popup_pause_error_update": {
+    "message": "更新临时暂停状态失败。"
+  },
+  "popup_pause_error_resume": {
+    "message": "恢复清理失败。"
+  },
+  "popup_pause_less_than_minute": {
+    "message": "不到一分钟"
+  },
+  "popup_pause_unit_min_short": {
+    "message": "分"
+  },
+  "popup_pause_unit_hour_short": {
+    "message": "小时"
+  },
+  "settings_remote_health_title": {
+    "message": "远程规则运行状况"
+  },
+  "settings_remote_health_refresh": {
+    "message": "立即刷新"
+  },
+  "settings_remote_health_fetch_attempt_label": {
+    "message": "上次获取尝试："
+  },
+  "settings_remote_health_fetch_success_label": {
+    "message": "上次成功获取："
+  },
+  "settings_remote_health_hash_verification_label": {
+    "message": "上次哈希验证："
+  },
+  "settings_remote_health_failure_reason_label": {
+    "message": "上次失败原因："
+  },
+  "settings_remote_health_hash_status_label": {
+    "message": "当前哈希状态："
+  },
+  "settings_remote_health_na": {
+    "message": "不适用"
+  },
+  "label_none": {
+    "message": "无"
+  },
+  "settings_remote_health_rule_collisions_label": {
+    "message": "规则冲突："
+  },
+  "settings_remote_health_rule_collisions_summary_notices": {
+    "message": "$ERRORS$ 个错误，$WARNINGS$ 个警告，$NOTICES$ 条提示",
+    "placeholders": {
+      "errors": {
+        "content": "$1",
+        "example": "0"
+      },
+      "warnings": {
+        "content": "$2",
+        "example": "1"
+      },
+      "notices": {
+        "content": "$3",
+        "example": "2"
+      }
+    }
+  },
+  "settings_remote_health_capabilities_label": {
+    "message": "远程文件功能："
+  },
+  "settings_remote_health_capabilities_pending": {
+    "message": "接受前处于停用状态：$CAPABILITIES$",
+    "placeholders": {
+      "capabilities": {
+        "content": "$1",
+        "example": "redirect, block"
+      }
+    }
+  },
+  "settings_remote_health_capabilities_accept": {
+    "message": "接受 $CAPABILITIES$",
+    "placeholders": {
+      "capabilities": {
+        "content": "$1",
+        "example": "redirect, block"
+      }
+    }
+  },
+  "settings_remote_health_rule_patches_label": {
+    "message": "规则补丁："
+  },
+  "settings_remote_health_rule_patches_summary": {
+    "message": "$APPLIED$ 个已应用，$NOT_APPLIED$ 个未应用",
+    "placeholders": {
+      "applied": {
+        "content": "$1",
+        "example": "3"
+      },
+      "not_applied": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_title": {
+    "message": "规则默认值"
+  },
+  "custom_rules_editor_defaults_built_in": {
+    "message": "内置"
+  },
+  "custom_rules_editor_defaults_custom": {
+    "message": "自定义"
+  },
+  "custom_rules_editor_defaults_none": {
+    "message": "无 — 使用内置行为"
+  },
+  "custom_rules_editor_defaults_overload_note": {
+    "message": "过载模式会合并内置规则和远程规则；除非你在自定义规则编辑器中选择自己的默认值，否则每个来源的规则都保留该来源自己的默认值。"
+  },
+  "custom_rules_editor_defaults_save": {
+    "message": "保存默认值"
+  },
+  "custom_rules_editor_defaults_saved": {
+    "message": "默认值已保存"
+  },
+  "overload_mode_defaults_note": {
+    "message": "启用后，除非你在自定义规则编辑器中选择自己的默认值，否则每个规则来源都会保留其自己的默认值（内置规则使用内置默认值，每个远程文件的规则使用该文件的默认值）。"
+  },
+  "custom_rules_editor_defaults_remote": {
+    "message": "远程：$URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://example.com/rules.json"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_mode_label": {
+    "message": "应用哪些默认值"
+  },
+  "custom_rules_editor_defaults_mode_source": {
+    "message": "每个来源各自的默认值"
+  },
+  "custom_rules_editor_defaults_mode_final": {
+    "message": "内置和远程规则使用你的默认值"
+  },
+  "custom_rules_editor_defaults_mode_unified": {
+    "message": "所有规则使用你的默认值"
+  },
+  "custom_rules_editor_defaults_replaced": {
+    "message": "（已被你的默认值替代）"
+  },
+  "custom_rules_editor_defaults_user": {
+    "message": "你的默认值"
+  },
+  "custom_rules_editor_defaults_count_resource_types": {
+    "message": "$COUNT$ 种请求类型",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_count_exceptions": {
+    "message": "$COUNT$ 个 URL 例外",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_count_exceptions_one": {
+    "message": "1 个 URL 例外"
+  },
+  "custom_rules_editor_defaults_count_preprocessors": {
+    "message": "$COUNT$ 个预处理器",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_mode_source_note": {
+    "message": "每个来源的规则都使用该来源自己的默认值。"
+  },
+  "custom_rules_editor_defaults_mode_final_note": {
+    "message": "内置和远程规则使用你的默认值，而不是其文件中的默认值；自定义规则保留自己的默认值。"
+  },
+  "custom_rules_editor_defaults_mode_unified_note": {
+    "message": "内置规则、远程规则和自定义规则都使用你的默认值，而不是各自的默认值。"
+  },
+  "custom_rules_editor_defaults_manage": {
+    "message": "管理规则默认值"
+  },
+  "custom_rules_editor_defaults_intro": {
+    "message": "默认值会填补规则未自行设置的值。规则自身的值始终优先，并且不会更改提供商例外。"
+  },
+  "custom_rules_editor_defaults_editing": {
+    "message": "编辑默认值"
+  },
+  "custom_rules_editor_defaults_tab_user": {
+    "message": "你的默认值"
+  },
+  "custom_rules_editor_defaults_tab_custom": {
+    "message": "自定义规则的默认值"
+  },
+  "custom_rules_editor_defaults_set_label": {
+    "message": "要编辑的默认值"
+  },
+  "custom_rules_editor_defaults_set_built_in": {
+    "message": "内置规则"
+  },
+  "custom_rules_editor_defaults_edited_suffix": {
+    "message": "（已编辑）"
+  },
+  "custom_rules_editor_defaults_reset_to_file": {
+    "message": "重置为文件默认值"
+  },
+  "custom_rules_editor_defaults_merge_open": {
+    "message": "从来源合并…"
+  },
+  "custom_rules_editor_defaults_merge_title": {
+    "message": "合并规则默认值"
+  },
+  "custom_rules_editor_defaults_merge_target": {
+    "message": "结果会在列表中显示为“合并后的默认值”。将它复制到其中一组，然后点击“保存默认值”即可使用。"
+  },
+  "custom_rules_editor_defaults_merge_sources": {
+    "message": "要合并的来源"
+  },
+  "custom_rules_editor_defaults_merge_conflicts": {
+    "message": "冲突"
+  },
+  "custom_rules_editor_defaults_merge_result": {
+    "message": "合并后的默认值"
+  },
+  "custom_rules_editor_defaults_merge_apply": {
+    "message": "使用合并后的默认值"
+  },
+  "custom_rules_editor_defaults_set_merged": {
+    "message": "合并后的默认值"
+  },
+  "custom_rules_editor_defaults_merged_unused": {
+    "message": "只有将其复制到其他某一组并保存后，才会使用。"
+  },
+  "custom_rules_editor_defaults_copy_to": {
+    "message": "复制到"
+  },
+  "custom_rules_editor_defaults_copy_button": {
+    "message": "复制"
+  },
+  "custom_rules_editor_defaults_merge_need_two": {
+    "message": "至少选择两个来源。"
+  },
+  "custom_rules_editor_defaults_merge_no_conflicts": {
+    "message": "没有冲突：所选来源的每个值都相同。"
+  },
+  "custom_rules_editor_defaults_merge_exceptions_added": {
+    "message": "会累加每个来源中的例外：共 $COUNT$ 个。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "50"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_merge_combined": {
+    "message": "合并自所有来源"
+  },
+  "custom_rules_editor_defaults_merge_from": {
+    "message": "来源：$SOURCES$",
+    "placeholders": {
+      "sources": {
+        "content": "$1",
+        "example": "Built-in rules, Custom rules' defaults"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_merge_unset": {
+    "message": "未设置（内置行为）"
+  },
+  "custom_rules_editor_defaults_merge_all_types": {
+    "message": "未设置：所有请求类型"
+  },
+  "custom_rules_editor_defaults_unused_source": {
+    "message": "当前未使用：你的默认值会替代内置规则和远程规则各自的默认值。"
+  },
+  "custom_rules_editor_defaults_edited_source": {
+    "message": "由你编辑：这些值会替代文件自身的默认值。文件本身不会更改。"
+  },
+  "custom_rules_editor_defaults_edited_marker": {
+    "message": "（由你编辑）"
+  },
+  "custom_rules_editor_defaults_unused_user": {
+    "message": "当前未使用：上方选择的是“每个来源各自的默认值”。"
+  },
+  "custom_rules_editor_defaults_unused_custom": {
+    "message": "当前未使用：你的默认值也会替代自定义规则的默认值。"
+  },
+  "custom_rules_editor_defaults_field_inactive": {
+    "message": "规则默认处于关闭状态（active: false）"
+  },
+  "custom_rules_editor_defaults_field_description": {
+    "message": "说明"
+  },
+  "custom_rules_editor_defaults_field_resource_types": {
+    "message": "请求类型"
+  },
+  "custom_rules_editor_defaults_types_all": {
+    "message": "所有类型"
+  },
+  "custom_rules_editor_defaults_types_some": {
+    "message": "仅限这些类型"
+  },
+  "custom_rules_editor_defaults_types_none": {
+    "message": "至少选择一种请求类型，或选择“所有类型”。"
+  },
+  "custom_rules_editor_defaults_types_help": {
+    "message": "除非规则或默认值指定了请求类型，否则规则会清理所有请求类型。提供商也可以使用 resourceTypes 限制类型。"
+  },
+  "custom_rules_editor_defaults_field_exceptions": {
+    "message": "例外"
+  },
+  "custom_rules_editor_defaults_field_exceptions_help": {
+    "message": "每行一个 URL 正则表达式。匹配的 URL 会跳过规则。"
+  },
+  "custom_rules_editor_defaults_field_preprocessors": {
+    "message": "预处理器"
+  },
+  "custom_rules_editor_defaults_field_preprocessors_help": {
+    "message": "输入：“all”或捕获组编号，例如 1、2。"
+  },
+  "custom_rules_editor_defaults_add_preprocessor": {
+    "message": "+ 添加预处理器"
+  },
+  "custom_rules_editor_defaults_preprocessor_type": {
+    "message": "预处理器类型"
+  },
+  "custom_rules_editor_defaults_preprocessor_inputs": {
+    "message": "预处理器输入"
+  },
+  "custom_rules_editor_defaults_remove": {
+    "message": "移除"
+  },
+  "custom_rules_editor_defaults_inputs_invalid": {
+    "message": "预处理器输入“$INPUTS$”必须为“all”或数字，例如 1、2。",
+    "placeholders": {
+      "inputs": {
+        "content": "$1",
+        "example": "1, x"
+      }
+    }
+  },
+  "custom_rules_editor_defaults_field_history_off": {
+    "message": "不清理页面内的地址变化 (cleanHistory: false)"
+  },
+  "custom_rules_editor_defaults_preview": {
+    "message": "显示为 JSON"
+  },
+  "settings_remote_health_unknown": {
+    "message": "未知"
+  },
+  "settings_remote_health_refreshing": {
+    "message": "正在刷新..."
+  },
+  "settings_remote_health_refresh_success": {
+    "message": "远程规则刷新完成。"
+  },
+  "settings_remote_health_refresh_failed": {
+    "message": "远程规则刷新失败。"
+  },
+  "custom_rules_editor_rule_test_lab_button": {
+    "message": "规则测试实验室"
+  },
+  "custom_rules_editor_rule_test_lab_title": {
+    "message": "规则测试实验室"
+  },
+  "custom_rules_editor_rule_test_lab_description": {
+    "message": "粘贴 URL 以查看清理前后的效果以及第一个匹配的提供者/规则。"
+  },
+  "custom_rules_editor_rule_test_lab_input_placeholder": {
+    "message": "https://example.com/?utm_source=newsletter"
+  },
+  "custom_rules_editor_rule_test_lab_run": {
+    "message": "运行测试"
+  },
+  "custom_rules_editor_rule_test_lab_testing": {
+    "message": "测试中..."
+  },
+  "custom_rules_editor_rule_test_lab_enter_url": {
+    "message": "请先输入 URL。"
+  },
+  "custom_rules_editor_rule_test_lab_failed": {
+    "message": "规则测试失败。"
+  },
+  "custom_rules_editor_rule_test_lab_success_changed": {
+    "message": "匹配并成功清理。"
+  },
+  "custom_rules_editor_rule_test_lab_success_unchanged": {
+    "message": "未对此 URL 应用任何更改。"
+  },
+  "rule_test_error_url_required": {
+    "message": "需要 URL"
+  },
+  "rule_test_error_invalid_url": {
+    "message": "无效的 URL 格式"
+  },
+  "rule_test_error_failed": {
+    "message": "规则测试失败"
+  },
+  "theme_toggle_label": {
+    "message": "切换主题"
+  },
+  "popup_dynamic_whitelist_detecting": {
+    "message": "正在检测域名..."
+  },
+  "popup_dynamic_whitelist_unavailable_title": {
+    "message": "无法检测此页面的域名"
+  },
+  "popup_dynamic_whitelist_unavailable_aria": {
+    "message": "白名单按钮已禁用，因为此页面没有支持的域名"
+  },
+  "popup_pause_15m_title": {
+    "message": "临时暂停清理 15 分钟"
+  },
+  "popup_pause_1h_title": {
+    "message": "临时暂停清理 1 小时"
+  },
+  "popup_pause_until_restart_title": {
+    "message": "暂停清理直到浏览器重启"
+  },
+  "popup_pause_resume_now_title": {
+    "message": "立即恢复 URL 清理"
+  },
+  "popup_temporary_pause_title_title": {
+    "message": "临时暂停 URL 清理"
+  },
+  "popup_html_statistics_elements_title": {
+    "message": "当前页面上处理的元素总数"
+  },
+  "popup_consent_description_title": {
+    "message": "接受前请阅读此内容"
+  },
+  "popup_consent_checkbox_title": {
+    "message": "确认您已阅读并接受"
+  },
+  "popup_consent_accept_button_title": {
+    "message": "接受同意并解锁弹出窗口"
+  },
+  "license_third_party_title_title": {
+    "message": "第三方组件信息"
+  },
+  "popup_html_firefox_signature_title_title": {
+    "message": "Firefox 附加组件签名摘要"
+  },
+  "invalid_date_label": {
+    "message": "无效的日期"
+  },
+  "log_i18n_load_failed": {
+    "message": "加载国际化失败。某些功能可能无法正常工作。"
+  },
+  "custom_rules_editor_rule_test_lab_close_aria": {
+    "message": "关闭规则测试实验室"
+  },
+  "custom_rules_editor_rule_test_lab_field_input": {
+    "message": "输入 URL"
+  },
+  "custom_rules_editor_rule_test_lab_field_output": {
+    "message": "输出 URL"
+  },
+  "custom_rules_editor_rule_test_lab_field_changed": {
+    "message": "已更改"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_provider": {
+    "message": "匹配的提供者"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_rule": {
+    "message": "匹配的规则"
+  },
+  "custom_rules_editor_rule_test_lab_field_pattern_type": {
+    "message": "模式类型"
+  },
+  "custom_rules_editor_rule_test_lab_field_pattern_value": {
+    "message": "模式值"
+  },
+  "custom_rules_editor_rule_test_lab_field_action": {
+    "message": "操作"
+  },
+  "custom_rules_editor_rule_test_lab_param_placeholder": {
+    "message": "要测试的可选参数（例如 utm_source 或 ref=abc）"
+  },
+  "custom_rules_editor_rule_test_lab_field_tested_param": {
+    "message": "测试的参数"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_exception": {
+    "message": "匹配的例外"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_domain_exception": {
+    "message": "匹配的域名例外"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_redirection": {
+    "message": "匹配的重定向"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_domain_redirection": {
+    "message": "匹配的域名重定向"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_rule_regex": {
+    "message": "匹配的规则正则表达式"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_raw_rule": {
+    "message": "匹配的原始规则"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_referral": {
+    "message": "匹配的引荐规则"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_remove_param_rule": {
+    "message": "匹配的 $removeparam 规则"
+  },
+  "custom_rules_editor_rule_test_lab_field_matched_remove_param_exception": {
+    "message": "匹配的 @@$removeparam 例外"
+  },
+  "custom_rules_editor_rule_test_lab_field_block": {
+    "message": "拦截"
+  },
+  "custom_rules_editor_rule_test_lab_value_none": {
+    "message": "无"
+  },
+  "custom_rules_editor_rule_test_lab_value_true": {
+    "message": "是"
+  },
+  "custom_rules_editor_rule_test_lab_value_false": {
+    "message": "否"
+  },
+  "cln_json_rules_section": {
+    "message": "Linkumori CLN Format 1.0 JSON 规则："
+  },
+  "cln_json_rules_metadata_section": {
+    "message": "Linkumori CLN Format 1.0 JSON 规则信息："
+  },
+  "cln_status_group": {
+    "message": "Linkumori CLN Format 1.0"
+  },
+  "logger_btn_clear": {
+    "message": "🗑 清除"
+  },
+  "logger_btn_autoscroll": {
+    "message": "↕ 自动滚动"
+  },
+  "logger_filter_placeholder": {
+    "message": "过滤条目..."
+  },
+  "logger_tab_filter_label": {
+    "message": "选项卡"
+  },
+  "logger_tab_all": {
+    "message": "所有选项卡"
+  },
+  "logger_col_time": {
+    "message": "时间"
+  },
+  "logger_col_action": {
+    "message": "行动"
+  },
+  "label_rule": {
+    "message": "规则"
+  },
+  "label_type": {
+    "message": "类型"
+  },
+  "logger_col_url": {
+    "message": "URL"
+  },
+  "logger_status_entries": {
+    "message": "条目"
+  },
+  "logger_empty_state": {
+    "message": "还没有日志条目。浏览将填充此列表。"
+  },
+  "logger_logging_disabled_banner": {
+    "message": "日志记录已禁用 - 在“设置”中启用它以捕获新条目。"
+  },
+  "logger_detail_title": {
+    "message": "参赛详情"
+  },
+  "logger_detail_before": {
+    "message": "前"
+  },
+  "logger_detail_after": {
+    "message": "后"
+  },
+  "label_provider": {
+    "message": "提供者"
+  },
+  "label_method": {
+    "message": "方法"
+  },
+  "logger_detail_time": {
+    "message": "时间戳"
+  },
+  "cname_uncloak_enabled": {
+    "message": "解锁 CNAME 跟踪器"
+  },
+  "cname_uncloak_enabled_description": {
+    "message": "使用 Firefox 的本地 DNS API 来显示 True Domain"
+  },
+  "cname_ignore_root_document_enabled": {
+    "message": "忽略根文档主机以进行 CNAME 解密"
+  },
+  "cname_ignore_root_document_enabled_description": {
+    "message": "当请求主机名与当前文档主机名匹配时，跳过 CNAME DNS 检查。"
+  },
+  "cname_replay_full_url_enabled": {
+    "message": "在 CNAME 取消隐藏期间重播完整 URL"
+  },
+  "cname_replay_full_url_enabled_description": {
+    "message": "重播针对 CNAME 主机名的过滤时，包括原始路径、查询和片段。"
+  },
+  "custom_rules_editor_host_hints": {
+    "message": "主机提示"
+  },
+  "custom_rules_editor_host_hints_help": {
+    "message": "用于提示该提供程序针对哪个域的域模式。这用于优化提供商查找。格式： ||example.com^"
+  },
+  "custom_rules_editor_host_hints_placeholder": {
+    "message": "||example.com^"
+  },
+  "faq_host_hints": {
+    "message": "什么是索引模式？"
+  },
+  "faq_host_hints_explanation": {
+    "message": "hostHints 是提供程序查找提示，而不是匹配条件。 Linkumori 从hostHints 中提取主机名令牌，以将regexPattern 提供程序放入providersByToken 候选存储桶中。仅当provider.matchRequestURL()传递真实的regexPattern并且异常不匹配时，提供者仍然匹配。"
+  },
+  "settings_import_regression_detected": {
+    "message": "检测到回归套件。您想运行回归测试吗？"
+  },
+  "settings_import_regression_run_confirm": {
+    "message": "运行回归测试"
+  },
+  "regression_page_title": {
+    "message": "林科森回归"
+  },
+  "regression_heading": {
+    "message": "回归测试"
+  },
+  "regression_run_again": {
+    "message": "再次运行"
+  },
+  "regression_export_results": {
+    "message": "导出结果"
+  },
+  "regression_loading_suite": {
+    "message": "正在加载套件..."
+  },
+  "regression_no_suite": {
+    "message": "未找到导入的回归套件。"
+  },
+  "regression_summary": {
+    "message": "执行 $2 的 $1。通过：$3。失败：$4。按偏好跳过：$5。"
+  },
+  "regression_preference_mismatch": {
+    "message": "$1：预期 $2，实际 $3"
+  },
+  "regression_expected_label": {
+    "message": "预期的"
+  },
+  "regression_actual_label": {
+    "message": "实际的"
+  },
+  "regression_running": {
+    "message": "跑步"
+  },
+  "regression_finished": {
+    "message": "完成的。"
+  },
+  "regression_run_failed": {
+    "message": "运行失败"
+  },
+  "custom_rules_editor_add_field_rule": {
+    "message": "添加字段规则"
+  },
+  "custom_rules_editor_add_raw_rule": {
+    "message": "添加原始规则"
+  },
+  "custom_rules_editor_add_redirect_rule": {
+    "message": "添加重定向规则"
+  },
+  "custom_rules_editor_v3_provider_fields": {
+    "message": "提供商字段"
+  },
+  "custom_rules_editor_v3_rule_templates": {
+    "message": "规则模板"
+  },
+  "popup_report_issue_button_title": {
+    "message": "报告问题"
+  },
+  "report_issue_title": {
+    "message": "报告问题"
+  },
+  "report_issue_header": {
+    "message": "报告问题或提出改进建议"
+  },
+  "report_issue_description": {
+    "message": "发现 URL 清理问题或有建议？提交报告帮助我们改进 Linkumori。"
+  },
+  "find_existing_button": {
+    "message": "查找现有问题"
+  },
+  "before_reporting": {
+    "message": "报告之前，请检查您的问题是否已被报告："
+  },
+  "issue_type_label": {
+    "message": "问题类型："
+  },
+  "issue_type_select": {
+    "message": "选择问题类型..."
+  },
+  "issue_type_tracking_not_removed": {
+    "message": "跟踪参数未删除"
+  },
+  "issue_type_url_broken": {
+    "message": "清理后网址损坏"
+  },
+  "issue_type_false_positive": {
+    "message": "误报（不必要的清洁）"
+  },
+  "issue_type_performance": {
+    "message": "性能问题"
+  },
+  "issue_type_ui": {
+    "message": "用户界面/显示问题"
+  },
+  "issue_type_feature_request": {
+    "message": "功能请求"
+  },
+  "issue_type_rule_suggestion": {
+    "message": "规则建议"
+  },
+  "url_label": {
+    "message": "出现问题的网址："
+  },
+  "custom_url_placeholder": {
+    "message": "https://example.com"
+  },
+  "enter_custom_url": {
+    "message": "输入自定义网址"
+  },
+  "nsfw_label": {
+    "message": "页面包含成人内容 (NSFW)"
+  },
+  "additional_info_label": {
+    "message": "附加信息："
+  },
+  "additional_info_placeholder": {
+    "message": "请提供有关该问题的任何其他详细信息或评论..."
+  },
+  "consent_message": {
+    "message": "我了解，单击“在 GitHub 上报告”将构建一个 GitHub URL，其中包含我输入的信息和我在下面选择的配置部分，然后将我重定向到该 URL。此扩展不直接传输任何数据。该扩展程序会在打开之前向我显示完整的 URL，我可以准确查看将包含哪些信息。一旦重定向到 GitHub，我将完全控制提交预先填写的问题表单或取消而不提交任何内容。我了解访问 GitHub 会使我受到 $privacy_link$ 的约束。创建问题需要 GitHub 帐户，一旦您选择继续并重定向到 GitHub，您的活动将受到 $privacy_statement$ 和 $terms_service$ 的约束。使用预先填写的信息重定向后，您保留完全控制权，并可以选择是否在我们的存储库 $repo_link$ 上提交或取消问题创建。即使您取消问题创建，由于您与其平台的交互，GitHub 仍可能根据其隐私政策收集数据。如果您继续提交问题，您提交的信息（包括任何其他评论）将可供公开访问。这是因为存储库是公共的，使用 GitHub 或相关服务的任何人都可以看到任何报告的问题。",
+    "placeholders": {
+      "privacy_link": {
+        "content": "<a href='https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement' target='_blank' rel='noopener noreferrer'>GitHub's Privacy Statement</a>"
+      },
+      "privacy_statement": {
+        "content": "<a href='https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement' target='_blank' rel='noopener noreferrer'>GitHub's privacy statement</a>"
+      },
+      "terms_service": {
+        "content": "<a href='https://docs.github.com/en/site-policy/github-terms/github-terms-of-service' target='_blank' rel='noopener noreferrer'>terms of service</a>"
+      },
+      "repo_link": {
+        "content": "<a href='https://github.com/Linkumori/linkumori-firefox' target='_blank' rel='noopener noreferrer'>https://github.com/Linkumori/linkumori-firefox</a>"
+      }
+    }
+  },
+  "report_on_git_hub": {
+    "message": "在 GitHub 上报告"
+  },
+  "config_information": {
+    "message": "配置信息"
+  },
+  "report_share_extension_info": {
+    "message": "扩展程序和浏览器详细信息"
+  },
+  "report_share_settings_info": {
+    "message": "保护设置"
+  },
+  "report_share_whitelist_info": {
+    "message": "白名单域"
+  },
+  "report_share_custom_rules_info": {
+    "message": "自定义规则"
+  },
+  "report_share_disabled_rules_info": {
+    "message": "禁用的规则和提供程序"
+  },
+  "report_no_config_shared": {
+    "message": "未选择配置信息。"
+  },
+  "find_existing_consent_message": {
+    "message": "据我了解，单击“查找现有问题”将使用我输入的域名和问题详细信息构建 GitHub 搜索 URL，然后将我重定向到该 URL。此扩展不直接传输任何数据。该扩展程序将在打开之前向我显示完整的搜索 URL，以便我可以查看将使用哪些搜索词。一旦重定向到 GitHub，我将受到 $link$ 和 $terms_service$ 的约束。",
+    "placeholders": {
+      "link": {
+        "content": "<a href='https://docs.github.com/site-policy/privacy-policies/github-privacy-statement#github-search' target='_blank' rel='noopener noreferrer'>GitHub's Search Privacy Policy</a>"
+      },
+      "terms_service": {
+        "content": "<a href='https://docs.github.com/en/site-policy/github-terms/github-terms-of-service' target='_blank' rel='noopener noreferrer'>terms of service</a>"
+      }
+    }
+  },
+  "url_preview_title": {
+    "message": "网址预览"
+  },
+  "url_preview_warning": {
+    "message": "请检查将打开的 URL。此 URL 包含您输入的信息并将您重定向到 GitHub。"
+  },
+  "url_preview_privacy_notice_title": {
+    "message": "隐私政策通知"
+  },
+  "url_preview_privacy_notice_local_only": {
+    "message": "Linkumori 在您的浏览器本地创建此 URL。创建此 URL 时，Linkumori 不会直接将数据从您或您的浏览器传输到 GitHub 或任何其他服务器。"
+  },
+  "url_preview_privacy_notice_browser_navigation": {
+    "message": "如果您选择“打开 GitHub”，则表示您选择让浏览器打开显示的 URL。该浏览器导航可能会将 URL 及其查询参数发送到 GitHub。"
+  },
+  "url_preview_privacy_notice_issue_contents": {
+    "message": "对于问题创建，URL 可以包括问题类型、选定的问题 URL、清理的 URL、NSFW 标记、注释和选定的配置部分。"
+  },
+  "url_preview_privacy_notice_search_contents": {
+    "message": "对于问题搜索，URL 可能包括选定的主机名、域、问题类型和 NSFW 搜索词（如果选择）。"
+  },
+  "url_preview_privacy_notice_no_endorsement": {
+    "message": "Linkumori 不认可 GitHub。 Linkumori 不知道、验证或保证 GitHub 是否遵守您当地的隐私、数据保护或其他适用法律。"
+  },
+  "url_preview_privacy_notice_review": {
+    "message": "在继续之前查看完整的 URL。如果您不希望浏览器打开 GitHub，请取消。"
+  },
+  "url_preview_encoded_url": {
+    "message": "要打开的URL（技术格式）："
+  },
+  "url_preview_show_decoded": {
+    "message": "显示可读格式（解码后的 URL）"
+  },
+  "url_preview_copy": {
+    "message": "复制网址"
+  },
+  "url_preview_copied": {
+    "message": "复制了！"
+  },
+  "url_preview_proceed_button": {
+    "message": "打开 GitHub"
+  },
+  "url_preview_security_notice": {
+    "message": "此 URL 会将您重定向到 GitHub。一旦重定向，您的数据将受到 $link$ 的约束。",
+    "placeholders": {
+      "link": {
+        "content": "<a href='https://docs.github.com/site-policy/privacy-policies/github-privacy-statement#github-search' target='_blank' rel='noopener noreferrer'>GitHub's Search Privacy Policy</a>"
+      }
+    }
+  },
+  "consent_required": {
+    "message": "请选中同意复选框以继续。"
+  },
+  "find_existing_consent_required": {
+    "message": "请勾选同意框，确认您了解您的数据将如何使用。"
+  },
+  "issue_type_required": {
+    "message": "请选择问题类型。"
+  },
+  "url_required": {
+    "message": "请提供一个网址。"
+  },
+  "url_invalid": {
+    "message": "请输入有效的网址。"
+  },
+  "error_creating_issue": {
+    "message": "创建 GitHub 问题时出错："
+  },
+  "error_finding_issues": {
+    "message": "发现现有问题时出错："
+  },
+  "report_browser_api_unavailable": {
+    "message": "浏览器 API 不可用。该页面必须作为浏览器扩展加载。"
+  },
+  "report_config_error": {
+    "message": "检索配置数据时出错："
+  },
+  "provider_import_disable": {
+    "message": "禁用"
+  },
+  "provider_import_provider_rule_ids": {
+    "message": "提供商规则 ID"
+  },
+  "provider_import_rule_id_controls": {
+    "message": "提供商规则 ID 控制"
+  },
+  "provider_import_rule_id_controls_help": {
+    "message": "禁用规范提供程序规则 ID，而不删除它们。存储的 id 使用 provider::rule 身份。"
+  },
+  "provider_import_rule_activation": {
+    "message": "规则激活"
+  },
+  "provider_import_no_rule_ids": {
+    "message": "在此提供程序中尚未找到规范规则 ID。"
+  },
+  "provider_import_rule_ids_require_valid_json": {
+    "message": "一旦提供者 JSON 有效，规则 ID 控制就可用。"
+  },
+  "guide_toc_label": {
+    "message": "目录"
+  },
+  "guide_file_title": {
+    "message": "1. 规则文件"
+  },
+  "guide_file_p1": {
+    "message": "规则文件是一个 JSON 对象。其 <code>providers</code> 对象将您自定义的名称映射到一个提供者："
+  },
+  "guide_file_p2": {
+    "message": "提供者定义它处理哪些 URL 以及如何处理。这个提供者会删除 <code>example.com</code> 及其子域名下每个 URL 中的 <code>utm_source</code> 和 <code>utm_medium</code>："
+  },
+  "guide_fields_title": {
+    "message": "2. 提供者字段"
+  },
+  "guide_th_field": {
+    "message": "字段"
+  },
+  "guide_th_meaning": {
+    "message": "功能描述"
+  },
+  "guide_field_rules": {
+    "message": "要移除的参数（第 4 章和第 5 章）。"
+  },
+  "guide_field_rawrules": {
+    "message": "在完整 URL 上运行的正则表达式；每个匹配项都将被删除（第 6 章）。"
+  },
+  "guide_field_block": {
+    "message": "<code>true</code> 会在检查任何规则之前屏蔽提供者匹配的所有请求，前提是已开启<em>屏蔽规则标记为跟踪的域名</em>。"
+  },
+  "guide_match_title": {
+    "message": "3. 提供者处理哪些 URL"
+  },
+  "label_pattern": {
+    "message": "模式"
+  },
+  "guide_th_matches": {
+    "message": "匹配"
+  },
+  "guide_pat_domain": {
+    "message": "<code>example.com</code> 及其所有子域名"
+  },
+  "guide_pat_anysuffix": {
+    "message": "任何公共后缀上的 <code>example</code> (<code>example.de</code>, <code>example.co.uk</code>, …)"
+  },
+  "guide_pat_path": {
+    "message": "当路径以 <code>/path</code> 开始时，匹配该主机及其子域名"
+  },
+  "guide_pat_star": {
+    "message": "与 <code>||example.com^</code> 相同"
+  },
+  "guide_pat_start": {
+    "message": "恰好以此文本开头的 URL"
+  },
+  "guide_pat_end": {
+    "message": "恰好以此文本结尾的 URL"
+  },
+  "guide_pat_all": {
+    "message": "所有 URL"
+  },
+  "guide_match_p4": {
+    "message": "若要改为使用正则表达式匹配，请使用 <code>regexPattern</code>，并添加 <code>hostHints</code> 以使提供者仅在这些主机上被检查："
+  },
+  "guide_match_p5": {
+    "message": "一个提供者拥有 <code>domainPatterns</code> 或 <code>regexPattern</code>，绝不会同时拥有。如果您需要两种匹配方式，请创建两个提供者。"
+  },
+  "guide_rules_title": {
+    "message": "4. 移除参数"
+  },
+  "guide_rules_p1": {
+    "message": "<code>rules</code> 中的每个条目都会从查询 (<code>?a=1</code>) 和片段 (<code>#a=1</code>) 中移除参数。条目可以是以下之一："
+  },
+  "guide_th_entry": {
+    "message": "条目"
+  },
+  "guide_th_example": {
+    "message": "示例"
+  },
+  "guide_th_removes": {
+    "message": "移除"
+  },
+  "guide_rules_name": {
+    "message": "参数名称"
+  },
+  "guide_rules_regex": {
+    "message": "名称正则表达式"
+  },
+  "guide_rules_filter": {
+    "message": "一个 <code>$removeparam</code> 过滤器"
+  },
+  "guide_rules_filter_removes": {
+    "message": "参见第 5 章"
+  },
+  "guide_rules_part_title": {
+    "message": "提供者部分规则"
+  },
+  "guide_rules_p3": {
+    "message": "纯名称适用于提供者匹配的每个 URL。若要仅在其中一部分 URL 上移除参数，请在 <code>$removeparam</code> 过滤器前放置一个模式："
+  },
+  "guide_rp_title": {
+    "message": "5. $removeparam 过滤器"
+  },
+  "guide_rp_p1": {
+    "message": "一个 <code>$removeparam</code> 过滤器具有这种形式；括号中的部分是可选的："
+  },
+  "guide_rp_value_title": {
+    "message": "值"
+  },
+  "guide_rp_p2": {
+    "message": "值的第一个字符决定了它的含义："
+  },
+  "label_filter": {
+    "message": "过滤器"
+  },
+  "guide_rp_v_all": {
+    "message": "每个参数"
+  },
+  "guide_rp_v_name": {
+    "message": "正是该参数；除非添加 <code>match-case</code>，否则忽略大小写"
+  },
+  "guide_rp_o_types": {
+    "message": "仅适用于这些请求类型；<code>~type</code> 将排除其中一个"
+  },
+  "guide_rp_keep_title": {
+    "message": "使用 @@ 保留参数"
+  },
+  "guide_rp_p5": {
+    "message": "以 <code>@@</code> 开头的过滤器会保留参数而不是将其删除。在此示例中，<code>ref</code> 在除 GitHub 以外的所有地方都被删除："
+  },
+  "guide_raw_title": {
+    "message": "6. 原始规则"
+  },
+  "guide_raw_p1": {
+    "message": "原始规则是对完整 URL 运行的正则表达式；每个匹配项都会被删除。请将其用于非 <code>name=value</code> 参数的文本，例如 Amazon 的 <code>/ref=…</code> 路径段："
+  },
+  "guide_raw_scope_title": {
+    "message": "仅在某些 URL 上"
+  },
+  "guide_raw_stop_title": {
+    "message": "在某些 URL 上停止原始规则"
+  },
+  "guide_exc_title": {
+    "message": "7. 例外"
+  },
+  "guide_redir_title": {
+    "message": "8. 重定向"
+  },
+  "guide_redir_p1": {
+    "message": "重定向规则通过直接跳转到真实目的地来跳过跟踪页面。它们仅在 <em>启用第三方重定向绕过</em> 开启时运行。"
+  },
+  "guide_redir_regex_title": {
+    "message": "重定向到 URL 的一部分"
+  },
+  "guide_redir_p2": {
+    "message": "<code>redirections</code> 中的条目是一个具有且仅有一个捕获组 <code>( … )</code> 的正则表达式。请求将发送到该组捕获的内容（经过 URL 解码）。将任何其他组写为 <code>(?: … )</code>："
+  },
+  "guide_redir_fixed_title": {
+    "message": "重定向到固定地址"
+  },
+  "guide_redir_p3": {
+    "message": "以 <code>|</code> 开头的条目将所有匹配的 URL 发送到一个地址："
+  },
+  "guide_redir_field_title": {
+    "message": "重定向到参数值"
+  },
+  "guide_redir_p4": {
+    "message": "<code>paramRedirects</code> 指定包含目的地的参数名称，因此不需要正则表达式。它接受与 <code>rules</code> 相同的条目："
+  },
+  "guide_obj_title": {
+    "message": "9. 规则对象"
+  },
+  "guide_th_key": {
+    "message": "键"
+  },
+  "guide_obj_rewrite_title": {
+    "message": "重写而非删除"
+  },
+  "guide_obj_p2": {
+    "message": "通过 <code>replacePattern</code>，<code>rules</code> 中的规则会保留参数并替换其值，即 <code>§1§</code>。在 <code>rawRules</code> 和 <code>redirections</code> 中，<code>§1§</code>, <code>§2§</code>, … 是捕获组："
+  },
+  "guide_obj_pre_title": {
+    "message": "预处理器"
+  },
+  "guide_ref_title": {
+    "message": "10. 推荐营销"
+  },
+  "guide_req_title": {
+    "message": "11. 方法和请求类型"
+  },
+  "guide_req_p1": {
+    "message": "这些项用于缩小提供者或规则运行的范围："
+  },
+  "guide_req_methods": {
+    "message": "提供者处理的 HTTP 方法"
+  },
+  "guide_req_resourcetypes": {
+    "message": "提供者处理的请求类型"
+  },
+  "guide_req_options": {
+    "message": "单个 <code>$removeparam</code> 过滤器或原始规则也是如此"
+  },
+  "guide_order_p1": {
+    "message": "对于每个匹配该 URL 且允许该请求的提供者："
+  },
+  "guide_order_1": {
+    "message": "<code>exceptions</code>：如果其中一个匹配，则跳过该提供者。"
+  },
+  "guide_order_3": {
+    "message": "<code>block</code>：请求被拦截。"
+  },
+  "guide_order_4": {
+    "message": "<code>rawRules</code> 在完整 URL 上运行。"
+  },
+  "guide_ex1_title": {
+    "message": "清理单个商店"
+  },
+  "guide_ex1_p": {
+    "message": "移除单个商店的追踪参数和联盟 ID，并保持其结账页面不变："
+  },
+  "guide_ex2_title": {
+    "message": "在所有地方移除 UTM 参数"
+  },
+  "guide_ex2_p": {
+    "message": "模式 <code>*</code> 匹配所有 URL："
+  },
+  "guide_ex3_title": {
+    "message": "跳过点击追踪器"
+  },
+  "guide_ex3_p": {
+    "message": "将通过点击追踪器的链接直接发送到其目的地，目的地位于 <code>url</code> 参数中："
+  },
+  "guide_ex4_title": {
+    "message": "在某个页面保留参数"
+  },
+  "guide_ex4_p": {
+    "message": "在网站所有地方移除 <code>ref</code>，但登录页面除外，因为登录页面需要它："
+  },
+  "guide_check_1": {
+    "message": "一个提供者拥有 <code>domainPatterns</code> 和 <code>regexPattern</code>"
+  },
+  "guide_check_2": {
+    "message": "仅包含单个 <code>|</code> 且没有 scheme 的模式，例如 <code>|example.com^</code>"
+  },
+  "guide_check_3": {
+    "message": "没有恰好包含一个捕获组的正则表达式重定向"
+  },
+  "guide_check_6": {
+    "message": "一个没有停止任何原始规则的 <code>@@…$rawrule=</code> 条目"
+  },
+  "provider_import_disable_by_pattern": {
+    "message": "按URL/域模式"
+  },
+  "provider_import_disable_by_provider": {
+    "message": "按提供商"
+  },
+  "provider_import_no_provider_rule_activations": {
+    "message": "该提供商没有有效的规则激活。"
+  },
+  "provider_import_provider_rule_nav": {
+    "message": "提供商规则导航"
+  },
+  "popup_html_guide_link": {
+    "message": "提供者JSON指南"
+  },
+  "popup_html_guide_link_title": {
+    "message": "打开 Linkumori 规则指南"
+  },
+  "faq_rules_guide_syntax": {
+    "message": "我应该使用哪种规则语法？"
+  },
+  "faq_rules_guide_syntax_answer": {
+    "message": "Use the unified Linkumori provider JSON guide. Linkumori consumes provider rules, canonical rule objects, and provider-local $removeparam filters through the same rule path."
+  },
+  "faq_rules_guide_syntax_note": {
+    "message": "$removeparam filter-list lines belong inside provider rules[] or imported provider data. They are handled by the unified src/background/linkumori_engine.js provider path."
+  },
+  "faq_rules_guide_open_page": {
+    "message": "打开规则指南"
+  },
+  "provider_import_failed_to_load_sources": {
+    "message": "无法加载提供商来源：$1"
+  },
+  "provider_import_no_bundled_rules": {
+    "message": "捆绑规则不可用。"
+  },
+  "provider_import_failed_to_load_bundled": {
+    "message": "无法加载捆绑规则：$1"
+  },
+  "theme_light": {
+    "message": "浅色主题"
+  },
+  "theme_dark": {
+    "message": "深色主题"
+  },
+  "button_reset": {
+    "message": "重置"
+  },
+  "accessibility_tools_title": {
+    "message": "无障碍工具"
+  },
+  "accessibility_tools_open": {
+    "message": "打开无障碍工具"
+  },
+  "accessibility_tools_close": {
+    "message": "关闭无障碍工具"
+  },
+  "accessibility_tools_reset_all_settings": {
+    "message": "重置所有无障碍设置"
+  },
+  "accessibility_tools_group_vision": {
+    "message": "视觉"
+  },
+  "accessibility_tools_group_reading": {
+    "message": "阅读"
+  },
+  "accessibility_tools_group_interaction": {
+    "message": "交互"
+  },
+  "accessibility_tools_high_contrast": {
+    "message": "高对比度"
+  },
+  "accessibility_tools_color_filter": {
+    "message": "颜色滤镜"
+  },
+  "accessibility_tools_saturation": {
+    "message": "饱和度"
+  },
+  "accessibility_tools_invert": {
+    "message": "反色"
+  },
+  "accessibility_tools_highlight_links": {
+    "message": "突出显示链接"
+  },
+  "accessibility_tools_hide_images": {
+    "message": "隐藏图片"
+  },
+  "accessibility_tools_text_size_increase": {
+    "message": "增大文字"
+  },
+  "accessibility_tools_text_size_decrease": {
+    "message": "减小文字"
+  },
+  "accessibility_tools_default_text_size": {
+    "message": "默认文字大小"
+  },
+  "accessibility_tools_font_selection": {
+    "message": "字体选择"
+  },
+  "accessibility_tools_dyslexia_friendly": {
+    "message": "易读字体（适合阅读障碍）"
+  },
+  "accessibility_tools_text_spacing": {
+    "message": "文字间距"
+  },
+  "accessibility_tools_line_height": {
+    "message": "行高"
+  },
+  "accessibility_tools_text_align": {
+    "message": "文字对齐"
+  },
+  "accessibility_tools_pause_animations": {
+    "message": "暂停动画"
+  },
+  "accessibility_tools_bigger_cursor": {
+    "message": "放大光标"
+  },
+  "accessibility_tools_value_default": {
+    "message": "默认"
+  },
+  "accessibility_tools_value_medium": {
+    "message": "中"
+  },
+  "accessibility_tools_value_high": {
+    "message": "高"
+  },
+  "accessibility_tools_value_ultra": {
+    "message": "超高"
+  },
+  "accessibility_tools_value_low": {
+    "message": "低"
+  },
+  "accessibility_tools_value_light": {
+    "message": "浅"
+  },
+  "accessibility_tools_value_heavy": {
+    "message": "重"
+  },
+  "accessibility_tools_value_2x": {
+    "message": "2x"
+  },
+  "accessibility_tools_value_3x": {
+    "message": "3x"
+  },
+  "accessibility_tools_value_4x": {
+    "message": "4x"
+  },
+  "accessibility_tools_value_arial": {
+    "message": "Arial"
+  },
+  "accessibility_tools_value_times": {
+    "message": "Times"
+  },
+  "accessibility_tools_value_verdana": {
+    "message": "Verdana"
+  },
+  "accessibility_tools_value_no_filter": {
+    "message": "无滤镜"
+  },
+  "accessibility_tools_value_protanopia": {
+    "message": "红色盲"
+  },
+  "accessibility_tools_value_deuteranopia": {
+    "message": "绿色盲"
+  },
+  "accessibility_tools_value_tritanopia": {
+    "message": "蓝黄色盲"
+  },
+  "accessibility_tools_value_grayscale": {
+    "message": "灰度"
+  },
+  "accessibility_tools_value_left": {
+    "message": "左对齐"
+  },
+  "accessibility_tools_value_center": {
+    "message": "居中"
+  },
+  "accessibility_tools_value_right": {
+    "message": "右对齐"
+  },
+  "accessibility_tools_value_extra_small": {
+    "message": "特小"
+  },
+  "accessibility_tools_value_small": {
+    "message": "小"
+  },
+  "accessibility_tools_value_large": {
+    "message": "大"
+  },
+  "accessibility_tools_value_extra_large": {
+    "message": "特大"
+  },
+  "accessibility_tools_value_largest": {
+    "message": "最大"
+  },
+  "accessibility_tools_value_on": {
+    "message": "开启"
+  },
+  "accessibility_tools_value_off": {
+    "message": "关闭"
+  },
+  "accessibility_tools_control_status": {
+    "message": "$1: $2"
+  },
+  "accessibility_tools_toggle_announcement": {
+    "message": "$1 $2"
+  },
+  "accessibility_tools_enabled": {
+    "message": "已启用"
+  },
+  "accessibility_tools_disabled": {
+    "message": "已停用"
+  },
+  "accessibility_tools_default_text_size_selected": {
+    "message": "已选择默认文字大小"
+  },
+  "accessibility_tools_reset_announcement": {
+    "message": "已重置所有无障碍设置"
+  },
+  "skip_to_main_content": {
+    "message": "跳到主要内容"
+  },
+  "popup_nav_aria_label": {
+    "message": "弹出窗口导航"
+  },
+  "custom_rules_view_nav_aria_label": {
+    "message": "自定义规则视图"
+  },
+  "log_view_nav_aria_label": {
+    "message": "日志视图"
+  },
+  "custom_rules_editor_clean_history": {
+    "message": "清理历史（false 跳过页面内的地址变化）"
+  },
+  "custom_rules_editor_param_redirects": {
+    "message": "参数重定向"
+  },
+  "custom_rules_editor_copy_rule": {
+    "message": "复制规则"
+  },
+  "custom_rules_editor_rule_copied": {
+    "message": "规则已复制"
+  },
+  "custom_rules_editor_rule_copy_failed": {
+    "message": "无法复制规则"
+  },
+  "faq_clean_history": {
+    "message": "cleanHistory 有什么作用？"
+  },
+  "faq_clean_history_explanation": {
+    "message": "单页网站通常会使用 history.pushState/replaceState 更改地址，而不会加载新页面。Linkumori 也会清理这些地址。将 clean-history=false 添加到 $removeparam 过滤器，即可在这些页面内更改时跳过该过滤器；普通请求仍会应用该过滤器。"
+  },
+  "faq_clean_history_provider": {
+    "message": "要在页面内更改时跳过整个提供商，请在提供商上设置此项："
+  },
+  "faq_clean_history_default": {
+    "message": "如果未设置，默认值为 true，页面内更改时会执行清理。规则自己的设置优先于提供商设置，因此规则可以使用 clean-history=true，或在规则对象中使用 \"cleanHistory\": true，重新启用此功能。"
+  },
+  "provider_import_clean_history_abbr": {
+    "message": "跳过页面内导航"
+  },
+  "custom_rules_editor_rename_rule_id": {
+    "message": "重命名 ID"
+  },
+  "custom_rules_editor_rename_rule_id_prompt": {
+    "message": "为 $OLD$ 设置新 ID（a-z、0-9、- 和 _）。旧 ID 会保留为别名，因此通过旧 ID 关闭的规则仍会保持关闭。",
+    "placeholders": {
+      "old": {
+        "content": "$1",
+        "example": "field-dd"
+      }
+    }
+  },
+  "custom_rules_editor_rename_rule_id_invalid": {
+    "message": "\"$ID$\" 不是有效 ID。请使用小写字母、数字、- 和 _，并以字母或数字开头。",
+    "placeholders": {
+      "id": {
+        "content": "$1",
+        "example": "Field DD"
+      }
+    }
+  },
+  "custom_rules_editor_rename_rule_id_taken": {
+    "message": "此提供商的另一条规则已使用 \"$ID$\"。",
+    "placeholders": {
+      "id": {
+        "content": "$1",
+        "example": "field-dd"
+      }
+    }
+  },
+  "custom_rules_editor_disable_rule_scope_title": {
+    "message": "禁用规则"
+  },
+  "custom_rules_editor_disable_rule_scope_prompt": {
+    "message": "为整个提供商禁用 $ID$，还是仅针对此 URL/域名模式禁用？",
+    "placeholders": {
+      "id": {
+        "content": "$1",
+        "example": "field-sx"
+      }
+    }
+  },
+  "custom_rules_editor_disable_rule_for_provider": {
+    "message": "我的提供商"
+  },
+  "custom_rules_editor_disable_rule_for_pattern": {
+    "message": "URL/域名模式"
+  },
+  "custom_rules_editor_rule_id_renamed": {
+    "message": "规则 ID 已重命名为 $ID$",
+    "placeholders": {
+      "id": {
+        "content": "$1",
+        "example": "strip-dd"
+      }
+    }
+  },
+  "provider_import_orphaned_toggles": {
+    "message": "孤立的开关"
+  },
+  "provider_import_orphaned_toggle_reason": {
+    "message": "上游未找到匹配规则"
+  },
+  "provider_list_clean_history": {
+    "message": "跳过页面内导航时的清理"
+  },
+  "whitelist_added_general": {
+    "message": "已将 %s 添加到常规白名单"
+  },
+  "whitelist_added_history_api": {
+    "message": "已将 %s 添加为 History API 例外"
+  },
+  "whitelist_exception_count": {
+    "message": "%d 个例外"
+  },
+  "whitelist_exception_empty": {
+    "message": "没有白名单例外"
+  },
+  "whitelist_mode_general": {
+    "message": "常规白名单"
+  },
+  "whitelist_mode_label": {
+    "message": "白名单范围"
+  },
+  "whitelist_removed_general": {
+    "message": "已从常规白名单移除 %s"
+  },
+  "whitelist_removed_history_api": {
+    "message": "已移除 %s 的 History API 例外"
+  },
+  "whitelist_type_general": {
+    "message": "常规"
+  },
+  "whitelist_history_api_only": {
+    "message": "仅限 History API"
+  },
+  "popup_whitelist_add_general": {
+    "message": "将 $1 添加到常规白名单"
+  },
+  "popup_whitelist_cycle_general": {
+    "message": "常规白名单：$1 — 点击以切换为仅限 History API"
+  },
+  "popup_whitelist_cycle_history_api": {
+    "message": "History API 例外：$1 — 点击以切换为仅限此标签页"
+  },
+  "popup_whitelist_remove_tab": {
+    "message": "仅限此标签页：$1 — 点击以移除"
+  },
+  "logger_action_allowed": {
+    "message": "允许"
+  },
+  "logger_action_blocked": {
+    "message": "已阻止"
+  },
+  "logger_action_filter_label": {
+    "message": "操作"
+  },
+  "logger_action_info": {
+    "message": "信息"
+  },
+  "logger_action_modified": {
+    "message": "已修改"
+  },
+  "logger_action_redirected": {
+    "message": "已重定向"
+  },
+  "logger_btn_copy_summary": {
+    "message": "复制摘要"
+  },
+  "button_export": {
+    "message": "导出"
+  },
+  "logger_btn_group": {
+    "message": "按规则分组"
+  },
+  "logger_col_hits": {
+    "message": "命中次数"
+  },
+  "logger_col_last_seen": {
+    "message": "最后出现时间"
+  },
+  "logger_detail_group_title": {
+    "message": "规则详情"
+  },
+  "logger_detail_all_urls": {
+    "message": "URL（$1）"
+  },
+  "logger_detail_tabs": {
+    "message": "标签页"
+  },
+  "logger_exported": {
+    "message": "已导出 $1 条记录。"
+  },
+  "logger_filter_all": {
+    "message": "全部"
+  },
+  "logger_report_rule": {
+    "message": "举报"
+  },
+  "logger_rule_disable": {
+    "message": "关闭规则"
+  },
+  "logger_rule_disabled_done": {
+    "message": "规则 $1 已关闭。重新加载页面进行检查。"
+  },
+  "logger_rule_enable": {
+    "message": "启用规则"
+  },
+  "logger_rule_enabled_done": {
+    "message": "规则 $1 已重新启用。"
+  },
+  "logger_rule_failed": {
+    "message": "无法更改规则。"
+  },
+  "logger_rule_off": {
+    "message": "规则已关闭"
+  },
+  "logger_rule_on": {
+    "message": "规则已启用"
+  },
+  "logger_rule_unavailable": {
+    "message": "无法在此处切换此规则。"
+  },
+  "logger_status_rules": {
+    "message": "$1 条规则"
+  },
+  "logger_summary_copied": {
+    "message": "已复制摘要。"
+  },
+  "logger_summary_copy_failed": {
+    "message": "无法复制摘要。"
+  },
+  "logger_btn_logging_off": {
+    "message": "日志记录已关闭"
+  },
+  "logger_btn_logging_off_title": {
+    "message": "日志记录已关闭。点击以启用。"
+  },
+  "logger_btn_logging_on": {
+    "message": "日志记录已开启"
+  },
+  "logger_btn_logging_on_title": {
+    "message": "日志记录已开启。点击以关闭。"
+  },
+  "logger_logging_toggle_failed": {
+    "message": "无法更改日志记录设置。"
+  },
+  "custom_rules_editor_add_referral_rule": {
+    "message": "添加引荐规则"
+  },
+  "custom_rules_editor_add_raw_exception_rule": {
+    "message": "添加原始规则例外"
+  },
+  "custom_rules_editor_add_param_redirect_rule": {
+    "message": "添加参数重定向"
+  },
+  "custom_rules_editor_add_exception_rule": {
+    "message": "添加例外"
+  },
+  "custom_rules_editor_rule_templates_help": {
+    "message": "每个模板都会添加一个规则对象，其中包含 id 和一个指向 example.com 的占位 matchPattern。条目也可以是纯文本：参数名称、名称正则表达式、$removeparam 过滤器，或 rawRules 中的正则表达式。规则对象可使用 id、aliases、matchPattern、replacePattern、preprocessors、resourceTypes、exceptions、flags、order、referral、cleanHistory、active、description 和 targetId。"
+  },
+  "custom_rules_editor_lint_title": {
+    "message": "检查器"
+  },
+  "custom_rules_editor_lint_clean": {
+    "message": "未发现问题。"
+  },
+  "custom_rules_editor_lint_error": {
+    "message": "错误"
+  },
+  "custom_rules_editor_lint_warning": {
+    "message": "警告"
+  },
+  "custom_rules_editor_lint_summary": {
+    "message": "$ERRORS$ 个错误，$WARNINGS$ 个警告",
+    "placeholders": {
+      "errors": {
+        "content": "$1",
+        "example": "2"
+      },
+      "warnings": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_title": {
+    "message": "运行顺序"
+  },
+  "custom_rules_editor_run_order_summary": {
+    "message": "$COUNT$ 个步骤，按实际运行顺序排列",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_empty": {
+    "message": "没有 rawRules、rules 或 referral 条目"
+  },
+  "custom_rules_editor_run_order_help": {
+    "message": "引擎根据上方文本计算得出，无论是否已保存。步骤按 (stage, orderGroup, order, rank, arrayIndex) 排序：原始规则先于字段规则运行；在同一阶段中，带有 order 的条目先运行，数值较小者优先，然后其余条目按列表顺序和位置运行。"
+  },
+  "custom_rules_editor_run_order_view_label": {
+    "message": "引荐营销"
+  },
+  "custom_rules_editor_run_order_view_removed": {
+    "message": "已移除引荐"
+  },
+  "custom_rules_editor_run_order_view_allowed": {
+    "message": "允许引荐"
+  },
+  "custom_rules_editor_run_order_stage_raw": {
+    "message": "原始"
+  },
+  "custom_rules_editor_run_order_stage_field": {
+    "message": "字段"
+  },
+  "custom_rules_editor_run_order_stage_referral": {
+    "message": "引荐"
+  },
+  "custom_rules_editor_run_order_id": {
+    "message": "id"
+  },
+  "custom_rules_editor_run_order_id_generated": {
+    "message": "（自动生成）"
+  },
+  "custom_rules_editor_run_order_order": {
+    "message": "order $ORDER$",
+    "placeholders": {
+      "order": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_rewrite": {
+    "message": "重写"
+  },
+  "custom_rules_editor_run_order_replaces": {
+    "message": "替换了之前定义的 $COUNT$ 项",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_block": {
+    "message": "由 block 添加：移除所有参数"
+  },
+  "custom_rules_editor_run_order_off": {
+    "message": "已关闭"
+  },
+  "custom_rules_editor_run_order_off_some": {
+    "message": "对部分模式关闭"
+  },
+  "custom_rules_editor_run_order_key_title": {
+    "message": "排序键：(stage, orderGroup, order, rank, arrayIndex)"
+  },
+  "custom_rules_editor_run_order_filters": {
+    "message": "随后应用 $FILTERS$ 个 $removeparam 过滤器和 $EXCEPTIONS$ 个 @@ 例外，位于上述所有步骤之后",
+    "placeholders": {
+      "filters": {
+        "content": "$1",
+        "example": "2"
+      },
+      "exceptions": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_raw_exceptions": {
+    "message": "$COUNT$ 个 @@…$rawrule= 例外可以在匹配处阻止上方的原始规则",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_rearrange_help": {
+    "message": "拖动步骤或使用箭头，可在其所属阶段内移动。移动后，该阶段中的每个条目都会按新顺序设置为 10、20、30……。"
+  },
+  "custom_rules_editor_run_order_rearrange_other_view": {
+    "message": "切换到“已移除引荐”以重新排序：该视图会显示所有条目。"
+  },
+  "custom_rules_editor_run_order_drag": {
+    "message": "拖动以移动"
+  },
+  "custom_rules_editor_run_order_move_up": {
+    "message": "将 $ENTRY$ 提前",
+    "placeholders": {
+      "entry": {
+        "content": "$1",
+        "example": "utm_source"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_move_down": {
+    "message": "将 $ENTRY$ 移后",
+    "placeholders": {
+      "entry": {
+        "content": "$1",
+        "example": "utm_source"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_moved": {
+    "message": "已将 $ENTRY$ 移至位置 $POSITION$",
+    "placeholders": {
+      "entry": {
+        "content": "$1",
+        "example": "utm_source"
+      },
+      "position": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_undo": {
+    "message": "撤销移动"
+  },
+  "custom_rules_editor_run_order_undone": {
+    "message": "已撤销移动"
+  },
+  "custom_rules_editor_run_order_sim_title": {
+    "message": "模拟"
+  },
+  "custom_rules_editor_run_order_sim_help": {
+    "message": "此功能会像清理复制的链接一样，在 URL 上运行此提供商，并使用你关闭的规则和上方的引荐选项，同时显示每一步之后的 URL。其他提供商不会运行。“生成测试 URL”会根据此提供商自己的规则生成 URL。"
+  },
+  "custom_rules_editor_run_order_sim_url_label": {
+    "message": "测试 URL"
+  },
+  "custom_rules_editor_run_order_sim_run": {
+    "message": "运行"
+  },
+  "custom_rules_editor_run_order_sim_controls": {
+    "message": "逐步查看模拟过程"
+  },
+  "custom_rules_editor_run_order_sim_first": {
+    "message": "开始"
+  },
+  "custom_rules_editor_run_order_sim_prev": {
+    "message": "上一步"
+  },
+  "custom_rules_editor_run_order_sim_next": {
+    "message": "下一步"
+  },
+  "custom_rules_editor_run_order_sim_last": {
+    "message": "结束"
+  },
+  "custom_rules_editor_run_order_sim_play": {
+    "message": "播放"
+  },
+  "custom_rules_editor_run_order_sim_pause": {
+    "message": "暂停"
+  },
+  "custom_rules_editor_run_order_sim_start": {
+    "message": "任何步骤运行前的 URL"
+  },
+  "custom_rules_editor_run_order_sim_step": {
+    "message": "第 $PASS$ 轮 · 第 $STEP$ 步（共 $TOTAL$ 步）：$ENTRY$",
+    "placeholders": {
+      "pass": {
+        "content": "$1",
+        "example": "1"
+      },
+      "step": {
+        "content": "$2",
+        "example": "3"
+      },
+      "total": {
+        "content": "$3",
+        "example": "9"
+      },
+      "entry": {
+        "content": "$4",
+        "example": "utm_source"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_sim_no_change": {
+    "message": "无变化"
+  },
+  "custom_rules_editor_run_order_sim_remove_param": {
+    "message": "$removeparam 过滤器"
+  },
+  "custom_rules_editor_run_order_sim_done": {
+    "message": "第 $PASS$ 轮没有任何变化，因此清理已停止",
+    "placeholders": {
+      "pass": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_sim_limit": {
+    "message": "此提供商在此处停止：已达到循环次数限制、URL 恢复为之前的值，或 URL 已不再匹配此提供商"
+  },
+  "custom_rules_editor_run_order_sim_redirect": {
+    "message": "第 $PASS$ 轮执行了重定向；清理会在新地址处继续，并运行所有提供商",
+    "placeholders": {
+      "pass": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_sim_cancel": {
+    "message": "此提供商会阻止此请求（block）"
+  },
+  "custom_rules_editor_run_order_sim_result": {
+    "message": "结果"
+  },
+  "custom_rules_editor_run_order_sim_no_match": {
+    "message": "此提供商的模式与此 URL 不匹配，因此不会运行其中的任何规则。"
+  },
+  "custom_rules_editor_run_order_sim_exception": {
+    "message": "此 URL 匹配此提供商的一条例外，因此不会运行其中的任何规则。"
+  },
+  "custom_rules_editor_run_order_sim_invalid_url": {
+    "message": "请输入完整的 http:// 或 https:// URL。"
+  },
+  "custom_rules_editor_run_order_sim_failed": {
+    "message": "无法运行模拟。请检查上方的 JSON。"
+  },
+  "custom_rules_editor_run_order_sim_generate": {
+    "message": "生成测试 URL"
+  },
+  "custom_rules_editor_run_order_sim_generated": {
+    "message": "根据此提供商的规则生成：为 $RAW$ 条原始规则和 $PARAMS$ 个参数生成文本，并分别检查它们是否匹配相应规则。keep=1 不匹配任何规则，应予以保留。不包含重定向和阻止规则，因为它们会在其他规则运行前结束流程。",
+    "placeholders": {
+      "raw": {
+        "content": "$1",
+        "example": "2"
+      },
+      "params": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_sim_generated_no_match": {
+    "message": "无法生成此提供商模式所匹配的主机，因此该 URL 使用其他主机，提供商不会对其运行。"
+  },
+  "custom_rules_editor_run_order_sim_generated_excepted": {
+    "message": "此提供商模式所匹配的每个 URL 都属于其自身某条例外，因此其规则永远不会运行。"
+  },
+  "custom_rules_editor_run_order_sim_skipped": {
+    "message": "$COUNT$ 条规则未纳入测试 URL",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_sim_skip_sample": {
+    "message": "无法生成与其匹配的文本"
+  },
+  "custom_rules_editor_run_order_sim_skip_exception": {
+    "message": "其文本会导致匹配此提供商的一条例外"
+  },
+  "custom_rules_editor_run_order_sim_skip_remove_all": {
+    "message": "它会移除所有参数，因此不需要自己的参数"
+  },
+  "custom_rules_editor_run_order_sim_keep_gone": {
+    "message": "此提供商有一个没有名称的 $removeparam 过滤器，它会移除所有参数，包括 keep=1。"
+  },
+  "custom_rules_editor_run_order_no_order": {
+    "message": "无 order"
+  },
+  "custom_rules_editor_run_order_order_change": {
+    "message": "order $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "20"
+      },
+      "to": {
+        "content": "$2",
+        "example": "20"
+      }
+    }
+  },
+  "custom_rules_editor_run_order_restore": {
+    "message": "还原顺序编号"
+  },
+  "custom_rules_editor_run_order_restore_title": {
+    "message": "将所有 order 还原为打开此提供商时的状态"
+  },
+  "custom_rules_editor_run_order_restored": {
+    "message": "顺序编号已还原"
+  },
+  "custom_rules_editor_lint_hide": {
+    "message": "隐藏"
+  },
+  "custom_rules_editor_lint_show": {
+    "message": "显示"
+  },
+  "custom_rules_editor_lint_clear_warnings": {
+    "message": "清除警告"
+  },
+  "custom_rules_editor_lint_restore_warnings": {
+    "message": "恢复警告"
+  },
+  "custom_rules_editor_lint_cleared_count": {
+    "message": "已清除 $COUNT$ 条警告",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_lint_no_host_hints": {
+    "message": "$PROVIDER$：没有 hostHints 的 regexPattern 会针对每个 URL 进行检查；请添加类似“||example.com^”的 hostHints 提示",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "example"
+      }
+    }
+  },
+  "custom_rules_editor_lint_duplicate_entry": {
+    "message": "$WHERE$ 重复了“$ENTRY$”；重复项不会产生作用，且两者共用一个 ID",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "rules[3]"
+      },
+      "entry": {
+        "content": "$2",
+        "example": "utm_source"
+      }
+    }
+  },
+  "custom_rules_editor_lint_placeholder": {
+    "message": "$WHERE$ 仍包含模板占位符“$PATTERN$”；请将其替换为实际模式",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "rules[0]"
+      },
+      "pattern": {
+        "content": "$2",
+        "example": "$removeparam=example_param"
+      }
+    }
+  },
+  "custom_rules_editor_lint_never_matches": {
+    "message": "$WHERE$ 使用 matchPattern “(?!)”，该模式永远不会匹配任何内容",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "rules[0]"
+      }
+    }
+  },
+  "troubleshooter_nav_label": {
+    "message": "故障排查"
+  },
+  "troubleshooter_launch": {
+    "message": "排查此标签页的问题"
+  },
+  "troubleshooter_title": {
+    "message": "标签页故障排查工具"
+  },
+  "troubleshooter_page": {
+    "message": "页面"
+  },
+  "troubleshooter_about_summary": {
+    "message": "记录工作方式"
+  },
+  "troubleshooter_about_note": {
+    "message": "打开此视图时可能会检查页面 URL，但不会记录任何内容。只有选择“开始记录”后才会开始记录。开始记录会重新加载此标签页，以捕获其资源请求。捕获的 URL 会保存在此浏览器会话的会话存储中，并在关闭此标签页或结束浏览器会话时清除。除非你提前停止，否则记录会在 15 分钟后停止。资源 URL 可能包含私人查询数据。"
+  },
+  "troubleshooter_start": {
+    "message": "开始记录"
+  },
+  "troubleshooter_starting": {
+    "message": "正在启动…"
+  },
+  "troubleshooter_recording": {
+    "message": "正在记录…"
+  },
+  "troubleshooter_stop": {
+    "message": "停止记录"
+  },
+  "troubleshooter_refresh": {
+    "message": "刷新"
+  },
+  "troubleshooter_copy": {
+    "message": "复制摘要"
+  },
+  "troubleshooter_export": {
+    "message": "导出"
+  },
+  "troubleshooter_export_title": {
+    "message": "将记录保存为 JSON 文件。资源 URL 可能包含私人查询数据。"
+  },
+  "troubleshooter_category": {
+    "message": "类别"
+  },
+  "troubleshooter_category_all": {
+    "message": "所有类别"
+  },
+  "troubleshooter_category_url_rules": {
+    "message": "URL 规则"
+  },
+  "troubleshooter_category_redirects": {
+    "message": "重定向"
+  },
+  "troubleshooter_category_protection": {
+    "message": "保护与绕过"
+  },
+  "troubleshooter_resource_type": {
+    "message": "资源类型"
+  },
+  "troubleshooter_type_all": {
+    "message": "所有资源类型"
+  },
+  "troubleshooter_search_placeholder": {
+    "message": "搜索规则、提供商和 URL"
+  },
+  "troubleshooter_timer": {
+    "message": "正在记录 $1 · 剩余 $2"
+  },
+  "troubleshooter_status_checking": {
+    "message": "正在检查此标签页…"
+  },
+  "troubleshooter_status_no_tab": {
+    "message": "没有可用的活动标签页。"
+  },
+  "troubleshooter_status_not_web": {
+    "message": "此页面不允许扫描 URL 规则。请打开普通的 http 或 https 网页。"
+  },
+  "troubleshooter_status_off": {
+    "message": "记录已关闭。开始记录以检查此页面加载的资源 URL。"
+  },
+  "troubleshooter_status_active": {
+    "message": "目前已捕获 $1 次 URL 更改。新记录会自动显示在此处。"
+  },
+  "troubleshooter_status_stopped": {
+    "message": "记录已停止。共捕获 $1 次 URL 更改。"
+  },
+  "troubleshooter_status_not_saved": {
+    "message": "无法将记录数据保存到会话存储。如果扩展程序重启，可能会丢失 $1 次 URL 更改。"
+  },
+  "troubleshooter_status_started": {
+    "message": "记录已开始，正在重新加载标签页。页面加载时，捕获的 URL 会显示在此处。"
+  },
+  "troubleshooter_status_stopped_saved": {
+    "message": "记录已停止。共捕获 $1 次 URL 更改，并已保存到此浏览器会话。"
+  },
+  "troubleshooter_status_stopped_unsaved": {
+    "message": "记录已停止。共捕获 $1 次 URL 更改，但会话存储无法保存这些记录。"
+  },
+  "troubleshooter_status_need_web": {
+    "message": "请先打开普通的 http 或 https 网页。"
+  },
+  "troubleshooter_status_start_failed": {
+    "message": "无法开始记录此标签页。"
+  },
+  "troubleshooter_status_stop_failed": {
+    "message": "无法停止记录此标签页。"
+  },
+  "troubleshooter_status_read_failed": {
+    "message": "无法读取此标签页。请尝试关闭并重新打开弹出窗口。"
+  },
+  "troubleshooter_status_copied": {
+    "message": "已复制摘要。"
+  },
+  "troubleshooter_status_copy_failed": {
+    "message": "无法复制摘要。"
+  },
+  "troubleshooter_status_exported": {
+    "message": "记录已导出。"
+  },
+  "troubleshooter_status_export_failed": {
+    "message": "无法导出记录。"
+  },
+  "troubleshooter_status_report_failed": {
+    "message": "无法打开报告表单。"
+  },
+  "troubleshooter_status_rule_changed_on": {
+    "message": "规则已启用；重新加载标签页进行比较。"
+  },
+  "troubleshooter_status_rule_changed_off": {
+    "message": "规则已停用；重新加载标签页进行比较。"
+  },
+  "troubleshooter_status_rule_failed": {
+    "message": "无法更新此规则。"
+  },
+  "troubleshooter_empty_web": {
+    "message": "尚未发现规则更改。开始记录以检查此页面的资源 URL。"
+  },
+  "troubleshooter_empty_not_web": {
+    "message": "无法扫描此浏览器页面。"
+  },
+  "troubleshooter_empty_filtered": {
+    "message": "没有符合这些筛选条件的结果。"
+  },
+  "troubleshooter_showing_first": {
+    "message": "显示前 $1 条规则"
+  },
+  "troubleshooter_hits": {
+    "message": "$1 次命中"
+  },
+  "troubleshooter_failed_badge": {
+    "message": "$1 项失败"
+  },
+  "troubleshooter_rule_id": {
+    "message": "规则 ID：$1"
+  },
+  "troubleshooter_rule_id_protection": {
+    "message": "内置保护操作（无规则 ID）"
+  },
+  "troubleshooter_rule_id_missing": {
+    "message": "规则 ID：此项结果没有可用的 ID"
+  },
+  "troubleshooter_rule_unresolved": {
+    "message": "无法在当前规则集中解析此规则 ID。"
+  },
+  "troubleshooter_source_observed": {
+    "message": "已观察到的请求"
+  },
+  "troubleshooter_source_page": {
+    "message": "页面 URL 检查"
+  },
+  "troubleshooter_changes": {
+    "message": "更改内容：$1"
+  },
+  "troubleshooter_affected_urls": {
+    "message": "受影响的 URL（$1）"
+  },
+  "troubleshooter_more_urls": {
+    "message": "…以及另外 $1 个"
+  },
+  "troubleshooter_after": {
+    "message": "经过 Linkumori 处理后"
+  },
+  "troubleshooter_failed_after": {
+    "message": "Linkumori 更改 URL 后失败：$1"
+  },
+  "troubleshooter_advice_enabled": {
+    "message": "此规则已启用。请关闭规则并重新加载，以比较页面。"
+  },
+  "troubleshooter_advice_disabled": {
+    "message": "此规则已停用。请启用规则并重新加载，以恢复其行为。"
+  },
+  "troubleshooter_advice_protection": {
+    "message": "这是内置保护操作，不是单独的规则。"
+  },
+  "troubleshooter_advice_review": {
+    "message": "更改规则前请检查受影响的 URL。"
+  },
+  "troubleshooter_report": {
+    "message": "报告此规则"
+  },
+  "troubleshooter_disable_rule": {
+    "message": "禁用规则"
+  },
+  "troubleshooter_enable_rule": {
+    "message": "启用规则"
+  },
+  "troubleshooter_disable_rule_aria": {
+    "message": "禁用规则 $1"
+  },
+  "troubleshooter_enable_rule_aria": {
+    "message": "启用规则 $1"
+  },
+  "troubleshooter_saving": {
+    "message": "正在保存…"
+  },
+  "troubleshooter_change_removed": {
+    "message": "已移除 $1"
+  },
+  "troubleshooter_change_added": {
+    "message": "已添加 $1"
+  },
+  "troubleshooter_change_changed": {
+    "message": "已更改 $1"
+  },
+  "troubleshooter_change_redirect": {
+    "message": "已重定向至 $1"
+  },
+  "troubleshooter_change_path": {
+    "message": "路径已更改"
+  },
+  "troubleshooter_change_fragment": {
+    "message": "片段已更改"
+  },
+  "troubleshooter_change_other": {
+    "message": "URL 已更改"
+  },
+  "troubleshooter_change_blocked": {
+    "message": "已主动阻止"
+  },
+  "troubleshooter_failures_summary": {
+    "message": "$1 个请求在此页面上失败；其中 $2 个在 Linkumori 更改 URL 后立即失败"
+  },
+  "troubleshooter_diag_idle_title": {
+    "message": "此页面无法正常工作吗？"
+  },
+  "troubleshooter_diag_idle_text": {
+    "message": "找出导致问题的规则：此页面上运行的规则会逐一关闭，每次关闭后你都可以判断页面是否已修复。如果不确定是否由 Linkumori 导致？请先暂停清理并检查。"
+  },
+  "troubleshooter_diag_idle_button": {
+    "message": "先暂停清理并检查"
+  },
+  "troubleshooter_diag_paused_title": {
+    "message": "此标签页中已暂停对 $1 的清理"
+  },
+  "troubleshooter_diag_paused_text": {
+    "message": "标签页已在未清理的情况下重新加载。现在页面可以正常工作了吗？"
+  },
+  "troubleshooter_diag_yes_works": {
+    "message": "可以，页面正常"
+  },
+  "troubleshooter_diag_no_broken": {
+    "message": "不行，仍然无法正常工作"
+  },
+  "troubleshooter_diag_cancel": {
+    "message": "取消"
+  },
+  "troubleshooter_diag_done": {
+    "message": "完成"
+  },
+  "troubleshooter_diag_not_linkumori_title": {
+    "message": "可能与 Linkumori 无关"
+  },
+  "troubleshooter_diag_not_linkumori_text": {
+    "message": "暂停清理后页面仍然无法正常工作，因此问题可能出在其他方面：网站本身、其他扩展程序或网络。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_linkumori_title": {
+    "message": "问题可能由 Linkumori 导致"
+  },
+  "troubleshooter_diag_linkumori_text": {
+    "message": "暂停清理后页面可以正常工作。找出导致问题的规则：逐一关闭规则、重新加载标签页，然后判断页面是否已修复。最后会重新启用其他所有规则。"
+  },
+  "troubleshooter_diag_linkumori_no_rules": {
+    "message": "正在重新加载标签页并重新启用清理，以记录此页面上运行的规则。规则稍后会显示在此处。如果没有规则运行，请继续使用页面，直到问题再次出现。"
+  },
+  "troubleshooter_diag_find_button": {
+    "message": "查找规则（$1 条规则）"
+  },
+  "troubleshooter_diag_yes_fixed": {
+    "message": "可以，已修复"
+  },
+  "troubleshooter_diag_no_still": {
+    "message": "不行，仍然无法正常工作"
+  },
+  "troubleshooter_diag_found_title": {
+    "message": "找到问题规则"
+  },
+  "troubleshooter_diag_found_text": {
+    "message": "规则 $RULE$ 导致页面无法正常工作。该规则已重新启用。若要重新开始，请点击“清除”。",
+    "placeholders": {
+      "rule": {
+        "content": "$1$2",
+        "example": "utm_source (amazon)"
+      }
+    }
+  },
+  "troubleshooter_diag_found_provider": {
+    "message": " ($1)"
+  },
+  "troubleshooter_diag_disable_culprit": {
+    "message": "禁用此规则"
+  },
+  "troubleshooter_diag_report_culprit": {
+    "message": "举报"
+  },
+  "troubleshooter_diag_culprit_disabled": {
+    "message": "规则已关闭。重新加载标签页进行检查。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_not_found_title": {
+    "message": "未找到单条问题规则"
+  },
+  "troubleshooter_diag_not_found_text": {
+    "message": "逐一关闭规则并未修复页面，因此问题可能由多条规则共同导致，也可能与保护设置有关。所有规则都已重新启用。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_failed": {
+    "message": "无法运行检查：$1"
+  },
+  "troubleshooter_diag_outdated_title": {
+    "message": "重新加载 Linkumori 以使用此检查"
+  },
+  "troubleshooter_diag_outdated_text": {
+    "message": "Linkumori 已更新，但其后台部分仍在运行旧版本。请重新加载扩展程序（对于临时加载的附加组件：about:debugging → 此 Firefox → 重新加载），或重启 Firefox。"
+  },
+  "troubleshooter_diag_off_title": {
+    "message": "找到问题规则"
+  },
+  "troubleshooter_diag_off_text": {
+    "message": "规则 $RULE$ 导致页面无法正常工作。该规则会保持关闭以确保页面正常；其他所有规则均已重新启用。重新加载标签页进行检查。若要重新开始，请点击“清除”。",
+    "placeholders": {
+      "rule": {
+        "content": "$1$2",
+        "example": "utm_source (amazon)"
+      }
+    }
+  },
+  "troubleshooter_diag_reload_tab": {
+    "message": "重新加载标签页"
+  },
+  "troubleshooter_diag_enable_again": {
+    "message": "重新启用"
+  },
+  "troubleshooter_diag_culprit_enabled": {
+    "message": "规则已重新启用。重新加载标签页进行检查。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_find_record": {
+    "message": "记录并查找规则"
+  },
+  "troubleshooter_diag_idle_recording": {
+    "message": "正在记录此页面上运行的规则。请继续使用页面直到问题出现；运行的规则会显示在此处。"
+  },
+  "troubleshooter_advice_in_search": {
+    "message": "规则搜索暂时关闭了此规则。搜索结束后会重新启用。"
+  },
+  "troubleshooter_advice_search_running": {
+    "message": "规则搜索正在运行。请在搜索结束后更改规则。"
+  },
+  "troubleshooter_diag_skip_found": {
+    "message": "跳过 — 重新启用"
+  },
+  "troubleshooter_diag_keep_off": {
+    "message": "保持关闭"
+  },
+  "troubleshooter_diag_skipped": {
+    "message": "已跳过规则搜索；所有规则均已重新启用。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_kept_off": {
+    "message": "规则 $1 会保持关闭。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_testing_rules": {
+    "message": "此测试中关闭的规则："
+  },
+  "troubleshooter_diag_testing_more": {
+    "message": "…以及另外 $1 条"
+  },
+  "troubleshooter_diag_stop_search": {
+    "message": "停止搜索"
+  },
+  "troubleshooter_diag_skipped_round": {
+    "message": "已跳过：该规则已重新启用并跳过。正在测试下一条规则。"
+  },
+  "troubleshooter_diag_not_found_skipped": {
+    "message": "在已测试的规则中未找到问题规则。你跳过的 $1 条规则尚未测试。所有规则均已重新启用。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_working": {
+    "message": "正在处理…"
+  },
+  "troubleshooter_diag_record_again": {
+    "message": "重新记录"
+  },
+  "troubleshooter_diag_recorded_fresh": {
+    "message": "已清除旧记录。正在从全新加载开始重新记录此标签页。"
+  },
+  "troubleshooter_clear": {
+    "message": "清除"
+  },
+  "troubleshooter_clear_title": {
+    "message": "清除此标签页的记录、发现结果和已完成的规则搜索。规则状态保持不变。"
+  },
+  "troubleshooter_status_cleared": {
+    "message": "已清除。规则状态保持不变。"
+  },
+  "troubleshooter_status_cleared_off": {
+    "message": "已清除。规则 $1 保持关闭。"
+  },
+  "troubleshooter_diag_bisect_title_single": {
+    "message": "每次测试一条规则 — 正在测试第 $1 条，共 $2 条"
+  },
+  "troubleshooter_diag_single_text": {
+    "message": "仅此规则处于关闭状态，并且标签页已重新加载。页面现在修复了吗？"
+  },
+  "troubleshooter_diag_skip_one": {
+    "message": "跳过此规则"
+  },
+  "troubleshooter_diag_skip_next": {
+    "message": "跳过 — 重新启用并测试下一条（还剩 $1 条）"
+  },
+  "troubleshooter_diag_continue_question": {
+    "message": "此页面上还有 $1 条运行过的规则尚未测试。是否继续测试？"
+  },
+  "troubleshooter_diag_keep_off_next": {
+    "message": "保持关闭并测试下一条（还剩 $1 条）"
+  },
+  "troubleshooter_diag_kept_off_next_done": {
+    "message": "规则 $1 保持关闭。正在测试下一条规则。"
+  },
+  "troubleshooter_diag_not_found_kept": {
+    "message": "没有其他单条规则可以修复页面。你选择保持关闭的 $1 条规则仍会关闭；其他所有规则均已重新启用。若要重新开始，请点击“清除”。"
+  },
+  "troubleshooter_diag_test_next": {
+    "message": "测试下一条规则（还剩 $1 条）"
+  },
+  "troubleshooter_diag_skip_next_done": {
+    "message": "规则 $1 已重新启用并跳过。正在测试下一条规则。"
+  },
+  "troubleshooter_diag_not_found_passed": {
+    "message": "没有其他单条规则可以修复页面。你跳过的 $1 条规则也已重新启用，因此现在所有规则均已启用。若要重新开始，请点击“清除”。"
+  },
+  "guide_rules_file_p_1": {
+    "message": "提供商名称仅是一个标签。提供商处理哪些 URL 由 <code>domainPatterns</code> 或 <code>regexPattern</code> 决定。"
+  },
+  "guide_rules_file_th_1": {
+    "message": "顶层键"
+  },
+  "guide_rules_file_cell_3": {
+    "message": "有关文件的可选信息。"
+  },
+  "guide_rules_file_cell_5": {
+    "message": "仅适用于远程规则列表：替换已加载规则的内容（第 15 章）。"
+  },
+  "guide_provider_fields_cell_2": {
+    "message": "提供商处理哪些 URL：将一个正则表达式与完整 URL 匹配。不区分大小写。"
+  },
+  "guide_provider_fields_cell_4": {
+    "message": "要移除的引荐和联盟参数。开启<em>保留引荐营销参数</em>时会跳过（第 10 章）。"
+  },
+  "guide_provider_fields_cell_5": {
+    "message": "提供商完全不处理的 URL（第 7 章）。"
+  },
+  "guide_provider_fields_cell_6": {
+    "message": "将请求发送到其他地址，而不是修改请求（第 8 章）。"
+  },
+  "guide_provider_fields_cell_7": {
+    "message": "将请求发送到某个参数的值（第 8 章）。"
+  },
+  "guide_provider_fields_cell_8": {
+    "message": "<code>true</code>：页面加载（<code>main_frame</code>）发生重定向时，整个标签页会导航到新地址，而不只是重定向网络请求。"
+  },
+  "guide_provider_fields_cell_9": {
+    "message": "仅处理这些 HTTP 方法，例如 <code>[\"GET\"]</code>。未填写时：处理所有方法。"
+  },
+  "guide_provider_fields_cell_10": {
+    "message": "仅处理这些请求类型，例如 <code>[\"main_frame\", \"xmlhttprequest\"]</code>。未填写时：处理所有请求类型。"
+  },
+  "guide_provider_fields_cell_11": {
+    "message": "默认值为 <code>true</code>。设为 <code>false</code> 时，如果页面通过 History API（<code>pushState</code>/<code>replaceState</code>）更改自身地址，则跳过整个提供商。普通网络请求仍会清理。"
+  },
+  "guide_provider_fields_cell_12": {
+    "message": "设为 <code>false</code> 可关闭提供商，但不会删除它。"
+  },
+  "guide_matching_p_1": {
+    "message": "<code>domainPatterns</code> 是域名模式列表。只要匹配其中任意一个模式，URL 即为匹配。相同的模式也用于 <code>exceptions</code>、<code>redirections</code>、<code>$removeparam</code> 过滤器和原始规则。"
+  },
+  "guide_matching_cell_1": {
+    "message": "完整 URL，作为正则表达式"
+  },
+  "guide_matching_cell_2": {
+    "message": "URL 中任意位置包含此文本（开头没有 <code>|</code>）"
+  },
+  "guide_matching_p_2": {
+    "message": "<code>^</code> 表示主机名的结尾，或表示分隔符（例如 <code>/</code>、<code>?</code>、<code>:</code>）或 URL 的结尾。<code>*</code> 是通配符。"
+  },
+  "guide_matching_p_3": {
+    "message": "<code>||</code> 代表一个域名：主机及其所有子域名。单个 <code>|</code> 代表 URL 的最开头，后面必须跟上 <code>https://</code> 之类的协议。域名始终应使用 <code>||</code>；<code>|example.com^</code> 永远不会匹配，因此编辑器会拒绝它。"
+  },
+  "guide_matching_p_4": {
+    "message": "例如，<code>||smile.amazon.*^</code> 可以拆解为：<code>||</code> 表示主机及其子域名，<code>smile.amazon</code> 表示必需的标签，<code>.*</code> 表示任意公共后缀（<code>.com</code>、<code>.co.jp</code>、<code>.de</code> 等），<code>^</code> 表示主机结尾。"
+  },
+  "guide_removing_parameters_cell_1": {
+    "message": "仅该参数"
+  },
+  "guide_removing_parameters_cell_2": {
+    "message": "参数名称整体匹配的所有参数；不区分大小写"
+  },
+  "guide_removing_parameters_p_1": {
+    "message": "<code>\"fbclid\"</code> 和 <code>\"$removeparam=fbclid\"</code> 会移除同一个参数。除非需要第 5 章中的功能，否则请使用纯名称。任何条目也可以写成规则对象（第 9 章）。"
+  },
+  "guide_removing_parameters_p_2": {
+    "message": "此处的 <code>qid</code> 会在所有 Amazon 网站上移除，<code>tag</code> 仅在 <code>amazon.de</code> 上移除，<code>sr</code> 仅在 <code>smile.amazon</code> 上移除，<code>ref_</code> 仅在 <code>/gp/</code> 路径下移除。此模式会进一步限制提供商自己的模式；它无法扩大范围。"
+  },
+  "guide_removeparam_filters_item_1": {
+    "message": "<code>@@</code> 会将过滤器变成保留参数的例外（见下文）。"
+  },
+  "guide_removeparam_filters_item_2": {
+    "message": "<code>pattern</code> 会将过滤器限制在提供商的部分 URL 上（第 3 章）。未填写时，会应用于提供商匹配的所有 URL。"
+  },
+  "guide_removeparam_filters_item_3": {
+    "message": "<code>=value</code> 用于选择参数。未填写时，会移除所有参数。"
+  },
+  "guide_removeparam_filters_item_4": {
+    "message": "修饰符用于指定过滤器触发的条件。必须满足列出的每个修饰符；修饰符之间没有“或”的关系。"
+  },
+  "guide_removeparam_filters_cell_1": {
+    "message": "除 <code>ref</code> 以外的所有参数"
+  },
+  "guide_removeparam_filters_cell_2": {
+    "message": "名称或完整的 <code>name=value</code> 与正则表达式匹配的参数；添加 <code>i</code> 可忽略大小写"
+  },
+  "guide_removeparam_filters_cell_3": {
+    "message": "名称以 <code>utm_</code> 开头的参数"
+  },
+  "guide_removeparam_filters_subtitle_1": {
+    "message": "转义参数名称"
+  },
+  "guide_removeparam_filters_p_1": {
+    "message": "反斜杠会让下一个字符按字面值处理，因此可以指定任意参数名称："
+  },
+  "guide_removeparam_filters_th_1": {
+    "message": "值"
+  },
+  "guide_removeparam_filters_th_2": {
+    "message": "要移除的参数名称"
+  },
+  "guide_removeparam_filters_cell_4": {
+    "message": "<code>a,b</code>（逗号不会开始修饰符部分）"
+  },
+  "guide_removeparam_filters_p_2": {
+    "message": "参数名称值中仅允许这五种转义；在其他字符前使用反斜杠会报错。在 <code>/regex/</code> 值中，反斜杠仍按正则表达式规则解释。这些转义可用于 <code>rules</code>、<code>referral</code>、<code>paramRedirects</code> 和 <code>@@</code> 条目。在 JSON 中，每个反斜杠都要写两次：<code>\"$removeparam=\\\\~foo\"</code>。"
+  },
+  "guide_removeparam_filters_subtitle_2": {
+    "message": "修饰符"
+  },
+  "guide_removeparam_filters_p_3": {
+    "message": "修饰符写在值之后，并用逗号分隔。同一修饰符的多个值用 <code>|</code> 分隔；要排除某个值，请在其前面加 <code>~</code>："
+  },
+  "guide_removeparam_filters_th_3": {
+    "message": "修饰符"
+  },
+  "guide_removeparam_filters_cell_5": {
+    "message": "仅当发出请求的页面属于其中之一时适用（如果带有 <code>~</code>，则表示不属于）；也允许正则表达式值"
+  },
+  "guide_removeparam_filters_cell_6": {
+    "message": "仅当请求本身发往其中之一时适用，与发出请求的页面无关"
+  },
+  "guide_removeparam_filters_cell_7": {
+    "message": "仅适用于以下 HTTP 方法：<code>get</code>、<code>head</code>、<code>options</code>、<code>post</code>、<code>put</code>、<code>patch</code>、<code>delete</code>、<code>connect</code>"
+  },
+  "guide_removeparam_filters_cell_8": {
+    "message": "仅当请求发往与页面相同的可注册域名时适用（<code>a.example.com</code> 和 <code>b.example.com</code> 会视为相同），也可用于指定不同的域名"
+  },
+  "guide_removeparam_filters_cell_9": {
+    "message": "相同规则，但比较的是确切主机名，因此子域名会被视为第三方"
+  },
+  "guide_removeparam_filters_cell_10": {
+    "message": "参数名称区分大小写"
+  },
+  "guide_removeparam_filters_cell_11": {
+    "message": "当页面通过 History API 更改自身地址时，跳过此过滤器。也接受 <code>true</code>/<code>false</code>、<code>1</code>/<code>0</code>、<code>yes</code>/<code>no</code>"
+  },
+  "guide_removeparam_filters_p_5": {
+    "message": "例如，<code>||example.com^$removeparam=sid,domain=~partner.com,method=get,third-party</code> 会在 <code>example.com</code> 上移除 <code>sid</code>，但仅适用于由其他网站页面发起的 GET 请求，并且不会在该页面属于 <code>partner.com</code> 时触发。"
+  },
+  "guide_removeparam_filters_item_5": {
+    "message": "<code>@@</code> 条目仅对 <code>$removeparam</code> 过滤器提供保护。像 <code>\"ref\"</code> 这样的普通条目仍会移除参数；要保护此类条目，请使用规则对象的 <code>exceptions</code>。原始规则有自己的 <code>@@…$rawrule=</code> 条目（第 6 章）。"
+  },
+  "guide_removeparam_filters_item_6": {
+    "message": "无论将它列在哪里都无关紧要，而且它不能带有 <code>order</code>。"
+  },
+  "guide_removeparam_filters_item_7": {
+    "message": "其模式会与提供商收到的 URL 匹配，在原始规则运行之前进行检查。即使原始规则删除了某个路径，针对该路径设置的 <code>@@</code> 条目仍然匹配。"
+  },
+  "guide_removeparam_filters_item_8": {
+    "message": "它还会涵盖其他提供商的过滤器（针对由此提供商匹配的页面发出的请求），因此可以方便地从其他位置定义的规则中排除某个网站。"
+  },
+  "guide_raw_rules_p_1": {
+    "message": "原始规则在 <code>rules</code> 之前运行，不区分大小写，并会替换每个匹配项（标志为 <code>gi</code>，或者使用 <code>match-case</code> 时为 <code>g</code>）。在 JSON 中，每个反斜杠都要写两次。"
+  },
+  "guide_raw_rules_p_2": {
+    "message": "原始规则可以使用 <code>$removeparam</code> 过滤器的模式和修饰符，并将 <code>rawrule=</code> 放在末尾。<code>rawrule=</code> 之后的所有内容都是正则表达式："
+  },
+  "guide_raw_rules_p_3": {
+    "message": "模式和修饰符决定规则的运行位置；真正被删除的仍是正则表达式匹配内容。"
+  },
+  "guide_raw_rules_p_4": {
+    "message": "以 <code>@@</code> 开头、以 <code>rawrule=</code> 结尾的条目，会在其模式匹配的位置阻止原始规则运行："
+  },
+  "guide_raw_rules_item_1": {
+    "message": "如果 <code>rawrule=</code> 后面没有内容，它会阻止此提供商在这些 URL 上运行所有原始规则。"
+  },
+  "guide_raw_rules_item_2": {
+    "message": "如果 <code>rawrule=</code> 后面有正则表达式，它会阻止匹配该正则表达式的原始规则。"
+  },
+  "guide_raw_rules_item_3": {
+    "message": "如果将条目写为带有 <code>targetId</code> 的规则对象，它只会阻止具有该 ID 或别名的原始规则。"
+  },
+  "guide_raw_rules_p_5": {
+    "message": "若要跳过整个提供商，请改用 <code>exceptions</code>。"
+  },
+  "guide_exceptions_p_1": {
+    "message": "如果 URL 匹配 <code>exceptions</code> 中的某一项，则此请求不会运行该提供商的任何规则。条目可以是与完整 URL 匹配的正则表达式，也可以是以 <code>|</code> 开头的域名模式："
+  },
+  "guide_exceptions_p_2": {
+    "message": "例外不区分大小写。若要跳过单条规则而非整个提供商，请为该规则设置自己的 <code>exceptions</code>（第 9 章）。"
+  },
+  "guide_redirects_p_1": {
+    "message": "URL 中最先出现的匹配参数会生效。对于 <code>https://site.example/away?redirect=https://real.example/page</code>，请求会转到 <code>https://real.example/page</code>。"
+  },
+  "guide_redirects_subtitle_1": {
+    "message": "有效的重定向目标"
+  },
+  "guide_redirects_p_2": {
+    "message": "只有目标为带主机名的绝对 <code>http</code> 或 <code>https</code> 地址时才会重定向。检查会在预处理器运行和百分号解码之后进行。目标无效时，该条目会视为不匹配：不会发生重定向，提供商的后续步骤会在未更改的 URL 上运行。"
+  },
+  "guide_redirects_th_1": {
+    "message": "目标"
+  },
+  "guide_redirects_th_2": {
+    "message": "是否重定向？"
+  },
+  "guide_redirects_cell_1": {
+    "message": "是"
+  },
+  "guide_redirects_cell_2": {
+    "message": "是，转到 <code>https://real.example/page</code>"
+  },
+  "guide_redirects_cell_3": {
+    "message": "否：协议不是 <code>http</code> 或 <code>https</code>"
+  },
+  "guide_redirects_p_3": {
+    "message": "原始规则如果生成的结果与输入 URL 的协议、主机或端口不同，也会视为重定向，即使它只删除了文本也是如此：从 <code>https://secure-bank.example/</code> 中删除 <code>secure-</code> 后会转到另一个网站。它需要有效目标，并且远程规则列表还需要获得 <code>redirect</code> 批准（第 15 章）。否则规则会保持 URL 不变。"
+  },
+  "guide_rule_objects_p_1": {
+    "message": "任何列表中的任何条目都可以写成对象，而不是字符串。若规则需要稳定 ID、默认关闭、改写而非移除，或仅在某些情况下运行，请使用对象："
+  },
+  "guide_rule_objects_cell_1": {
+    "message": "必填。你原本会在该列表中写入的纯文本条目。"
+  },
+  "guide_rule_objects_cell_2": {
+    "message": "稳定名称（字母、数字、<code>-</code>、<code>_</code>），用于开启或关闭规则（第 14 章）。"
+  },
+  "guide_rule_objects_cell_3": {
+    "message": "规则之前使用过的 ID，因此使用旧 ID 保存的设置在重命名后仍然有效。"
+  },
+  "guide_rule_objects_cell_4": {
+    "message": "改写而非移除；<code>§1§</code>、<code>§2§</code> 等代表捕获的值。"
+  },
+  "guide_rule_objects_cell_5": {
+    "message": "先转换捕获的值。"
+  },
+  "guide_rule_objects_cell_6": {
+    "message": "仅适用于这些请求类型，例如 <code>[\"main_frame\"]</code>。没有请求的清理操作（<em>复制不含跟踪信息的链接</em>、链接清理器、History API 更改）按 <code>main_frame</code> 处理。"
+  },
+  "guide_rule_objects_cell_7": {
+    "message": "此规则不运行的 URL（正则表达式）。"
+  },
+  "guide_rule_objects_cell_9": {
+    "message": "在所属阶段中提前或延后运行规则（第 13 章）。"
+  },
+  "guide_rule_objects_cell_10": {
+    "message": "<code>true</code>：<code>rules</code> 中的规则也会计为引荐营销规则（第 10 章）。"
+  },
+  "guide_rule_objects_cell_11": {
+    "message": "对此规则单独设置同名的提供商开关。它优先于提供商的值和文件默认值。"
+  },
+  "guide_rule_objects_cell_12": {
+    "message": "<code>false</code>：规则默认关闭。"
+  },
+  "guide_rule_objects_cell_13": {
+    "message": "供阅读文件的人查看的备注；必须是字符串。"
+  },
+  "guide_rule_objects_cell_14": {
+    "message": "仅适用于 <code>@@…$rawrule=</code> 条目：要阻止的原始规则 ID。"
+  },
+  "guide_rule_objects_p_2": {
+    "message": "此处 <code>?token=abc123</code> 会变为 <code>?token=clean-abc123</code>。每个请求最多改写一次，因此不会反复包装该值。"
+  },
+  "guide_referral_marketing_p_1": {
+    "message": "<code>referral</code> 使用与 <code>rules</code> 相同的条目。只有关闭<em>保留引荐营销参数</em>时这些条目才会运行，因此开启该选项后联盟链接仍能正常工作："
+  },
+  "guide_referral_marketing_p_2": {
+    "message": "规则可以留在 <code>rules</code> 中，同时计为引荐营销规则，方法是设置 <code>\"referral\": true</code>。不要在 <code>rules</code> 和 <code>referral</code> 中重复填写相同文本；编辑器会对此发出警告。"
+  },
+  "guide_request_types_cell_1": {
+    "message": "单条规则对象处理的请求类型（也可在 <code>defaults</code> 中设置）"
+  },
+  "guide_request_types_p_1": {
+    "message": "请求类型使用浏览器所用的名称：<code>main_frame</code>（页面）、<code>sub_frame</code>（框架）、<code>xmlhttprequest</code>、<code>script</code>、<code>image</code> 等。过滤器修饰符将前两种称为 <code>document</code> 和 <code>subdocument</code>。"
+  },
+  "guide_request_types_p_2": {
+    "message": "请求类型只能在规则中设置：设置中没有请求类型列表。如果没有设置这些类型，规则会清理所有请求类型。"
+  },
+  "guide_defaults_th_1": {
+    "message": "每条规则的默认值……"
+  },
+  "guide_defaults_cell_1": {
+    "message": "<code>active</code>；设为 <code>false</code> 会关闭所有规则，除非规则自身设置 <code>\"active\": true</code>"
+  },
+  "guide_defaults_item_1": {
+    "message": "规则自身的值始终优先；规则的 <code>exceptions</code> 会替代默认列表，而不是附加到该列表。"
+  },
+  "guide_defaults_item_2": {
+    "message": "默认值适用于 <code>rules</code>、<code>rawRules</code>、<code>referral</code>、<code>redirections</code> 和 <code>paramRedirects</code>。提供商自己的 <code>exceptions</code> 列表保持不变。<code>$redirect=</code> 条目只使用 <code>active</code>。"
+  },
+  "guide_defaults_item_4": {
+    "message": "对于 <code>block</code>，默认的 <code>resourceTypes</code> 和 <code>exceptions</code> 也会限制阻止操作。"
+  },
+  "guide_defaults_subtitle_1": {
+    "message": "自定义默认值"
+  },
+  "guide_defaults_p_2": {
+    "message": "在自定义规则编辑器中，打开<em>管理规则默认值</em>会显示一个表单，你可以在其中设置自己的 <code>defaults</code> 块，并选择替换哪些文件自身的默认值："
+  },
+  "guide_defaults_item_6": {
+    "message": "<em>每个来源各自的默认值</em>（默认）：每个文件使用自己的 <code>defaults</code>。"
+  },
+  "guide_defaults_item_7": {
+    "message": "<em>内置和远程规则使用你的默认值</em>：内置规则和远程规则使用你的默认值；自定义规则保留自己的默认值。"
+  },
+  "guide_defaults_item_8": {
+    "message": "<em>所有规则使用你的默认值</em>：所有规则都使用你的默认值。"
+  },
+  "guide_defaults_p_3": {
+    "message": "同一表单也可以编辑内置规则和每个已加载远程列表的默认值。编辑内容会保存在扩展程序中，而不会写入文件；选择<em>重置为文件默认值</em>即可清除编辑内容。<em>从来源合并…</em>可合并你勾选的来源默认值；保存前不会存储任何更改。"
+  },
+  "guide_processing_order_title_1": {
+    "message": "13. URL 的处理流程"
+  },
+  "guide_processing_order_item_1": {
+    "message": "先处理 <code>redirections</code>，再处理 <code>paramRedirects</code>：匹配且目标有效时，会重定向请求。"
+  },
+  "guide_processing_order_item_2": {
+    "message": "<code>rules</code> 和 <code>referral</code> 会移除或改写参数。"
+  },
+  "guide_processing_order_item_3": {
+    "message": "运行 <code>$removeparam</code> 过滤器，但 <code>@@</code> 条目所保留的参数除外。"
+  },
+  "guide_processing_order_p_1": {
+    "message": "第一个更改、重定向或阻止 URL 的提供商会获胜。新 URL 随后会再次经过相同步骤（请参阅<a href=\"#termination\">处理何时停止</a>）。"
+  },
+  "guide_processing_order_subtitle_1": {
+    "message": "运行顺序和 <code>order</code>"
+  },
+  "guide_processing_order_p_2": {
+    "message": "第 4 步和第 5 步会根据以下规则依次共同排序："
+  },
+  "guide_processing_order_item_4": {
+    "message": "<strong>原始规则始终最先运行。</strong>没有 <code>order</code> 可以让 <code>rules</code> 条目排到原始规则之前。必须在原始规则前执行的清理操作本身也必须是原始规则。"
+  },
+  "guide_processing_order_item_5": {
+    "message": "<strong>在同一阶段中，带有 <code>order</code> 的规则会排在没有该值的规则之前，</strong>数值较小的优先。允许负数和小数。<code>order: 10</code> 并不表示“第十位”：它表示排在该阶段中小于 10 的有序规则之后、所有无序规则之前。"
+  },
+  "guide_processing_order_item_6": {
+    "message": "<strong>然后按列表排序：</strong>先是 <code>rules</code>，再是标记为 <code>\"referral\": true</code> 的 <code>rules</code> 对象，最后是 <code>referral</code>。"
+  },
+  "guide_processing_order_item_7": {
+    "message": "<strong>最后按列表中的位置排序。</strong>每个条目都会保留自己的位置，包括写成 <code>\"3\"</code> 或 <code>\"20\"</code> 的条目。"
+  },
+  "guide_processing_order_p_3": {
+    "message": "此处会先改写令牌，然后移除 <code>utm_source</code>，尽管令牌排在第二位："
+  },
+  "guide_processing_order_p_4": {
+    "message": "已关闭的规则会被忽略。<code>$removeparam</code> 过滤器和 <code>@@</code> 条目不参与此排序，也不能设置 <code>order</code>，包括 <code>null</code>；过滤器始终最后运行。"
+  },
+  "guide_processing_order_subtitle_2": {
+    "message": "相同文本出现两次"
+  },
+  "guide_processing_order_p_5": {
+    "message": "同一分组中如果有两个条目的 <code>matchPattern</code> 文本相同，它们就算作同一条规则。分组为原始组（<code>rawRules</code>）、字段组（未标记为引荐的 <code>rules</code>）和引荐组（标记为引荐的 <code>rules</code> 对象，然后是 <code>referral</code>）。规则列表合并时最容易出现这种情况。"
+  },
+  "guide_processing_order_item_8": {
+    "message": "最后一个未关闭的定义会生效，并保留其所有键。"
+  },
+  "guide_processing_order_item_9": {
+    "message": "如果生效规则没有自己的 <code>order</code>，它会采用第一个定义的位置以及最接近的较早 <code>order</code>。<code>\"order\": null</code> 表示不排序，并会清除继承的排序值。"
+  },
+  "guide_processing_order_item_10": {
+    "message": "被替换定义的 ID 和别名也可以用于关闭或启用生效规则。"
+  },
+  "guide_processing_order_item_11": {
+    "message": "引荐营销规则运行时，引荐条目会替换文本相同的字段条目。"
+  },
+  "guide_processing_order_item_12": {
+    "message": "文本相同的原始规则和字段规则不会冲突；两者都会运行。"
+  },
+  "guide_processing_order_p_6": {
+    "message": "同一个列表中，不同条目如果文本相同就会报错；完全重复的条目会发出警告。"
+  },
+  "guide_processing_order_subtitle_3": {
+    "message": "处理何时停止"
+  },
+  "guide_processing_order_item_13": {
+    "message": "每个请求最多运行 10 个循环；达到上限后会使用当前 URL。"
+  },
+  "guide_processing_order_item_14": {
+    "message": "每个请求中，带有 <code>replacePattern</code> 的规则最多应用一次。"
+  },
+  "guide_processing_order_item_15": {
+    "message": "不会更改 URL 的步骤不会启动新循环。"
+  },
+  "guide_rule_ids_title_1": {
+    "message": "14. 规则 ID 和启用/关闭开关"
+  },
+  "guide_rule_ids_p_1": {
+    "message": "每条规则都有 ID。未设置 <code>id</code> 的规则会根据所属列表和文本生成 ID：例如 <code>rules</code> 中的 <code>\"utm_source\"</code> 会变为 <code>field-utm-source</code>。更改规则文本会改变生成的 ID，原本已关闭的规则随后会重新启用。如果规则在编辑后也必须保留启用/关闭状态，请为其设置自己的 <code>id</code>；重命名时，请在 <code>aliases</code> 中列出旧 ID。"
+  },
+  "guide_rule_ids_p_2": {
+    "message": "规则通过提供商和 ID 的组合来启用或关闭，例如 <code>shop::session-token</code>，因此两个提供商可以使用相同的 ID。自定义规则编辑器也可能使用提供商模式保存设置，例如 <code>domainPattern:||shop.example^::session-token</code>；两种形式都有效。"
+  },
+  "guide_rule_ids_item_1": {
+    "message": "在同一提供商中，每个 ID 和别名都必须不同。生成的 ID 也计入其中。"
+  },
+  "guide_rule_ids_item_2": {
+    "message": "ID 不能包含冒号。"
+  },
+  "guide_rule_ids_item_3": {
+    "message": "在未指定提供商的情况下，仅用裸 ID 保存的设置不会关闭任何规则；请在自定义规则编辑器中再次关闭该规则。"
+  },
+  "guide_remote_rules_title_1": {
+    "message": "15. 远程规则列表"
+  },
+  "guide_remote_rules_subtitle_1": {
+    "message": "重定向和阻止需要你的批准"
+  },
+  "guide_remote_rules_p_2": {
+    "message": "加载时会根据远程列表的内容判断它能执行哪些操作："
+  },
+  "guide_remote_rules_th_1": {
+    "message": "功能"
+  },
+  "guide_remote_rules_th_2": {
+    "message": "列表包含以下内容时即可使用"
+  },
+  "guide_remote_rules_th_3": {
+    "message": "加载时启用"
+  },
+  "guide_remote_rules_cell_1": {
+    "message": "包含 <code>rules</code>、<code>rawRules</code> 或 <code>referral</code> 条目，或 <code>$removeparam</code> 过滤器"
+  },
+  "guide_remote_rules_cell_2": {
+    "message": "包含带有 <code>replacePattern</code> 的条目"
+  },
+  "guide_remote_rules_cell_3": {
+    "message": "包含提供商 <code>exceptions</code> 条目或 <code>@@</code> 条目"
+  },
+  "guide_remote_rules_cell_4": {
+    "message": "包含 <code>redirections</code> 或 <code>paramRedirects</code> 条目，或 <code>redirectTab</code>"
+  },
+  "guide_remote_rules_cell_5": {
+    "message": "批准后"
+  },
+  "guide_remote_rules_cell_6": {
+    "message": "包含 <code>\"block\": true</code> 的提供商"
+  },
+  "guide_remote_rules_p_3": {
+    "message": "请在“远程规则状态”中为每个列表批准 <code>redirect</code> 和 <code>block</code>。批准前，该列表的重定向和阻止操作会保持关闭，其原始规则也无法将 URL 发送到其他网站；列表的其他功能会立即生效。更新添加新功能时，也需要等待批准。内置和自定义规则始终拥有全部功能。"
+  },
+  "guide_remote_rules_subtitle_2": {
+    "message": "过载模式"
+  },
+  "guide_remote_rules_p_4": {
+    "message": "通常，包含提供商的远程列表会替代内置规则；仅包含 <code>patches</code> 的列表则会应用于内置规则。启用<em>启用过载模式</em>后，列表会一起加载，并使用以下三种策略之一："
+  },
+  "guide_remote_rules_item_1": {
+    "message": "<em>仅补丁模式</em>：将远程列表的补丁应用于内置规则；不包含远程提供商。"
+  },
+  "guide_remote_rules_item_2": {
+    "message": "<em>补丁模式 + 合并</em>：合并内置和远程提供商，然后应用补丁。"
+  },
+  "guide_remote_rules_item_3": {
+    "message": "<em>无补丁模式 + 合并</em>：合并提供商并跳过补丁。"
+  },
+  "guide_remote_rules_p_5": {
+    "message": "合并时，远程列表会按照列出的顺序彼此合并，然后再与内置规则合并（内置规则优先）。仅当提供商的 <code>domainPatterns</code>（或 <code>regexPattern</code>）以及 <code>methods</code>、<code>resourceTypes</code>、<code>block</code> 和 <code>redirectTab</code> 均相同时，才会合并这些提供商；其 <code>rules</code>、<code>rawRules</code> 和 <code>referral</code> 会合并在一起，并根据<a href=\"#same-text-twice\">相同文本出现两次</a>中的规则决定运行哪个副本。“远程规则状态”会将每条被替换规则列为提示。"
+  },
+  "guide_remote_rules_subtitle_3": {
+    "message": "规则补丁"
+  },
+  "guide_remote_rules_p_7": {
+    "message": "远程列表可以在顶层 <code>patches</code> 数组中替换已加载的单条规则，而不必发布完整副本："
+  },
+  "guide_remote_rules_cell_7": {
+    "message": "必填。要替换的规则，格式与其启用/关闭键相同：<code>providerKey::id</code>、<code>domainPattern:&lt;pattern&gt;::id</code> 或 <code>regexPattern:&lt;regex&gt;::id</code>。"
+  },
+  "guide_remote_rules_cell_8": {
+    "message": "必填。可选 <code>rules</code>、<code>referral</code>、<code>rawRules</code>、<code>exceptions</code>、<code>redirections</code> 或 <code>paramRedirects</code>。"
+  },
+  "guide_remote_rules_cell_9": {
+    "message": "必填。新规则，可以是纯文本条目或规则对象。"
+  },
+  "guide_remote_rules_cell_10": {
+    "message": "供阅读文件的人查看的备注。"
+  },
+  "guide_remote_rules_item_4": {
+    "message": "补丁会在远程列表合并后、自定义规则之前运行。仅包含 <code>patches</code> 的文件不需要 <code>providers</code>。"
+  },
+  "guide_remote_rules_item_5": {
+    "message": "合并可能会重命名提供商，因此始终能找到它们的形式是 <code>domainPattern:</code> 或 <code>regexPattern:</code>。"
+  },
+  "guide_remote_rules_item_6": {
+    "message": "替换规则会保留旧规则的 ID，或将旧 ID 设为别名，因此原有启用/关闭设置仍然有效。"
+  },
+  "guide_remote_rules_item_7": {
+    "message": "重定向补丁需要等待列表获得 <code>redirect</code> 批准。目标无法匹配任何内容的补丁不会产生更改。"
+  },
+  "guide_remote_rules_item_8": {
+    "message": "“远程规则状态”会将每个补丁列为已应用、不匹配或已跳过。"
+  },
+  "guide_whitelist_title_1": {
+    "message": "16. 规则和白名单"
+  },
+  "guide_whitelist_p_1": {
+    "message": "白名单独立于提供商的 <code>exceptions</code>：其中列出你告知 Linkumori 不要处理的网站，无需使用任何规则文件。条目示例：<code>example.com</code>、<code>*.example.com</code>（该网站及其子域名）或 <code>example.*</code>（任意后缀）。将页面加入白名单后，其加载的所有内容也会受到保护。"
+  },
+  "guide_examples_title_1": {
+    "message": "17. 完整示例"
+  },
+  "guide_checking_title_1": {
+    "message": "18. 检查规则"
+  },
+  "guide_checking_p_1": {
+    "message": "自定义规则编辑器会在保存或导入时检查规则，<code>node linkumori.js lint-rules &lt;file&gt;</code> 会执行相同的检查。除了无效 JSON 和无效正则表达式，它还会拒绝那些虽然可以加载、却会悄悄产生错误行为的规则，例如："
+  },
+  "guide_checking_item_1": {
+    "message": "未知字段、键和修饰符"
+  },
+  "guide_check_7": {
+    "message": "<code>cln</code> 值不是 <code>\"1.0\"</code>"
+  },
+  "guide_check_8": {
+    "message": "同一提供商中重复使用的 ID 或别名"
+  },
+  "guide_checking_item_2": {
+    "message": "同一个列表中有两条不同的规则文本相同"
+  },
+  "guide_checking_item_3": {
+    "message": "<code>$removeparam</code> 过滤器或 <code>@@</code> 条目上设置了 <code>order</code>，包括 <code>null</code>"
+  },
+  "guide_check_9": {
+    "message": "<code>$redirect=</code> 地址不是 <code>http</code> 或 <code>https</code>"
+  },
+  "guide_check_10": {
+    "message": "在 <code>$removeparam</code> 名称中，反斜杠后跟了不允许转义的字符"
+  },
+  "guide_checking_p_2": {
+    "message": "它还会提示完全重复的条目，以及同时出现在 <code>rules</code> 和 <code>referral</code> 中的相同文本。如果保存失败，消息会指出提供商、列表和条目。"
+  },
+  "guide_toc_search": {
+    "message": "筛选章节"
+  },
+  "guide_toc_no_results": {
+    "message": "没有匹配的章节。"
+  },
+  "custom_rules_editor_syntax_redirect_entry_format": {
+    "message": "$WHERE$: 以 \"|\" 开头的重定向必须采用以下格式：\"||example.com^$redirect=https://target/\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: redirections[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_redirect_target_not_http": {
+    "message": "$WHERE$: $redirect= 目标必须是绝对 http 或 https URL",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: redirections[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_must_be_object": {
+    "message": "$WHERE$ 必须是对象",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0].preprocessors[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_preprocessor_type_empty": {
+    "message": "$WHERE$.type 必须是非空字符串",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0].preprocessors[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_preprocessor_type_unsupported": {
+    "message": "$WHERE$.type 必须是以下之一：$TYPES$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0].preprocessors[0]"
+      },
+      "types": {
+        "content": "$2",
+        "example": "urlEncode, urlDecode"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_preprocessor_inputs": {
+    "message": "$WHERE$.inputs 必须是正整数数组",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0].preprocessors[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_preprocessors_too_many": {
+    "message": "$WHERE$.preprocessors 最多只能有 $MAX$ 个步骤",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      },
+      "max": {
+        "content": "$2",
+        "example": "16"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_default_scheme_invalid": {
+    "message": "$WHERE$.defaultScheme 必须是 \"https\" 或 \"http\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_default_scheme_no_effect": {
+    "message": "$WHERE$.defaultScheme 在 $FIELD$ 中不起作用；它仅适用于 $LISTS$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "field": {
+        "content": "$2",
+        "example": "rawRules"
+      },
+      "lists": {
+        "content": "$3",
+        "example": "rules, referral"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_decode_target_not_boolean": {
+    "message": "$WHERE$.decodeTarget 必须是布尔值",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_decode_target_no_effect": {
+    "message": "$WHERE$.decodeTarget 在 $FIELD$ 中不起作用；它仅适用于 $LISTS$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "field": {
+        "content": "$2",
+        "example": "rawRules"
+      },
+      "lists": {
+        "content": "$3",
+        "example": "rules, referral"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_rule_must_be_string_or_object": {
+    "message": "$WHERE$ 必须是字符串或规则对象",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_match_pattern_not_string": {
+    "message": "$WHERE$.matchPattern 必须是字符串",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_replace_pattern_not_string": {
+    "message": "$WHERE$.replacePattern 必须是字符串",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_target_id_not_rule_id": {
+    "message": "$WHERE$.targetId 必须是规则 ID",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_target_id_only_raw_rules": {
+    "message": "$WHERE$.targetId 仅适用于 rawRules 中的 \"@@…$rawrule=\" 例外项",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_flags_not_string": {
+    "message": "$WHERE$.flags 必须是字符串（例如 \"i\" 这样的正则标志）",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_referral_not_boolean": {
+    "message": "$WHERE$.referral 必须为 true 或 false",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_referral_no_effect": {
+    "message": "$WHERE$.referral 在 $FIELD$ 中不起作用；它仅适用于 $LISTS$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "field": {
+        "content": "$2",
+        "example": "rawRules"
+      },
+      "lists": {
+        "content": "$3",
+        "example": "rules, referral"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_order_not_number": {
+    "message": "$WHERE$.order 必须是数字或 null",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_order_no_effect_in_list": {
+    "message": "$WHERE$.order 在 $FIELD$ 中不起作用；它仅适用于 $LISTS$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: exceptions[0]"
+      },
+      "field": {
+        "content": "$2",
+        "example": "exceptions"
+      },
+      "lists": {
+        "content": "$3",
+        "example": "rules, rawRules, referral"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_order_no_effect_on_filter": {
+    "message": "$WHERE$.order 对 $removeparam 过滤器或 \"@@\" 条目不起作用；它们始终在其他规则之后运行",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_active_not_boolean": {
+    "message": "$WHERE$.active 必须是布尔值",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_id_not_string": {
+    "message": "$WHERE$.id 必须是字符串",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_id_pattern": {
+    "message": "$WHERE$.id 必须匹配 $PATTERN$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      },
+      "pattern": {
+        "content": "$2",
+        "example": "^[a-z0-9][a-z0-9_-]*$"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_aliases_pattern": {
+    "message": "$WHERE$.aliases 必须是匹配 $PATTERN$ 的 ID 列表",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      },
+      "pattern": {
+        "content": "$2",
+        "example": "^[a-z0-9][a-z0-9_-]*$"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_aliases_contain_own_id": {
+    "message": "$WHERE$.aliases 不得包含规则自身的 ID",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_description_not_string": {
+    "message": "$WHERE$.description 必须是字符串",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_history_bypass_not_boolean": {
+    "message": "$WHERE$.cleanHistory 必须是布尔值",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_exceptions_not_strings": {
+    "message": "$WHERE$.exceptions 必须是字符串数组",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_resource_types_not_strings": {
+    "message": "$WHERE$.resourceTypes 必须是字符串数组",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_preprocessors_not_array": {
+    "message": "$WHERE$.preprocessors 必须是数组",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_unknown_field": {
+    "message": "$WHERE$：未知字段 \"$FIELD$\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example"
+      },
+      "field": {
+        "content": "$2",
+        "example": "domainPattern"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_param_redirect_exception": {
+    "message": "$WHERE$ 以 \"@@\" 开头，该写法仅适用于 rules 和 referral 中的 $removeparam 过滤器；请改用规则对象的 \"exceptions\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: paramRedirects[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_unknown_removeparam_option": {
+    "message": "$WHERE$ 包含未知的 $removeparam 选项 \"$OPTION$\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      },
+      "option": {
+        "content": "$2",
+        "example": "frist-party"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_single_pipe": {
+    "message": "$WHERE$：\"$PATTERN$\" 以单个 \"|\" 开头，因此只会匹配字面上以 \"$REST$\" 开头的 URL，但不存在这样的 URL（URL 以 \"https://\" 开头）。要匹配域名，请使用 \"||$REST$\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: domainPatterns[0]"
+      },
+      "pattern": {
+        "content": "$2",
+        "example": "|example.com^"
+      },
+      "rest": {
+        "content": "$3",
+        "example": "example.com^"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_target_id_needs_exception": {
+    "message": "$WHERE$ 包含 \"targetId\"，但它仅适用于例外项；请让 matchPattern 以 \"@@\" 开头（例如 \"@@||example.com^$rawrule=\"）",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_target_id_and_regex": {
+    "message": "$WHERE$ 同时包含 \"targetId\" 和 \"rawrule=\" 后的正则表达式；请只使用其中一个",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_target_id_unknown": {
+    "message": "$WHERE$ 的 targetId \"$ID$\" 在此提供者中没有对应 ID 或别名的 raw rule",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "id": {
+        "content": "$2",
+        "example": "ref-strip"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_exception_regex_unknown": {
+    "message": "$WHERE$ 是针对 \"$REGEX$\" 的 \"@@\" 例外项，但此提供者没有任何 raw rule 使用该正则表达式。请为规则指定 ID，并改用 \"targetId\" 指向它",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "regex": {
+        "content": "$2",
+        "example": "\\/ref=[^/?]*"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_exception_key_no_effect": {
+    "message": "$WHERE$ 是一个 \"@@\" 例外项，因此 \"$KEY$\" 不会产生任何效果",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "key": {
+        "content": "$2",
+        "example": "replacePattern"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_raw_rule_missing_regex": {
+    "message": "$WHERE$ 的 \"rawrule=\" 后没有内容；这里需要要删除的正则表达式",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_raw_rule_invalid_regex": {
+    "message": "$WHERE$ 的 \"rawrule=\" 后有无效的正则表达式：$ERROR$",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rawRules[0]"
+      },
+      "error": {
+        "content": "$2",
+        "example": "Unterminated group"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_redirect_capture_groups": {
+    "message": "$WHERE$ 有 $GROUPS$ 个捕获组；目标 URL 周围必须恰好有一个括号组 \"( … )\"（其他组请写成 \"(?: … )\"）",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: redirections[0]"
+      },
+      "groups": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_rule_id_reused": {
+    "message": "$PROVIDER$ 在 $WHERE$ 中重复使用规则 ID \"$ID$\"；首次使用位置：$FIRST$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Example"
+      },
+      "id": {
+        "content": "$2",
+        "example": "field-utm"
+      },
+      "where": {
+        "content": "$3",
+        "example": "rules[2]"
+      },
+      "first": {
+        "content": "$4",
+        "example": "rules[0]"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_provider_not_object": {
+    "message": "$PROVIDER$ 必须是 JSON 对象",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Example"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_list_not_array": {
+    "message": "$PROVIDER$：$FIELD$ 必须是数组",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Example"
+      },
+      "field": {
+        "content": "$2",
+        "example": "rules"
+      }
+    }
+  },
+  "custom_rules_editor_syntax_unknown_key": {
+    "message": "$WHERE$ 包含未知键 \"$KEY$\"",
+    "placeholders": {
+      "where": {
+        "content": "$1",
+        "example": "Example: rules[0]"
+      },
+      "key": {
+        "content": "$2",
+        "example": "matchpattern"
+      }
+    }
+  },
+  "report_error_processing_url": {
+    "message": "处理 URL 时出错：$1"
+  },
+  "report_error_initializing_page": {
+    "message": "初始化页面时出错：$1"
+  },
+  "troubleshooter_error_invalid_tab": {
+    "message": "无效标签页"
+  },
+  "troubleshooter_error_search_running": {
+    "message": "此标签页已有规则搜索正在运行"
+  },
+  "troubleshooter_error_no_pause_check": {
+    "message": "此标签页没有正在运行的暂停检查"
+  },
+  "troubleshooter_error_rules_loading": {
+    "message": "规则仍在加载。请稍后重试。"
+  },
+  "troubleshooter_error_no_switchable_rules": {
+    "message": "此页面上触发的规则均无法关闭。"
+  },
+  "troubleshooter_error_switch_off_failed": {
+    "message": "无法关闭这些规则"
+  },
+  "troubleshooter_error_no_search": {
+    "message": "此标签页没有正在运行的规则搜索"
+  },
+  "troubleshooter_error_no_found_rule": {
+    "message": "此标签页没有可跳过的已找到规则"
+  },
+  "troubleshooter_error_download_unavailable": {
+    "message": "无法下载"
+  },
+  "troubleshooter_error_capture_save_failed": {
+    "message": "无法将录制内容保存到会话存储"
+  },
+  "troubleshooter_unknown_rule": {
+    "message": "未知规则"
+  },
+  "troubleshooter_error_unknown": {
+    "message": "未知错误"
+  },
+  "troubleshooter_error_export_failed": {
+    "message": "导出失败"
+  },
+  "popup_whitelist_input_label": {
+    "message": "域名或 IP 地址"
+  },
+  "popup_whitelist_input_hint": {
+    "message": "输入域名、*.example.com 或 IP 地址。保存时，国际化域名会转换为 Punycode。"
+  },
+  "popup_whitelist_scope_hint": {
+    "message": "常规白名单会跳过所有 URL 清理；History API 白名单仅跳过同一页面内导航后的清理。"
+  },
+  "popup_whitelist_punycode_preview": {
+    "message": "Punycode: $1"
+  },
+  "provider_import_show_more_rule_activations": {
+    "message": "显示更多规则"
+  },
+  "guide_page_title": {
+    "message": "Linkumori 规则格式：从入门到进阶指南"
+  },
+  "guide_source_intro_p_1": {
+    "message": "Linkumori 使用 CLN 1.0 数据模型。扩展、远程文件、自定义文件以及导入和导出中的规则均为 JSON 格式。"
+  },
+  "guide_source_intro_p_2": {
+    "message": "内置源文件使用 YAML 编写，并由 CLI 导出为 JSON。规则文件会告诉 Linkumori 两件事："
+  },
+  "guide_source_list_1": {
+    "message": "一组规则适用于哪些网站。"
+  },
+  "guide_source_list_2": {
+    "message": "Linkumori 应在这些网站上移除或更改什么。"
+  },
+  "guide_file_json_basics": {
+    "message": "在 JSON 中，每个名称和值字符串都要用双引号括起来，项目之间用逗号分隔，最后一项后面不要加逗号：<code>\"rules\": [\"utm_source\", \"fbclid\"]</code>。格式键是 <code>cln</code>，不是 <code>version</code>。"
+  },
+  "guide_pat_scheme": {
+    "message": "所有使用该协议的 URL；<code>http*</code> 表示 <code>http</code> 和 <code>https</code>。"
+  },
+  "guide_pattern_details_title": {
+    "message": "匹配细节"
+  },
+  "guide_pattern_details_1": {
+    "message": "<code>||host</code> 后面的模式必须紧接主机名：<code>||example.com^foo/</code> 匹配 <code>example.com/foo/</code>，但不匹配 <code>example.com/xfoo/</code> 或 <code>example.com/a/foo/</code>。"
+  },
+  "guide_pattern_details_2": {
+    "message": "端口不会被跳过：<code>||example.com/go</code> 不匹配 <code>example.com:8080/go</code>，但仅匹配主机名的 <code>||example.com^</code> 可以。"
+  },
+  "guide_pattern_details_3": {
+    "message": "<code>^</code> 紧挨在 <code>/</code> 前面时不匹配任何字符：<code>||example.com^/path</code> 表示该主机下路径以 <code>/path</code> 开头。"
+  },
+  "guide_pattern_details_4": {
+    "message": "<code>||example.com</code> 后面没有内容时，匹配会在主机名处结束，例如 <code>||example.com^</code>，因此不会匹配 <code>example.com.evil.org</code>。在 <code>||</code> 后面包含更多主机名字符的模式，例如 <code>||amazon.*&amp;tag=</code>，则按原样匹配。"
+  },
+  "guide_pattern_details_5": {
+    "message": "末尾的点号（例如 <code>||www.amazon.</code>）表示主机名以这些标签开头：它匹配 <code>www.amazon.de</code> 和 <code>www.amazon.co.uk</code>，但不匹配 <code>www.amazonx.de</code>。"
+  },
+  "guide_pattern_details_6": {
+    "message": "主机名其他位置的 <code>*</code>（例如 <code>||ipv6.example.com*/search?</code>）是普通通配符。"
+  },
+  "guide_pattern_details_7": {
+    "message": "<code>/regex/</code> 模式区分大小写；添加 <code>i</code>（例如 <code>/shop\\.example/i</code>）即可忽略大小写。"
+  },
+  "guide_removing_parameters_p_4": {
+    "message": "先尝试解码后的名称，然后尝试原样名称；<code>$removeparam</code> 过滤器及其 <code>@@</code> 例外也遵循相同规则。片段名称在没有 <code>=</code>（例如页面锚点 <code>#section-2</code>）、以 <code>?</code> 开头、无法解码或解码一次后仍含转义序列时，会保持原样。"
+  },
+  "guide_removeparam_filters_item_9": {
+    "message": "过滤器只能有一个 <code>removeparam</code>；出现第二个时过滤器无效。"
+  },
+  "guide_redirect_decoding_p_4": {
+    "message": "例如，<code>?q=https://click.example/CL0/https:%252F%252Fsite.example%252F%253Fa%253D1</code> 会重定向到 <code>https://click.example/CL0/https:%2F%2Fsite.example%2F%3Fa%3D1</code>：跟踪器路径中携带的链接仍保持编码状态，其中的 <code>%3F</code> 不会变成查询字符串。"
+  },
+  "guide_redirect_decoding_p_5": {
+    "message": "<code>real.example/page</code> 只有在第一个 <code>/</code>、<code>?</code> 或 <code>#</code> 之前的文本是带点号的主机名或带方括号的 IPv6 地址（可带端口）时，才会被补全。<code>defaultScheme</code> 能补全的目标在解码时视为绝对地址，因此其中的转义序列会保留。固定的 <code>$redirect=</code> 目标必须始终是绝对地址。"
+  },
+  "guide_redirect_control_title": {
+    "message": "控制字符"
+  },
+  "guide_redirect_control_p_1": {
+    "message": "包含原始控制字符（U+0000 到 U+001F，或 U+007F）的捕获值无效。这包括 <code>redirections</code> 正则表达式的每个捕获组、<code>paramRedirects</code> 条目选取的值，以及原始规则 <code>replacePattern</code> 使用的捕获组。无效捕获视为不匹配：重定向条目会被跳过，原始规则则保留该匹配内容不变。解码后含有控制字符的目标同样无效，因此 <code>%0A</code> 或 <code>%09</code> 不会到达浏览器。"
+  },
+  "guide_redirect_tests_title": {
+    "message": "重定向测试用例"
+  },
+  "guide_redirect_tests_p_1": {
+    "message": "对于匹配 <code>site.example</code> 且设置了 <code>\"paramRedirects\": [\"redirect\"]</code> 的提供者："
+  },
+  "guide_redirect_tests_th_1": {
+    "message": "请求 URL"
+  },
+  "guide_redirect_tests_th_2": {
+    "message": "结果"
+  },
+  "guide_redirect_tests_cell_1": {
+    "message": "重定向到 <code>https://real.example/page</code>。"
+  },
+  "guide_redirect_tests_cell_2": {
+    "message": "不重定向。"
+  },
+  "guide_redirect_tests_cell_3": {
+    "message": "不重定向；设置 <code>\"defaultScheme\": \"https\"</code> 后，会重定向到 <code>https://real.example/page</code>。"
+  },
+  "guide_redirect_tests_cell_4": {
+    "message": "不重定向：解码后的目标包含换行符。"
+  },
+  "guide_redirect_tests_p_2": {
+    "message": "如果没有发生重定向，提供者的后续步骤仍会针对未更改的 URL 运行。"
+  },
+  "guide_pre_th_1": {
+    "message": "类型"
+  },
+  "guide_pre_url_encode": {
+    "message": "对值进行百分号编码（<code>encodeURIComponent</code>）"
+  },
+  "guide_pre_url_decode": {
+    "message": "对值进行百分号解码；<code>+</code> 会保留为加号"
+  },
+  "guide_pre_form_decode": {
+    "message": "解码表单或查询参数值：先将 <code>+</code> 转为空格，再进行百分号解码。重定向会自行对查询参数值执行一次此操作；此步骤可让转换链在任意位置执行解码，例如在 <code>base64UrlDecode</code> 之后。"
+  },
+  "guide_pre_double_url_encode": {
+    "message": "执行两次 <code>urlEncode</code>"
+  },
+  "guide_pre_double_url_decode": {
+    "message": "执行两次 <code>urlDecode</code>"
+  },
+  "guide_pre_base64_encode": {
+    "message": "将值的 UTF-8 字节编码为标准 base64"
+  },
+  "guide_pre_base64_decode": {
+    "message": "将标准 base64（<code>+</code> 和 <code>/</code>）解码为 UTF-8 文本；缺少的 <code>=</code> 填充会自动补上"
+  },
+  "guide_pre_base64_url_decode": {
+    "message": "将 base64url（用 <code>-</code> 和 <code>_</code> 代替 <code>+</code> 和 <code>/</code>，填充可省略）解码为 UTF-8 文本，适用于 <code>base64Decode</code> 无法读取的值"
+  },
+  "guide_pre_limit": {
+    "message": "规则超过 16 个步骤时即为无效，并且无论来源如何都不会运行，因此损坏或恶意的远程列表无法无限串联解码。<code>defaults.preprocessors</code> 列表超过 16 项也会使整个文件无效。"
+  },
+  "guide_request_types_p_3": {
+    "message": "提供者、规则对象或 <code>defaults</code> 可接受的请求类型包括 <code>main_frame</code>、<code>sub_frame</code>、<code>script</code>、<code>stylesheet</code>、<code>image</code>、<code>imageset</code>、<code>media</code>、<code>font</code>、<code>object</code>、<code>object_subrequest</code>、<code>xmlhttprequest</code>、<code>websocket</code>、<code>ping</code>、<code>beacon</code>、<code>csp_report</code>、<code>speculative</code>、<code>web_manifest</code>、<code>xml_dtd</code>、<code>xslt</code> 和 <code>other</code>；也接受 <code>document</code> 和 <code>subdocument</code>。方法包括 <code>GET</code>、<code>HEAD</code>、<code>OPTIONS</code>、<code>POST</code>、<code>PUT</code>、<code>PATCH</code>、<code>DELETE</code> 和 <code>CONNECT</code>。"
+  },
+  "guide_defaults_item_9": {
+    "message": "对于 <code>block</code> 提供者，默认 <code>resourceTypes</code> 与规则中的自身设置会成为提供者自己的 <code>resourceTypes</code>（除非提供者已自行设置）；默认 <code>exceptions</code> 会添加到提供者的 <code>exceptions</code> 中。"
+  },
+  "guide_defaults_p_4": {
+    "message": "<em>从来源合并…</em>会在规则集列表中将结果显示为<em>合并后的默认值</em>；将它复制到某个规则集中，然后保存。各来源一致的键会直接采用该值。<code>exceptions</code> 始终合并：先列出屏幕上规则集中的项目，再依次加入其他来源的项目，并去除重复项。对于其他存在分歧的键，你可以选择某个来源的值；对于 <code>resourceTypes</code> 和 <code>preprocessors</code>，也可以选择合并后的列表（某来源省略 <code>resourceTypes</code> 表示允许所有类型）。远程列表尚未加载期间，对其所做的编辑会保留。"
+  },
+  "guide_rule_sets_item_5": {
+    "message": "ID 只需在同一提供者内保持唯一。<code>lint-rules</code> 会警告没有提供者包含的规则集。"
+  },
+  "guide_rule_sets_item_6": {
+    "message": "在自定义规则编辑器中，提供者的检查、运行顺序和测试 URL 会使用展开后的规则集；提供者会按原样保存，导入和导出也会保留规则集。如果提供者包含 <code>include</code>，并在 <code>rules</code>、<code>rawRules</code> 或 <code>referral</code> 中引用它，运行顺序就无法重新排列该提供者的步骤：这些步骤的顺序由规则集决定。"
+  },
+  "guide_processing_order_p_8": {
+    "message": "具体来说，第 4 和第 5 步会按键 <code>(stage, orderGroup, order, rank, arrayIndex)</code> 的升序运行。从左向右读取；第一个不同的部分决定顺序："
+  },
+  "guide_sort_th_1": {
+    "message": "部分"
+  },
+  "guide_sort_th_2": {
+    "message": "值"
+  },
+  "guide_sort_stage": {
+    "message": "<code>0</code> 表示 <code>rawRules</code> 条目，<code>1</code> 表示 <code>rules</code> 或 <code>referral</code> 条目"
+  },
+  "guide_sort_order_group": {
+    "message": "<code>0</code> 表示带数字 <code>order</code> 的规则对象，<code>1</code> 表示其他情况"
+  },
+  "guide_sort_order": {
+    "message": "条目自身的 <code>order</code>；只在同一阶段且 <code>orderGroup</code> 均为 <code>0</code> 的两个条目之间比较"
+  },
+  "guide_sort_rank": {
+    "message": "<code>0</code> 用于 <code>rawRules</code> 和 <code>rules</code>；<code>1</code> 用于 <code>rules</code> 对象，其中 <code>\"referral\": true</code>；<code>2</code> 用于 <code>referral</code>"
+  },
+  "guide_sort_array_index": {
+    "message": "条目在其所属列表中的从零开始的位置"
+  },
+  "guide_processing_order_p_9": {
+    "message": "例如，关闭<em>保留引荐营销参数</em>时，此提供者会按以下顺序运行步骤，然后才运行其 <code>$removeparam</code> 过滤器："
+  },
+  "guide_processing_order_p_10": {
+    "message": "开启<em>保留引荐营销参数</em>后，第 7 和第 8 步会省略，其余步骤顺序不变。两个原始规则都完成后，<code>token-rewrite</code> 才会读取 URL。"
+  },
+  "guide_same_text_th_1": {
+    "message": "第一个定义"
+  },
+  "guide_same_text_th_2": {
+    "message": "后续定义"
+  },
+  "guide_same_text_th_3": {
+    "message": "实际运行内容"
+  },
+  "guide_same_text_cell_1": {
+    "message": "<code>order: 1</code>，位于第一个定义所在的位置"
+  },
+  "guide_same_text_cell_2": {
+    "message": "<code>order: 50</code>，位于自身所在的位置"
+  },
+  "guide_same_text_cell_3": {
+    "message": "没有 <code>order</code>，位于第一个定义所在的位置"
+  },
+  "guide_same_text_cell_4": {
+    "message": "重写操作，位于第一个定义所在的位置"
+  },
+  "guide_rule_ids_p_3": {
+    "message": "例如，内置规则在 <code>token</code> 中用 <code>\"id\": \"token-rewrite\"</code> 定义了提供者 <code>shop</code> 的规则，而你关闭了 <code>shop::token-rewrite</code>。随后，远程列表会用一个 <code>id</code> 为 <code>tok</code> 的定义替换该规则：远程定义会运行，但你的设置仍会将它关闭；使用 <code>shop::tok</code> 和 <code>shop::token-rewrite</code> 都可以关闭它。"
+  },
+  "guide_remote_rules_p_9": {
+    "message": "每个远程列表最初都只有 <code>strip</code>、<code>rewrite</code> 和 <code>except</code> 权限，包括在权限功能推出前添加的列表。逐个缓存列表之前保存的远程规则缓存副本无法追溯到对应列表；在下次刷新前，除非每个已配置的远程列表都批准了相应权限，否则其中的重定向和屏蔽功能都会保持关闭。远程规则健康状态会列出每个列表的权限。"
+  },
+  "guide_overload_item_1": {
+    "message": "列出多个域名的内置提供者会按每个域名分别计为一个提供者：如果远程提供者与其中一个域名完全一致，就会与该域名对应的内置提供者副本合并；其他域名仍使用原样的内置提供者。"
+  },
+  "guide_overload_item_2": {
+    "message": "合并时，只有完全相同的条目才只保留一份。<code>order</code> 也属于比较内容，包括 <code>\"order\": null</code>，除非开启了<em>合并时移除规则顺序</em>。"
+  },
+  "guide_overload_item_3": {
+    "message": "合并后，最后一个定义会成为远程定义；存在多个远程列表时，则由列表顺序最靠后的那个胜出。远程副本未设置 <code>order</code> 时，会沿用它所替换副本的 <code>order</code>；若要清除该值，远程副本应设置 <code>\"order\": null</code>。"
+  },
+  "guide_overload_item_4": {
+    "message": "远程规则健康状态会以通知形式列出每条被替换的规则，并标明胜出的定义来自哪个列表；错误表示列表或条目未能加载。如果合并后一个列表的 <code>rules</code> 与另一个列表的 <code>referral</code> 中存在相同文本，也会显示警告。"
+  },
+  "guide_merge_th_1": {
+    "message": "内置"
+  },
+  "guide_merge_th_2": {
+    "message": "远程"
+  },
+  "guide_merge_cell_1": {
+    "message": "<code>token</code>，没有 <code>order</code>"
+  },
+  "guide_merge_cell_2": {
+    "message": "<code>b</code>，然后是 <code>a</code>"
+  },
+  "guide_merge_cell_3": {
+    "message": "两者都会保留；先处理 <code>fromBuiltIn</code>"
+  },
+  "guide_merge_cell_4": {
+    "message": "不合并：这是两个提供者"
+  },
+  "guide_merge_cell_5": {
+    "message": "<code>referral</code> 条目替换 <code>rules</code> 条目，并在引荐营销规则运行时生效"
+  },
+  "guide_custom_provider_p_2": {
+    "message": "按名称移除来源提供者后，才会拆分域名并合并列表；远程补丁仍会先应用到剩余的来源规则，然后才运行自定义规则。因此，导入某个站点的一个提供者后，该站点的其他提供者仍会启用。"
+  },
+  "guide_remote_rules_item_9": {
+    "message": "补丁列表收到的 <code>defaults</code> 会应用于被替换项，方式与应用于列表自身规则相同。"
+  },
+  "guide_remote_rules_item_10": {
+    "message": "补丁按已配置的远程列表顺序运行，再按每个列表内的顺序运行，因此后续补丁可以替换较早补丁所做的替换。"
+  },
+  "guide_remote_rules_item_11": {
+    "message": "未启用重载模式时，如果远程列表包含提供者，内置规则不会与这些列表同时加载，因此补丁只会应用于这些列表的规则。在<em>仅补丁模式 + 合并</em>下，会检查并加载补丁列表，但不会应用其中的补丁；在<em>仅补丁模式</em>下，远程提供者会被排除，补丁则针对内置规则。"
+  },
+  "guide_remote_rules_item_12": {
+    "message": "补丁后的原始规则只有在该列表的 <code>redirect</code> 权限获批准后，才能将 URL 重定向到其他站点。"
+  },
+  "guide_remote_rules_item_13": {
+    "message": "如果 <code>patches</code> 数组无效（包含未知键、格式错误的 <code>target</code>、缺少 <code>section</code> 或 <code>replace</code>），整个列表都会被拒绝。"
+  },
+  "guide_check_11": {
+    "message": "<code>block</code>、<code>redirectTab</code>、<code>cleanHistory</code> 或 <code>active</code> 的值不是 <code>true</code> 或 <code>false</code>"
+  },
+  "guide_check_12": {
+    "message": "空条目"
+  },
+  "guide_check_13": {
+    "message": "<code>rules</code>、<code>referral</code> 或 <code>paramRedirects</code> 中无法编译的名称表达式，或无效的 <code>exceptions</code> 正则表达式或 <code>/regex/</code> 模式"
+  },
+  "guide_checking_p_3": {
+    "message": "其他警告会指出虽然加载成功但不起作用的规则："
+  },
+  "guide_check_warn_1": {
+    "message": "无法匹配任何请求的方法或请求类型"
+  },
+  "guide_check_warn_2": {
+    "message": "<code>hostHints</code> 中未包含 <code>regexPattern</code>，或提示中没有 <code>||host</code>"
+  },
+  "guide_check_warn_3": {
+    "message": "不会更改任何内容的提供者"
+  },
+  "guide_check_warn_4": {
+    "message": "<code>block</code> 提供者中的规则"
+  },
+  "guide_check_warn_5": {
+    "message": "没有重定向的 <code>redirectTab</code>"
+  },
+  "guide_check_warn_6": {
+    "message": "没有提供者包含的共享规则集"
+  },
+  "guide_yaml_p_3": {
+    "message": "<code>node linkumori.js build</code> 会对内置规则执行相同的操作：更新公共后缀列表，检查 <code>data/linkumori-rules.yaml</code>，写入 <code>data/linkumori-rules.json</code>，并重新构建扩展程序加载的压缩包。"
+  },
+  "guide_yaml_basics_title": {
+    "message": "编写 YAML"
+  },
+  "guide_yaml_p_4": {
+    "message": "YAML 与 JSON 一样可以表示映射、列表、文本、数字和布尔值；它改变的是源文件的写法，而不是规则的行为。"
+  },
+  "guide_yaml_basics_1": {
+    "message": "使用空格缩进，不要使用制表符。映射由一组带名称的字段组成；列表项以 <code>-</code> 开头。"
+  },
+  "guide_yaml_basics_2": {
+    "message": "将规则字符串、正则表达式、URL、模式、ID 和参数名称加上引号，这样 <code>yes</code>、<code>no</code>、<code>on</code>、日期或类似数字的名称就不会被解析成其他类型。"
+  },
+  "guide_yaml_basics_3": {
+    "message": "<code>true</code>/<code>false</code> 字段使用 YAML 布尔值，<code>order</code> 等字段使用数字。"
+  },
+  "guide_yaml_basics_4": {
+    "message": "单引号字符串会原样保留反斜杠；要在其中写入单引号，请将单引号重复一次。双引号字符串会解析转义序列，因此其中每个反斜杠都要写两次。"
+  },
+  "guide_yaml_basics_5": {
+    "message": "包含 <code>#</code> 的规则都要加引号，否则 YAML 会把后面的内容视为注释。"
+  },
+  "guide_yaml_p_5": {
+    "message": "包含默认值、共享规则集和主要规则列表的源文件："
+  },
+  "guide_yaml_p_6": {
+    "message": "仅修补一条规则的远程列表，使用 YAML 编写："
+  },
+  "guide_removeparam_filters_p_4": {
+    "message": "不能组合相反的修饰符：同时使用 <code>first-party</code> 或 <code>strict-first-party</code> 与 <code>third-party</code> 或 <code>strict-third-party</code> 会被拒绝。同一方的普通修饰符和严格修饰符可以组合，并由范围更窄的修饰符决定。"
+  },
+  "guide_source_intro_p_3": {
+    "message": "本页先提供一个可运行的小示例，然后介绍所有受支持的选项及其确切行为。"
+  }
+}

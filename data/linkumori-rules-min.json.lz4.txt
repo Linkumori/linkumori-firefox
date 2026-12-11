@@ -1,0 +1,32 @@
+NOTICE FOR data/linkumori-rules-min.json.lz4
+
+File: data/linkumori-rules-min.json.lz4
+Role: LZ4 runtime bundle of data/linkumori-rules.json, loaded by the extension
+License: Open Permissive License, Version 1.0
+         (licenses/Open-Permissive-1.0.txt)
+
+Copyright 2026 Subham Mahesh
+
+Authorship and additional modifications:
+For the avoidance of doubt, Subham Mahesh, the author of Linkumori, is also
+the licensor and copyright holder of the Linkumori-Rulesets ruleset. The YAML
+source distributed with Linkumori includes additional modifications authored
+by Subham Mahesh that were not previously released in the Linkumori-Rulesets
+repository.
+
+Source:
+The base rules were originally converted from the Linkumori-Rulesets
+declarativeNetRequest files (rules1.json, rules2.json, rules3-universal.json
+and exceptions.json) at https://github.com/Linkumori/Linkumori-Rulesets.
+The upstream base commit is
+recorded in the file's metadata (urls.sourceCommit).
+
+How the rules are made:
+The rules were converted to CLN 1.0 by "node linkumori.js
+convert-rulesets <checkout>" (scripts/convert-rulesets.js). Each rule's
+removeParams became $removeparam filters on a provider for its domains or
+URL pattern, and allow rules became provider exceptions. Entries written as
+regular expressions were converted to regex filters, one entry that is not
+a valid expression was left out, and one URL pattern ending in a lone
+backslash was read as the search path it names. The JSON and LZ4 files are
+then built by "node linkumori.js build".

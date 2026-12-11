@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/popup.html
+  Copyright (c) 2025–2026 Subham Mahesh
+  License-Identifier: Open-Permissive-1.0
+
+  Licensed under the Open Permissive License, Version 1.0
+  (the "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License in the
+  license file accompanying this work.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+    <title id="popup-page-title"></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/linkumori-themes.css">
+    <link rel="stylesheet" href="../css/page-popup.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="consent-locked linkumori-popup-page">
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_main_content">Skip to main content</a>
+    <header class="header">
+        <div class="header-content">
+            <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+                <path d="M35 50 Q35 35, 50 35 L65 35 Q80 35, 80 50 Q80 65, 65 65 L60 65"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <path d="M65 50 Q65 65, 50 65 L35 65 Q20 65, 20 50 Q20 35, 35 35 L40 35"
+                    fill="none"
+                    stroke="var(--logo-accent)"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+                <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28"
+                       fill="var(--logo-accent)"/>
+            </svg>
+            <div class="title-section">
+                <h1 id="name"></h1>
+                <span class="version" id="version"></span>
+            </div>
+        </div>
+        <div class="header-buttons">
+            <a href="#" id="cleaning-tools-icon" class="advanced-tools-btn" role="button" target="_blank" rel="noopener" aria-label="" title="">
+                <span data-linkumori-icon="paintbrush" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </a>
+            <a href="#" id="settings" class="setting-tools-btn" role="button" target="_blank" rel="noopener" aria-label="" title="">
+                <span data-linkumori-icon="settings-cog" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </a>
+            <button type="button" id="report-button" class="report-btn" aria-label="" title="">
+                <span data-linkumori-icon="bug" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </button>
+            <button type="button" id="linkumori-a11y-trigger" class="report-btn linkumori-a11y-inline-trigger" data-linkumori-a11y-trigger aria-label="Accessibility Tools" title="Accessibility Tools"></button>
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="" title="">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;}"></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="tab-container" id="popup-nav-bar" data-i18n-aria="popup_nav_aria_label" aria-label="Popup navigation">
+        <button type="button" class="tab nav-item active" id="nav-main" data-target="main-content-panel"><span id="nav-main-label"></span></button>
+        <button type="button" class="tab nav-item" id="nav-license" data-target="license-content"><span id="nav-license-label"></span></button>
+        <button type="button" class="tab nav-item" id="open-troubleshooter" data-target="troubleshooter-panel" data-ts-title="launch"><span data-ts="nav_label">Troubleshoot</span></button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+    <div id="main-content-panel" class="content">
+        <div class="toggle-grid">
+            <div class="toggle-container">
+                <div class="toggle-button">
+                    <span class="toggle-label" id="configs-switch-filter"></span>
+                    <div class="toggle-switch" id="cleaning-enabled"></div>
+                </div>
+            </div>
+            <div class="toggle-container">
+                <div class="toggle-button">
+                    <span class="toggle-label" id="configs-switch-badges"></span>
+                    <div class="toggle-switch" id="tabcounter"></div>
+                </div>
+            </div>
+            <div class="toggle-container">
+                <div class="toggle-button">
+                    <span class="toggle-label" id="configs-switch-log"></span>
+                    <div class="toggle-switch" id="logging"></div>
+                </div>
+            </div>
+
+            <div class="toggle-container">
+                <div class="toggle-button">
+                    <span class="toggle-label" id="configs-switch-statistics"></span>
+                    <div class="toggle-switch" id="statistics"></div>
+                </div>
+            </div>
+        </div>
+        <div class="content adaptive-section" id="statistic-section">
+            <div class="statistics-container">
+                <div class="stat-tiles">
+                    <div class="stat-tile">
+                        <span class="stat-value" id="statistics-total-elements">0</span>
+                        <span class="stat-label" id="statistics-elements"></span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-value stat-value-accent" id="statistics-value">0</span>
+                        <span class="stat-label" id="statistics-blocked"></span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-value" id="statistics-value-global-percentage"></span>
+                        <span class="stat-label" id="statistics-percentage"></span>
+                    </div>
+                </div>
+
+                <div class="progress-bar" aria-hidden="true">
+                    <div class="progress-fill" id="progress-blocked"></div>
+                </div>
+
+                <button type="button" id="reset-counter-btn" class="stat-reset"></button>
+            </div>
+        </div>
+
+        <div class="pause-card">
+            <div class="pause-title" id="temporary-pause-title"></div>
+            <div class="pause-status" id="temporary-pause-status" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div class="pause-controls">
+                <select id="pause-duration" aria-labelledby="temporary-pause-title">
+                    <option value="15" id="pause-option-15m"></option>
+                    <option value="60" id="pause-option-1h"></option>
+                    <option value="restart" id="pause-option-restart"></option>
+                </select>
+                <button type="button" id="pause-toggle-btn"></button>
+            </div>
+        </div>
+
+        <div class="content log-action" id="log-section">
+            <a href="#" id="logging-page" class="btn-full-primary btn-action" role="button" target="_blank" rel="noopener"></a>
+        </div>
+        <button type="button" id="singledynamicwhitelistunwhitelistbutton" class="is-hidden"></button>
+        <div class="action-row">
+            <button type="button" id="whitelist-page" class="btn-action btn-full-primary" aria-controls="whitelist-panel"></button>
+            <a href="#" id="customrules" class="btn-action btn-full-primary" role="button" target="_blank" rel="noopener"></a>
+        </div>
+    </div>
+
+    <section id="whitelist-panel" aria-labelledby="whitelist-title" hidden>
+        <button type="button" id="popup-whitelist-back" class="troubleshooter-back whitelist-back" aria-controls="main-content-panel"></button>
+        <div class="whitelist-heading">
+            <h2 id="whitelist-title"></h2>
+            <p id="whitelist-description"></p>
+        </div>
+        <form id="popup-whitelist-form" class="whitelist-form">
+            <label for="popup-whitelist-input" id="popup-whitelist-input-label"></label>
+            <input type="text" id="popup-whitelist-input" autocomplete="off" spellcheck="false" aria-describedby="popup-whitelist-hint popup-whitelist-punycode">
+            <p id="popup-whitelist-hint" class="whitelist-hint"></p>
+            <p id="popup-whitelist-punycode" class="whitelist-punycode-preview" aria-live="polite"></p>
+            <label for="popup-whitelist-scope" id="popup-whitelist-scope-label"></label>
+            <select id="popup-whitelist-scope">
+                <option value="general"></option>
+                <option value="history"></option>
+            </select>
+            <p id="popup-whitelist-scope-hint" class="whitelist-hint"></p>
+            <button type="submit" id="popup-whitelist-add"></button>
+        </form>
+        <div class="whitelist-list-toolbar">
+            <label for="popup-whitelist-search" id="popup-whitelist-search-label" class="whitelist-search-label"></label>
+            <span id="popup-whitelist-count" class="whitelist-count" aria-live="polite"></span>
+        </div>
+        <input type="search" id="popup-whitelist-search" class="whitelist-search">
+        <ul id="popup-whitelist-entries" class="whitelist-popup-list" aria-live="polite"></ul>
+        <p id="popup-whitelist-status" class="whitelist-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="troubleshooter-panel" aria-labelledby="troubleshooter-title" hidden>
+        <div class="troubleshooter-heading-row">
+            <h2 id="troubleshooter-title" data-ts="title">Tab troubleshooter</h2>
+        </div>
+        <p id="troubleshooter-page" class="troubleshooter-page"></p>
+        <details class="troubleshooter-about">
+            <summary data-ts="about_summary">How recording works</summary>
+            <p class="troubleshooter-note" data-ts="about_note"></p>
+        </details>
+        <section id="troubleshooter-diagnosis" class="troubleshooter-diagnosis" aria-live="polite" hidden></section>
+        <div class="troubleshooter-actions">
+            <button type="button" id="troubleshooter-scan" data-ts="start">Start recording</button>
+            <button type="button" id="troubleshooter-stop" class="troubleshooter-back" data-ts="stop" hidden>Stop recording</button>
+        </div>
+        <p id="troubleshooter-timer" class="troubleshooter-timer" role="timer" aria-live="off" hidden></p>
+        <p id="troubleshooter-status" class="troubleshooter-status" role="status" aria-live="polite"></p>
+        <div class="troubleshooter-tools">
+            <button type="button" id="troubleshooter-refresh" class="troubleshooter-back" data-ts="refresh">Refresh</button>
+            <button type="button" id="troubleshooter-copy" class="troubleshooter-back" data-ts="copy" disabled>Copy summary</button>
+            <button type="button" id="troubleshooter-export" class="troubleshooter-back" data-ts="export" data-ts-title="export_title" disabled>Export</button>
+            <button type="button" id="troubleshooter-clear" class="troubleshooter-back" data-ts="clear" data-ts-title="clear_title" disabled>Clear</button>
+        </div>
+        <details id="troubleshooter-failures" class="troubleshooter-failures" hidden></details>
+        <div class="troubleshooter-filters">
+            <label for="troubleshooter-category-filter"><span data-ts="category">Category</span>
+                <select id="troubleshooter-category-filter">
+                    <option value="all" data-ts="category_all">All categories</option>
+                    <option value="url-rules" data-ts="category_url_rules">URL rules</option>
+                    <option value="redirects" data-ts="category_redirects">Redirects</option>
+                    <option value="protection" data-ts="category_protection">Protection and bypasses</option>
+                </select>
+            </label>
+            <label for="troubleshooter-type-filter"><span data-ts="resource_type">Resource type</span>
+                <select id="troubleshooter-type-filter">
+                    <option value="all" data-ts="type_all">All resource types</option>
+                </select>
+            </label>
+        </div>
+        <input type="search" id="troubleshooter-search" class="troubleshooter-search" data-ts-placeholder="search_placeholder" data-ts-aria="search_placeholder">
+        <div id="troubleshooter-results" aria-live="polite"></div>
+    </section>
+
+    <div id="license-content">
+        <div class="license-section">
+            <h2 id="license-name"></h2>
+            <p class="version-info"><span id="license-version-label"></span> <span id="license-version"></span></p>
+            <p class="version-info"><span id="license-firefox-signature-label"></span> <span id="license-firefox-signature-value"></span></p>
+
+        </div>
+
+        <div class="license-section">
+            <h2 id="license-title"></h2>
+            <p id="license-description"></p>
+            <p id="license-psl-notice"></p>
+            <h3 id="license-links-title"></h3>
+        </div>
+            <div class="license-links">
+                <a href="#" id="legal-link" class="license-link" target="_blank" rel="noopener"></a>
+                <a href="rules-guide.html" id="license-guide-link" class="license-link" target="_blank" rel="noopener"></a>
+                <a href="../../licenses/MPL-2.0.txt" id="license-mpl-link" class="license-link" target="_blank" rel="noopener noreferrer"></a>
+                <a href="../../licenses/MPL-2.0.txt" id="license-mpl-download-link" class="license-link" download="MPL-2.0.txt"></a>
+                <a href="../../licenses/Open-Permissive-1.0.html" id="license-epl-link" data-first-party class="license-link" target="_blank" rel="noopener noreferrer"></a>
+                <a href="../../NOTICE.html" id="license-notice-link" data-first-party class="license-link" target="_blank" rel="noopener noreferrer" title="Open the NOTICE file">NOTICE file</a>
+                <a href="https://github.com/Linkumori/linkumori-firefox" id="license-source-repo-link" class="license-link" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://github.com/Linkumori/linkumori-firefox/releases/" id="license-source-repo-link-direct" class="license-link" target="_blank" rel="noopener noreferrer"></a>
+                <a href="../../data/public_suffix_list.dat" id="license-psl-download-link" class="license-link" download="public_suffix_list.dat"></a>
+                <a href="https://github.com/Linkumori/linkumori-firefox/issues" id="license-report-issues-link" class="license-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </div>
+    </main>
+
+    <div id="popup-consent-gate" class="pending" role="dialog" aria-modal="true" aria-labelledby="popup-consent-title">
+        <div class="popup-consent-card">
+            <h2 id="popup-consent-title" class="popup-consent-title"></h2>
+            <p id="popup-consent-description" class="popup-consent-description"></p>
+            <label class="popup-consent-check" for="popup-consent-checkbox">
+                <input type="checkbox" id="popup-consent-checkbox">
+                <span id="popup-consent-checkbox-label"></span>
+            </label>
+            <div class="popup-consent-actions">
+                <a id="popup-consent-legal-link" href="/ui/html/settings.html#legal" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <button id="popup-consent-accept" type="button" disabled></button>
+        </div>
+    </div>
+
+    <script type="module" src="entries/popup.js"></script>
+</body>
+</html>

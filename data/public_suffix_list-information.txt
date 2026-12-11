@@ -1,0 +1,10 @@
+About this file: this information file was added by Subham Mahesh to
+inform readers about the third-party file below. It is not an upstream
+notice and is not part of the upstream project.
+
+Name: public_suffix_list.dat
+Source: https://publicsuffix.org/list/public_suffix_list.dat
+Upstream Project: Public Suffix List
+License: Mozilla Public License Version 2.0 (MPL-2.0)
+
+MPL-2.0 text: https://mozilla.org/MPL/2.0/

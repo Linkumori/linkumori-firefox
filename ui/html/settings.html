@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/settings.html
+  Copyright (c) 2025–2026 Subham Mahesh
+  License-Identifier: Open-Permissive-1.0
+
+  Licensed under the Open Permissive License, Version 1.0
+  (the "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License in the
+  license file accompanying this work.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+    <title data-i18n="settings_html_page_title"></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="../css/linkumori-fonts.css">
+    <link rel="stylesheet" href="../css/linkumori-themes.css">
+    <link rel="stylesheet" href="../css/settings.css">
+    <link rel="stylesheet" href="../css/page-custom-rules.css">
+    <link rel="stylesheet" href="../css/linkumori-color-picker.css">
+    <link rel="stylesheet" href="../css/wcag-aa.css">
+        <link rel="stylesheet" href="../css/page-settings.css">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_main_content">Skip to main content</a>
+<header class="header" role="banner">
+  <div class="header-content"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+  <path d="M35 50 Q35 35 50 35h15q15 0 15 15t-15 15h-5M65 50q0 15-15 15H35q-15 0-15-15t15-15h5" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+</svg><div class="header-text"><h1 id="page-title"></h1><span id="version" class="version-badge"></span></div></div>
+  <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+    <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;theme-toggle-sun-icon&quot;,&quot;class&quot;:&quot;sun-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+    <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;id&quot;:&quot;theme-toggle-moon-icon&quot;,&quot;class&quot;:&quot;moon-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+  </button>
+</header>
+<main id="main-content" class="container" tabindex="-1">
+  <div id="status-message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <section id="general" aria-labelledby="general-settings-title">
+    <h2 id="general-settings-title" class="section-header"></h2>
+    <div class="card">
+      <div class="form-group"><div id="theme-selection-label" class="form-label"></div><div class="theme-groups-inline">
+                    <div class="theme-group">
+                        <div class="theme-group-label" id="theme-group-light-label"></div>
+                        <div class="theme-grid" style="min-height: 100px;" role="radiogroup" aria-labelledby="theme-group-light-label" aria-describedby="theme-description">
+                        <div class="theme-card active-light" data-theme="light" data-theme-category="light" role="radio" tabindex="0" aria-checked="true" aria-labelledby="theme-name-light">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#f1f5f9"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#e2e8f0"/>
+                                <rect y="12" width="80" height="48" fill="#ffffff"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#2563eb"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#334155"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#334155"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#334155"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#2563eb"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-light"></span>
+                        </div>
+                        <div class="theme-card" data-theme="icecold" data-theme-category="light" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-icecold">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#d0bdf4"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#a0d2eb"/>
+                                <rect y="12" width="80" height="48" fill="#e5eaf5"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#d0bdf4"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#4f4561"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#4f4561"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#4f4561"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#8458B3"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-icecold"></span>
+                        </div>
+                        <div class="theme-card" data-theme="sunset" data-theme-category="light" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-sunset">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#fffdfb"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#fff6f2"/>
+                                <rect y="12" width="80" height="48" fill="#f5f3f0"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#fffdfb"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#6b6b6b"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#f76f53"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-sunset"></span>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="theme-group">
+                        <div class="theme-group-label" id="theme-group-dark-label"></div>
+                        <div class="theme-grid" style="min-height: 100px;" role="radiogroup" aria-labelledby="theme-group-dark-label" aria-describedby="theme-description">
+                        <div class="theme-card active active-dark" data-theme="dark" data-theme-category="dark" role="radio" tabindex="0" aria-checked="true" aria-labelledby="theme-name-dark">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#161a24"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#232838"/>
+                                <rect y="12" width="80" height="48" fill="#0f111a"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#161a24"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#8ab4e6"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-dark"></span>
+                        </div>
+                        <div class="theme-card" data-theme="midnight" data-theme-category="dark" role="radio" tabindex="-1" aria-checked="false" aria-labelledby="theme-name-midnight">
+                            <svg class="theme-preview" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <rect width="80" height="12" fill="#1e293b"/>
+                                <circle cx="4" cy="6" r="1.5" fill="#ff5f57"/>
+                                <circle cx="8" cy="6" r="1.5" fill="#ffbd2e"/>
+                                <circle cx="12" cy="6" r="1.5" fill="#28ca42"/>
+                                <rect x="16" y="4" width="40" height="4" rx="2" fill="#334155"/>
+                                <rect y="12" width="80" height="48" fill="#0f172a"/>
+                                <rect x="6" y="18" width="68" height="4" fill="#1e293b"/>
+                                <rect x="6" y="26" width="55" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="30" width="45" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="34" width="38" height="2" fill="#cbd5e1"/>
+                                <rect x="6" y="42" width="16" height="6" rx="3" fill="#2563eb"/>
+                            </svg>
+                            <span class="theme-name" id="theme-name-midnight"></span>
+                        </div>
+                        </div>
+                    </div>
+                </div><div id="theme-description" class="field-description"></div></div>
+      <div class="form-group"><label id="log-limit-label" class="form-label" for="activity-log-limit"></label><input id="activity-log-limit" name="activityLogLimit" class="form-input" type="number" min="0" max="5000" inputmode="numeric"></div>
+      <div class="remote-rule-source-fields">
+        <div class="form-group"><label id="primary-rule-url-label" class="form-label" for="primary-rule-url"></label><input id="primary-rule-url" name="primaryRuleURL" class="form-input" type="url" autocomplete="url"><div id="primary-rule-url-description" class="field-description"></div></div>
+        <div class="form-group"><label id="primary-hash-url-label" class="form-label" for="primary-hash-url"></label><input id="primary-hash-url" name="primaryHashURL" class="form-input" type="url" autocomplete="url"><div id="primary-hash-url-description" class="field-description"></div></div>
+        <div class="form-group"><label id="remote-rule-sets-label" class="form-label" for="remote-rule-sets"></label><textarea id="remote-rule-sets" name="remoteRuleSets" class="form-input" rows="4" spellcheck="false"></textarea><div id="remote-rule-sets-description" class="field-description"></div></div>
+        <div id="remote-url-transfer-controls" class="button-group remote-url-transfer-controls" style="display:none">
+          <button id="export-remote-urls-btn" class="btn btn-secondary" type="button"><span id="export-remote-urls-btn-text"></span></button>
+          <div class="file-input-wrapper"><button id="import-remote-urls-btn" class="btn btn-secondary" type="button"><span id="import-remote-urls-btn-text"></span></button><input id="import-remote-urls" type="file" accept=".json,.conf" hidden></div>
+        </div>
+      </div>
+      <section id="remote-health-card" class="remote-health-card" aria-labelledby="remote-health-title">
+        <header class="remote-health-header"><strong id="remote-health-title"></strong><button id="refresh-remote-rules-btn" class="btn btn-secondary" type="button"></button></header>
+        <dl class="remote-health-grid">
+          <div><dt id="remote-health-fetch-attempt-label" class="remote-health-label"></dt><dd id="remote-health-fetch-attempt"></dd></div>
+          <div><dt id="remote-health-fetch-success-label" class="remote-health-label"></dt><dd id="remote-health-fetch-success"></dd></div>
+          <div><dt id="remote-health-hash-verification-label" class="remote-health-label"></dt><dd id="remote-health-hash-verification"></dd></div>
+          <div><dt id="remote-health-failure-reason-label" class="remote-health-label"></dt><dd id="remote-health-failure-reason"></dd></div>
+          <div><dt id="remote-health-hash-status-label" class="remote-health-label"></dt><dd id="remote-health-hash-status"></dd></div>
+          <div><dt id="remote-health-rule-collisions-label" class="remote-health-label"></dt><dd id="remote-health-rule-collisions"></dd><ul id="remote-health-rule-collisions-list" class="remote-health-collisions" hidden></ul></div>
+          <div><dt id="remote-health-capabilities-label" class="remote-health-label"></dt><dd id="remote-health-capabilities"></dd><ul id="remote-health-capabilities-list" class="remote-health-collisions" hidden></ul></div>
+          <div><dt id="remote-health-rule-patches-label" class="remote-health-label"></dt><dd id="remote-health-rule-patches"></dd><ul id="remote-health-rule-patches-list" class="remote-health-collisions" hidden></ul></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section id="appearance" aria-labelledby="appearance-settings-title">
+    <h2 id="appearance-settings-title" class="section-header"></h2>
+    <div class="card">
+      <div class="color-picker-section">
+        <div class="color-preview-container"><button id="badged-color-picker" class="color-preview" type="button" title="Choose badge color" aria-label="Toolbar badge color"></button><div class="color-info"><div id="badge-color-label" class="color-label"></div><output id="color-value" class="color-value"></output></div></div>
+        <div class="badge-preview-container"><div id="badge-preview-label" class="badge-preview-label"></div><div class="extension-icon-demo"><div class="icon-placeholder"><svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="45" fill="var(--logo-bg)"/>
+  <path d="M35 50 Q35 35 50 35h15q15 0 15 15t-15 15h-5M65 50q0 15-15 15H35q-15 0-15-15t15-15h5" fill="none" stroke="var(--logo-accent)" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="75,20 78,28 86,31 78,34 75,42 72,34 64,31 72,28" fill="var(--logo-accent)"/>
+</svg></div><div id="badge-demo" class="badge-counter" aria-label="Badge preview">8</div></div></div>
+      </div>
+      <p id="badge-color-description" class="color-description"></p>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="feature-toggles-title">
+    <h2 id="feature-toggles-title" class="section-header"></h2>
+    <div class="card">
+<div class="toggle-container">
+  <div class="toggle-switch" id="provider-blocking-enabled-toggle" aria-labelledby="domain-blocking-enabled" aria-describedby="domain-blocking-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="domain-blocking-enabled"></div><div class="toggle-description" id="domain-blocking-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="skip-local-network-toggle" aria-labelledby="local-hosts-skipping" aria-describedby="local-hosts-skipping-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="local-hosts-skipping"></div><div class="toggle-description" id="local-hosts-skipping-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="history-cleaning-enabled-toggle" aria-labelledby="history-listener-enabled" aria-describedby="history-listener-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="history-listener-enabled"></div><div class="toggle-description" id="history-listener-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="search-link-fix-enabled-toggle" aria-labelledby="search-link-fix-enabled" aria-describedby="search-link-fix-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="search-link-fix-enabled"></div><div class="toggle-description" id="search-link-fix-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="copy-link-menu-enabled-toggle" aria-labelledby="context-menu-enabled" aria-describedby="context-menu-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="context-menu-enabled"></div><div class="toggle-description" id="context-menu-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="allow-referral-marketing-toggle" aria-labelledby="referral-marketing-enabled" aria-describedby="referral-marketing-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="referral-marketing-enabled"></div><div class="toggle-description" id="referral-marketing-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="ping-blocking-enabled-toggle" aria-labelledby="ping-blocking-enabled" aria-describedby="ping-blocking-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="ping-blocking-enabled"></div><div class="toggle-description" id="ping-blocking-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="redirection-enabled-toggle" aria-labelledby="redirection-enabled" aria-describedby="redirection-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="redirection-enabled"></div><div class="toggle-description" id="redirection-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="remote-rules-enabled-toggle" aria-labelledby="remote-rules-enabled" aria-describedby="remote-rules-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="remote-rules-enabled"></div><div class="toggle-description" id="remote-rules-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="disable-gatekeeper-toggle" aria-labelledby="disable-gatekeeper-enabled" aria-describedby="disable-gatekeeper-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="disable-gatekeeper-enabled"></div><div class="toggle-description" id="disable-gatekeeper-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="built-in-rules-enabled-toggle" aria-labelledby="built-in-rules-enabled" aria-describedby="built-in-rules-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="built-in-rules-enabled"></div><div class="toggle-description" id="built-in-rules-enabled-description"></div></div>
+</div>
+      <details class="toggle-details cname-toggle-details" id="cname-toggle-details">
+        <summary class="toggle-container toggle-summary">
+          <div class="toggle-switch" id="linkumori-cname-uncloak-enabled-toggle" aria-labelledby="linkumori-cname-uncloak-enabled" aria-describedby="linkumori-cname-uncloak-enabled-description"></div>
+          <div class="toggle-content"><div class="toggle-title" id="linkumori-cname-uncloak-enabled"></div><div class="toggle-description" id="linkumori-cname-uncloak-enabled-description"></div></div>
+        </summary>
+        <div class="toggle-details-body">
+<div class="toggle-container">
+  <div class="toggle-switch" id="cname-ignore-root-document-toggle" aria-labelledby="cname-ignore-root-document-enabled" aria-describedby="cname-ignore-root-document-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="cname-ignore-root-document-enabled"></div><div class="toggle-description" id="cname-ignore-root-document-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="cname-replay-full-url-toggle" aria-labelledby="cname-replay-full-url-enabled" aria-describedby="cname-replay-full-url-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="cname-replay-full-url-enabled"></div><div class="toggle-description" id="cname-replay-full-url-enabled-description"></div></div>
+</div>
+        </div>
+      </details>
+<div class="toggle-container">
+  <div class="toggle-switch" id="overload-mode-enabled-toggle" aria-labelledby="overload-mode-enabled" aria-describedby="overload-mode-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="overload-mode-enabled"></div><div class="toggle-description" id="overload-mode-enabled-description"></div><div class="toggle-description" id="overload-mode-defaults-note"></div></div>
+</div>
+      <fieldset class="overload-mode-options" id="overload-mode-options" hidden><legend id="overload-mode-strategy-label"></legend>
+        <label class="overload-mode-option" for="overload-mode-patch-only-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-patch-only-input" value="patch-only"><span class="overload-mode-option-content"><span id="overload-mode-patch-only" class="overload-mode-option-title"></span><span id="overload-mode-patch-only-description" class="overload-mode-option-description"></span></span></label>
+        <label class="overload-mode-option" for="overload-mode-patch-merge-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-patch-merge-input" value="patch-and-merge"><span class="overload-mode-option-content"><span id="overload-mode-patch-merge" class="overload-mode-option-title"></span><span id="overload-mode-patch-merge-description" class="overload-mode-option-description"></span></span></label>
+        <label class="overload-mode-option" for="overload-mode-merge-only-input"><input type="radio" name="overloadModeStrategy" id="overload-mode-merge-only-input" value="merge-only"><span class="overload-mode-option-content"><span id="overload-mode-merge-only" class="overload-mode-option-title"></span><span id="overload-mode-merge-only-description" class="overload-mode-option-description"></span></span></label>
+        <div class="overload-mode-suboption" id="overload-mode-merge-order-option" hidden><label for="overload-mode-strip-rule-order"><input type="checkbox" id="overload-mode-strip-rule-order"><span class="overload-mode-option-content"><span id="overload-mode-merge-strip-order" class="overload-mode-option-title"></span><span id="overload-mode-merge-strip-order-description" class="overload-mode-option-description"></span></span></label></div>
+      </fieldset>
+<div class="toggle-container">
+  <div class="toggle-switch" id="unbounded-cycles-enabled-toggle" aria-labelledby="unbounded-cycles-enabled" aria-describedby="unbounded-cycles-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="unbounded-cycles-enabled"></div><div class="toggle-description" id="unbounded-cycles-enabled-description"></div></div>
+</div>
+<div class="toggle-container">
+  <div class="toggle-switch" id="etag-replacement-enabled-toggle" aria-labelledby="etag-filtering-enabled" aria-describedby="etag-filtering-enabled-description"></div>
+  <div class="toggle-content"><div class="toggle-title" id="etag-filtering-enabled"></div><div class="toggle-description" id="etag-filtering-enabled-description"></div></div>
+</div>
+    </div>
+  </section>
+
+  <section id="custom-rules" aria-labelledby="custom-rules-section-title" class="settings-custom-rules-section cr-scope" data-tab-hashes="#customrule #provider-list">
+    <h2 id="custom-rules-section-title" class="section-header" data-i18n="customrules">Custom Rules</h2>
+    <button type="button" class="faq-btn custom-rules-faq-btn" id="faq-btn">
+      <span data-linkumori-icon="help" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+      <span data-i18n="faq_title"></span>
+    </button>
+
+    <div class="modal" id="faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="faq-modal-title" data-i18n="faq_title"></h3>
+                <button type="button" class="modal-close" id="faq-modal-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_basics"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="what-is-custom-rules">
+                        <span data-i18n="faq_what_is_custom_rules"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_what_is_custom_rules_answer"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_note"></strong> <span data-i18n="faq_custom_rules_note_by_name"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="how-providers-work">
+                        <span data-i18n="faq_how_providers_work"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_providers_explanation"></p>
+                            <p data-i18n="faq_provider_example"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="rules-guide-syntax">
+                        <span data-i18n="faq_rules_guide_syntax"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_rules_guide_syntax_answer"></p>
+                            <p><a class="btn btn-primary btn-sm" href="rules-guide.html#removeparam-filters" target="_blank" data-i18n="faq_rules_guide_open_page" rel="noopener noreferrer"></a></p>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_note"></strong> <span data-i18n="faq_rules_guide_syntax_note"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_properties"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="regex-pattern">
+                        <span data-i18n="faq_regex_pattern"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_regex_pattern_explanation"></p>
+                            <div class="faq-code">^https?://(?:[a-z0-9-]+\.)*?example\.com</div>
+                            <p data-i18n="faq_regex_pattern_structure"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_tip"></strong> <span data-i18n="faq_regex_pattern_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="host-hints">
+                        <span data-i18n="faq_host_hints"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_host_hints_explanation"></p>
+                            <div class="faq-code">||example.com^</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="domain-patterns">
+                        <span data-i18n="faq_domain_patterns"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_domain_patterns_explanation"></p>
+                            <div class="faq-code">example.com
+*.example.com
+subdomain.example.com
+||example.com^
+||*.example.com^
+||example.*^
+||*.example.*^</div>
+                            <p data-i18n="faq_regex_patterns_explanation"></p>
+                            <div class="faq-code">^https?://(?:[a-z0-9-]+\.)*?example\.com</div>
+                            <div class="faq-warning">
+                                <strong data-i18n="faq_note"></strong> <span data-i18n="faq_pattern_exclusive_note"></span>
+                            </div>
+                            <p><strong data-i18n="faq_domain_pattern_types"></strong></p>
+                            <ul class="faq-list">
+                                <li><code data-i18n="faq_domain_pattern_basic"></code></li>
+                                <li><code data-i18n="faq_domain_pattern_wildcard"></code></li>
+                                <li><code data-i18n="faq_domain_pattern_adblock"></code></li>
+                                <li><code data-i18n="faq_domain_pattern_adblock_wildcard"></code></li>
+                                <li><code data-i18n="faq_domain_pattern_tld"></code></li>
+                                <li><code data-i18n="faq_domain_pattern_full_wildcard"></code></li>
+                            </ul>
+                            <p><strong data-i18n="faq_when_to_use_patterns"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="faq_use_domain_patterns"></li>
+                                <li data-i18n="faq_use_regex_patterns"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="block">
+                        <span data-i18n="faq_block"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_block_explanation"></p>
+                            <div class="faq-warning">
+                                <strong data-i18n="faq_warning"></strong> <span data-i18n="faq_block_warning"></span>
+                            </div>
+                            <p data-i18n="faq_block_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="rules-vs-raw-rules">
+                        <span data-i18n="faq_rules_vs_raw"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p><strong data-i18n="faq_rules_title"></strong> <span data-i18n="faq_rules_explanation"></span></p>
+                            <div class="faq-code">"rules": ["utm_source", "fbclid", "||example.com^$removeparam=/^utm_/", "@@||example.com^$removeparam=utm_source"]</div>
+                            <p data-i18n="faq_rules_converted"></p>
+
+                            <p><strong data-i18n="faq_raw_rules_title"></strong> <span data-i18n="faq_raw_rules_explanation"></span></p>
+                            <div class="faq-code">"rawRules": ["\\/ref=[^/?]*", { "id": "strip-ref", "matchPattern": "||example.com^/dp/$rawrule=\\/ref=[^/?]*" }]</div>
+                            <p data-i18n="faq_raw_rules_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="referral-marketing">
+                        <span data-i18n="faq_referral_marketing"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_referral_explanation"></p>
+                            <div class="faq-code">"referral": ["tag", "aff_id"],
+"rules": [{ "id": "referral-ref", "matchPattern": "ref", "referral": true }]</div>
+                            <div class="faq-warning">
+                                <strong data-i18n="faq_default_note"></strong> <span data-i18n="faq_referral_default"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="exceptions">
+                        <span data-i18n="faq_exceptions"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_exceptions_explanation"></p>
+                            <div class="faq-code">"exceptions": ["^https?://example\.com/api/", "example\.com/admin"]</div>
+                            <p data-i18n="faq_exceptions_usage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="redirections">
+                        <span data-i18n="faq_redirections"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_redirections_explanation"></p>
+                            <div class="faq-code">"redirections": ["^https?:\\/\\/redirect\\.example\\/.*?url=([^&amp;]+)"],
+"paramRedirects": ["url"]</div>
+                            <p data-i18n="faq_redirections_process"></p>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_example"></strong> <span data-i18n="faq_redirections_example"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="redirect-tab">
+                        <span data-i18n="faq_redirect_tab"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_redirect_tab_explanation"></p>
+                            <p data-i18n="faq_redirect_tab_usage"></p>
+                            <div class="faq-warning">
+                                <strong data-i18n="faq_caution"></strong> <span data-i18n="faq_redirect_tab_warning"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="clean-history">
+                        <span data-i18n="faq_clean_history"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_clean_history_explanation"></p>
+                            <div class="faq-code">"rules": ["$removeparam=session_id,clean-history=false"]</div>
+                            <p data-i18n="faq_clean_history_provider"></p>
+                            <div class="faq-code">"cleanHistory": false</div>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_default_note"></strong> <span data-i18n="faq_clean_history_default"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="resource-types">
+                        <span data-i18n="faq_resource_types"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_resource_types_explanation"></p>
+                            <p><strong data-i18n="faq_resource_types_common"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="faq_rt_main_frame"></li>
+                                <li data-i18n="faq_rt_sub_frame"></li>
+                                <li data-i18n="faq_rt_script"></li>
+                                <li data-i18n="faq_rt_stylesheet"></li>
+                                <li data-i18n="faq_rt_image"></li>
+                                <li data-i18n="faq_rt_imageset"></li>
+                                <li data-i18n="faq_rt_font"></li>
+                                <li data-i18n="faq_rt_media"></li>
+                                <li data-i18n="faq_rt_xmlhttprequest"></li>
+                                <li data-i18n="faq_rt_websocket"></li>
+                                <li data-i18n="faq_rt_object"></li>
+                                <li data-i18n="faq_rt_object_subrequest"></li>
+                                <li data-i18n="faq_rt_xml_dtd"></li>
+                                <li data-i18n="faq_rt_xslt"></li>
+                                <li data-i18n="faq_rt_other"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_tip"></strong> <span data-i18n="faq_resource_types_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_advanced"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="provider-import">
+                        <span data-i18n="faq_provider_import"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_provider_import_explanation"></p>
+                            <p><strong data-i18n="faq_provider_import_benefits"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="faq_import_benefit_quick"></li>
+                                <li data-i18n="faq_import_benefit_tested"></li>
+                                <li data-i18n="faq_import_benefit_updates"></li>
+                                <li data-i18n="faq_import_benefit_search"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_tip"></strong> <span data-i18n="faq_provider_import_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="provider-list">
+                        <span data-i18n="faq_provider_list"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_provider_list_explanation"></p>
+                            <p><strong data-i18n="faq_provider_list_features"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="faq_list_feature_overview"></li>
+                                <li data-i18n="faq_list_feature_search"></li>
+                                <li data-i18n="faq_list_feature_actions"></li>
+                                <li data-i18n="faq_list_feature_stats"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_tip"></strong> <span data-i18n="faq_provider_list_tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_advanced"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="http-methods">
+                        <span data-i18n="faq_http_methods"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_http_methods_explanation"></p>
+                            <p><strong data-i18n="faq_http_methods_common"></strong></p>
+                            <ul class="faq-list">
+                                <li data-i18n="faq_http_methods_get"></li>
+                                <li data-i18n="faq_http_methods_post"></li>
+                                <li data-i18n="faq_http_methods_put"></li>
+                                <li data-i18n="faq_http_methods_delete"></li>
+                                <li data-i18n="faq_http_methods_head"></li>
+                                <li data-i18n="faq_http_methods_options"></li>
+                            </ul>
+                            <div class="faq-info">
+                                <strong data-i18n="faq_tip"></strong> <span data-i18n="faq_http_methods_tip"></span>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_examples"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="simple-example">
+                        <span data-i18n="faq_simple_example"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_simple_example_intro"></p>
+                            <div class="faq-code">{
+  "MyShop": {
+    "domainPatterns": ["||myshop.example^"],
+    "rules": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "fbclid"
+    ],
+    "referral": ["affiliate_id", "ref"]
+  }
+}</div>
+                            <p data-i18n="faq_simple_example_explanation"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="complex-example">
+                        <span data-i18n="faq_complex_example"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p data-i18n="faq_complex_example_intro"></p>
+                            <div class="faq-code">{
+  "ComplexSite": {
+    "domainPatterns": ["||complex.example^"],
+    "rules": [
+      "sessionId",
+      "trackingId",
+      { "id": "token-rewrite", "matchPattern": "token", "replacePattern": "clean-§1§" }
+    ],
+    "rawRules": ["\\/ref=[^/?]*"],
+    "redirections": [
+      "^https?:\\/\\/complex\\.example\\/redirect\\?url=([^&amp;]+)",
+      "||go.complex.example^$redirect=https://complex.example/"
+    ],
+    "paramRedirects": ["dest"],
+    "exceptions": [
+      "||complex.example^/api/",
+      "||complex.example^/login",
+      "||complex.example^/checkout"
+    ]
+  }
+}</div>
+                            <p data-i18n="faq_complex_example_explanation"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h4 class="faq-section-title" data-i18n="faq_section_tips"></h4>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="testing-tips">
+                        <span data-i18n="faq_testing_tips"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="faq_test_regex"></li>
+                                <li data-i18n="faq_test_small"></li>
+                                <li data-i18n="faq_test_exceptions"></li>
+                                <li data-i18n="faq_test_backup"></li>
+                                <li data-i18n="faq_test_reload"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="common-mistakes">
+                        <span data-i18n="faq_common_mistakes"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="faq_mistake_broad"></li>
+                                <li data-i18n="faq_mistake_block"></li>
+                                <li data-i18n="faq_mistake_escape"></li>
+                                <li data-i18n="faq_mistake_exceptions"></li>
+                                <li data-i18n="faq_mistake_testing"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" data-faq="performance-tips">
+                        <span data-i18n="faq_performance_tips"></span>
+                        <span class="faq-question-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <ul class="faq-list">
+                                <li data-i18n="faq_perf_specific"></li>
+                                <li data-i18n="faq_perf_simple"></li>
+                                <li data-i18n="faq_perf_combine"></li>
+                                <li data-i18n="faq_perf_limit"></li>
+                                <li data-i18n="faq_perf_review"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="faq-close-btn" data-i18n="button_close"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="provider-import-modal" role="dialog" aria-modal="true" aria-labelledby="provider-import-modal-title">
+        <div class="modal-content modal-xl">
+            <div class="modal-header">
+                <h3 class="modal-title" id="provider-import-modal-title" data-i18n="provider_import_title"></h3>
+                <button type="button" class="modal-close" id="provider-import-modal-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="provider-browser" id="provider-browser">
+                <div class="provider-source-list">
+                    <h4 class="provider-source-title" data-i18n="provider_import_sources"></h4>
+                    <div class="provider-source-item active" data-source="bundled">
+                        <span data-i18n="provider_import_active_provider_rules"></span>
+                        <span class="provider-source-count" id="active-provider-count"></span>
+                    </div>
+                    <div class="provider-disabled-section provider-import-disabled-section">
+                    <div class="provider-disabled-title-row">
+                            <h5 class="provider-disabled-title" data-i18n="provider_import_disabled_title"></h5>
+                            <button type="button" class="btn btn-sm btn-secondary" id="provider-import-disabled-clear-btn" data-i18n="provider_import_disabled_clear"></button>
+                        </div>
+                        <p class="provider-disabled-empty" id="provider-import-disabled-empty" data-i18n="provider_import_disabled_empty"></p>
+                        <ul class="provider-disabled-list" id="provider-import-disabled-list"></ul>
+                    </div>
+                </div>
+
+                <div class="provider-browser-content">
+                    <p class="form-help" data-i18n="custom_rules_editor_provider_override_help"></p>
+                    <div class="selection-controls">
+                        <input type="text" class="provider-search" id="provider-search" data-i18n-placeholder="provider_search_placeholder" data-i18n-aria="provider_search_placeholder">
+                        <button type="button" class="btn btn-sm btn-secondary" id="select-all-btn" data-i18n="provider_import_select_all"></button>
+                        <button type="button" class="btn btn-sm btn-secondary" id="clear-selection-btn" data-i18n="button_clear"></button>
+                    <span class="selection-count" id="selection-count" role="status" aria-live="polite" aria-atomic="true"></span>
+                    </div>
+
+                    <div class="provider-grid" id="provider-grid">
+                        <div class="provider-loading">
+                            <span data-i18n="provider_import_loading"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="provider-import-cancel" data-i18n="button_cancel"></button>
+                <button type="button" class="btn btn-warning" id="provider-import-disable-selected" disabled data-i18n="provider_import_disable_selected"></button>
+                <button type="button" class="btn btn-primary" id="provider-import-confirm" disabled data-i18n="provider_import_import"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cr-container custom-rules-editor">
+
+        <div id="custom-rules-view" class="view-panel active">
+        <div class="cr-layout">
+            <div class="cr-sectionbar">
+                <div class="cr-subtabs cr-sectiontabs" role="tablist" data-i18n-aria="customrules">
+                    <button type="button" class="cr-subtab" role="tab" id="cr-section-tab-providers" data-section="providers" aria-controls="cr-section-providers" aria-selected="false" tabindex="-1">
+                        <span data-i18n="custom_rules_editor_custom_providers"></span><span id="provider-count" class="status-indicator status-valid" role="status" aria-live="polite" aria-atomic="true">0</span>
+                    </button>
+                    <button type="button" class="cr-subtab" role="tab" id="cr-section-tab-defaults" data-section="defaults" aria-controls="cr-section-defaults" aria-selected="false" tabindex="-1">
+                        <span data-i18n="custom_rules_editor_defaults_title"></span>
+                    </button>
+                    <button type="button" class="cr-subtab" role="tab" id="cr-section-tab-rule-sets" data-section="rule-sets" aria-controls="cr-section-rule-sets" aria-selected="false" tabindex="-1">
+                        <span data-i18n="custom_rules_editor_rule_sets_title"></span>
+                    </button>
+                    <button type="button" class="cr-subtab" role="tab" id="cr-section-tab-tools" data-section="tools" aria-controls="cr-section-tools" aria-selected="false" tabindex="-1">
+                        <span data-i18n="custom_rules_editor_tools_tab"></span>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-primary add-provider-btn" id="add-provider-btn">
+                    <span data-linkumori-icon="plus" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                    <span data-i18n="custom_rules_editor_add_provider"></span>
+                </button>
+            </div>
+
+            <div class="cr-section-pane" id="cr-section-defaults" role="tabpanel" aria-labelledby="cr-section-tab-defaults" data-section="defaults" hidden>
+                    <div class="cr-info-tile">
+                        <div class="cr-info-text">
+                            <div class="cr-info-label" data-i18n="custom_rules_editor_defaults_title"></div>
+                            <div id="rule-defaults-status" class="cr-info-value" role="status" aria-live="polite"></div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm rule-defaults-open-btn" id="open-rule-defaults-btn" data-i18n="custom_rules_editor_defaults_manage"></button>
+                    </div>
+            </div>
+
+            <div class="cr-section-pane" id="cr-section-rule-sets" role="tabpanel" aria-labelledby="cr-section-tab-rule-sets" data-section="rule-sets" hidden>
+                    <div class="cr-info-tile">
+                        <div class="cr-info-text">
+                            <div class="cr-info-label" data-i18n="custom_rules_editor_rule_sets_title"></div>
+                            <div id="rule-sets-status" class="cr-info-value" role="status" aria-live="polite"></div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm rule-defaults-open-btn" id="open-rule-sets-btn" data-i18n="custom_rules_editor_rule_sets_manage"></button>
+                    </div>
+            </div>
+
+            <div class="cr-section-pane" id="cr-section-tools" role="tabpanel" aria-labelledby="cr-section-tab-tools" data-section="tools" hidden>
+                <div class="cr-toolbar-actions cr-tools">
+                    <div class="cr-action-group">
+                        <button type="button" class="btn btn-secondary btn-sm" id="import-rules-btn" data-i18n="custom_rules_editor_import_tooltip"></button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="export-rules-btn" data-i18n="custom_rules_editor_export_tooltip"></button>
+                    </div>
+                    <div class="cr-action-group">
+                        <button type="button" class="btn btn-secondary btn-sm" id="import-from-rules-btn">
+                            <span data-i18n="provider_import_button"></span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="open-rule-test-lab-btn" data-i18n="custom_rules_editor_rule_test_lab_button"></button>
+                    </div>
+                    <div class="cr-action-group">
+                        <button type="button" class="btn btn-secondary btn-sm enforce-btn" id="enforce-rules-btn" data-i18n-title="custom_rules_editor_enforce_tooltip">
+                            <span data-i18n="custom_rules_editor_enforce_rules"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cr-section-pane editor-panel" id="cr-section-providers" role="tabpanel" aria-labelledby="cr-section-tab-providers" data-section="providers">
+                <div class="editor-header">
+                    <h2 class="editor-title" id="editor-title" data-i18n="custom_rules_editor_select_provider"></h2>
+                    <div class="editor-actions">
+                        <span id="editor-status" class="status-indicator status-valid u-hidden" data-i18n="status_valid" role="status" aria-live="polite" aria-atomic="true"></span>
+                        <button type="button" class="btn btn-secondary u-hidden" id="exit-editor-btn" data-i18n-title="custom_rules_editor_exit_tooltip">
+                            <span data-linkumori-icon="close-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="button_exit"></span>
+                        </button>
+                        <button type="button" class="btn btn-success u-hidden" id="save-provider-btn" data-i18n-title="custom_rules_editor_save_tooltip">
+                            <span data-linkumori-icon="save-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="button_save"></span>
+                        </button>
+                        <button type="button" class="btn btn-warning u-hidden" id="edit-provider-name-btn" data-i18n-title="custom_rules_editor_edit_name">
+                            <span data-linkumori-icon="edit" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="custom_rules_editor_edit_name"></span>
+                        </button>
+                        <button type="button" class="btn btn-danger u-hidden" id="delete-provider-btn" data-i18n-title="custom_rules_editor_delete_tooltip">
+                            <span data-linkumori-icon="delete-rules" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="button_delete"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="editor-content">
+                    <div class="empty-state">
+                        <h3 data-i18n="custom_rules_editor_welcome"></h3>
+                        <p data-i18n="custom_rules_editor_description"></p>
+                        <button type="button" class="btn btn-primary" id="create-first-provider">
+                            <span data-linkumori-icon="plus" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;14&quot;,&quot;height&quot;:&quot;14&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                            <span data-i18n="custom_rules_editor_create_first"></span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+        <div id="provider-list-view" class="view-panel">
+            <div class="provider-list-page">
+                <div class="provider-list-page-header">
+                    <h3 class="modal-title" data-i18n="provider_list_title"></h3>
+                    <button type="button" class="btn btn-secondary btn-sm" id="provider-list-close-btn" data-i18n="button_close"></button>
+                </div>
+                <input type="text" class="provider-list-search" id="provider-list-search" data-i18n-placeholder="provider_search_placeholder" data-i18n-aria="provider_search_placeholder" />
+                <div class="provider-list-modal-content" id="provider-list-modal-content">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="provider-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title" data-i18n="custom_rules_editor_add_new_provider"></h3>
+                <button type="button" class="modal-close" id="modal-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+
+            <form id="provider-form">
+                <div class="form-group">
+                    <label class="form-label" for="provider-name" data-i18n="custom_rules_editor_provider_name"></label>
+                    <input type="text" class="form-input" id="provider-name" required aria-describedby="provider-name-help" data-i18n-placeholder="custom_rules_editor_provider_name_placeholder">
+                    <div class="form-help" id="provider-name-help" data-i18n="custom_rules_editor_provider_name_help"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="custom_rules_editor_pattern_type"></label>
+                    <div class="pattern-type-selector">
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="pattern-type" value="regexPattern" id="pattern-type-url" checked>
+                                <span data-i18n="custom_rules_editor_regex_pattern_option"></span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pattern-type" value="domainPatterns" id="pattern-type-domain">
+                                <span data-i18n="custom_rules_editor_domain_patterns_option"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-help" data-i18n="custom_rules_editor_pattern_type_help"></div>
+                </div>
+
+                <div class="form-group" id="regex-pattern-group">
+                    <label class="form-label" for="regex-pattern" data-i18n="custom_rules_editor_regex_pattern"></label>
+                    <input type="text" class="form-input" id="regex-pattern" aria-describedby="regex-pattern-help" data-i18n-placeholder="custom_rules_editor_regex_pattern_placeholder">
+                    <div class="form-help" id="regex-pattern-help" data-i18n="custom_rules_editor_regex_pattern_help"></div>
+                </div>
+
+                <div class="form-group" id="host-hints-group">
+                    <label class="form-label" for="host-hints" data-i18n="custom_rules_editor_host_hints"></label>
+                    <textarea class="form-input" id="host-hints" rows="3" aria-describedby="host-hints-help" data-i18n-placeholder="custom_rules_editor_host_hints_placeholder"></textarea>
+                    <div class="form-help" id="host-hints-help" data-i18n="custom_rules_editor_host_hints_help"></div>
+                </div>
+
+                <div class="form-group u-hidden" id="domain-patterns-group">                    <label class="form-label" for="domain-patterns" data-i18n="custom_rules_editor_domain_patterns"></label>
+                    <textarea class="form-input" id="domain-patterns" rows="3" aria-describedby="domain-patterns-help" data-i18n-placeholder="custom_rules_editor_domain_patterns_placeholder"></textarea>
+                    <div class="form-help" id="domain-patterns-help" data-i18n="custom_rules_editor_domain_patterns_help"></div>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="provider-block">
+                    <label for="provider-block" data-i18n="custom_rules_editor_block"></label>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="redirect-tab">
+                    <label for="redirect-tab" data-i18n="custom_rules_editor_redirect_tab"></label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-cancel" data-i18n="button_cancel"></button>
+                    <button type="submit" class="btn btn-primary" data-i18n="custom_rules_editor_save_provider"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="rule-sets-modal" role="dialog" aria-modal="true" aria-labelledby="rule-sets-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-sets-modal-title" data-i18n="custom_rules_editor_rule_sets_title"></h3>
+                <button type="button" class="modal-close" id="rule-sets-modal-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+            <p class="form-help" data-i18n-html="custom_rules_editor_rule_sets_intro"></p>
+            <label class="form-label" for="rule-sets-json" data-i18n="custom_rules_editor_rule_sets_json_label"></label>
+            <textarea id="rule-sets-json" class="form-input rule-sets-json" rows="16" spellcheck="false" autocomplete="off"></textarea>
+            <ul class="json-lint-list" id="rule-sets-problems" hidden></ul>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="rule-sets-cancel" data-i18n="button_cancel"></button>
+                <button type="button" class="btn btn-primary" id="rule-sets-save" data-i18n="custom_rules_editor_rule_sets_save"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rule-defaults-modal" role="dialog" aria-modal="true" aria-labelledby="rule-defaults-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-defaults-modal-title" data-i18n="custom_rules_editor_defaults_title"></h3>
+                <button type="button" class="modal-close" id="rule-defaults-modal-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+
+            <form id="rule-defaults-form" novalidate>
+                <p class="form-help rule-defaults-intro" data-i18n="custom_rules_editor_defaults_intro"></p>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="custom_rules_editor_defaults_mode_label"></legend>
+                    <div class="rule-defaults-modes">
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="source">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="custom_rules_editor_defaults_mode_source"></span>
+                                <span class="form-help" data-i18n="custom_rules_editor_defaults_mode_source_note"></span>
+                            </span>
+                        </label>
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="final">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="custom_rules_editor_defaults_mode_final"></span>
+                                <span class="form-help" data-i18n="custom_rules_editor_defaults_mode_final_note"></span>
+                            </span>
+                        </label>
+                        <label class="rule-defaults-mode-card">
+                            <input type="radio" name="rule-defaults-mode" value="unified">
+                            <span class="rule-defaults-mode-text">
+                                <span class="rule-defaults-mode-title" data-i18n="custom_rules_editor_defaults_mode_unified"></span>
+                                <span class="form-help" data-i18n="custom_rules_editor_defaults_mode_unified_note"></span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="custom_rules_editor_defaults_editing"></legend>
+                    <div class="rule-defaults-set-picker">
+                        <label class="form-label" for="rule-defaults-set" data-i18n="custom_rules_editor_defaults_set_label"></label>
+                        <div class="rule-defaults-set-row">
+                            <select class="form-input" id="rule-defaults-set"></select>
+                            <button type="button" class="btn btn-secondary btn-sm u-hidden" id="rule-defaults-reset" data-i18n="custom_rules_editor_defaults_reset_to_file"></button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="rule-defaults-merge-open" data-i18n="custom_rules_editor_defaults_merge_open"></button>
+                        </div>
+                    </div>
+                    <div class="rule-defaults-unused u-hidden" id="rule-defaults-unused" role="note"></div>
+                    <div class="rule-defaults-set-row u-hidden" id="rule-defaults-copy-row">
+                        <label class="form-label" for="rule-defaults-copy-target" data-i18n="custom_rules_editor_defaults_copy_to"></label>
+                        <select class="form-input" id="rule-defaults-copy-target"></select>
+                        <button type="button" class="btn btn-primary btn-sm" id="rule-defaults-copy-btn" data-i18n="custom_rules_editor_defaults_copy_button"></button>
+                    </div>
+
+                    <div class="rule-defaults-fields" id="rule-defaults-panel" role="group" aria-labelledby="rule-defaults-set">
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rule-defaults-inactive">
+                            <label for="rule-defaults-inactive" data-i18n="custom_rules_editor_defaults_field_inactive"></label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rule-defaults-description" data-i18n="custom_rules_editor_defaults_field_description"></label>
+                            <input type="text" class="form-input" id="rule-defaults-description">
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label" id="rule-defaults-types-label" data-i18n="custom_rules_editor_defaults_field_resource_types"></span>
+                            <div class="radio-group" role="radiogroup" aria-labelledby="rule-defaults-types-label">
+                                <label class="radio-option">
+                                    <input type="radio" name="rule-defaults-types-mode" value="all" checked>
+                                    <span data-i18n="custom_rules_editor_defaults_types_all"></span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="rule-defaults-types-mode" value="some">
+                                    <span data-i18n="custom_rules_editor_defaults_types_some"></span>
+                                </label>
+                            </div>
+                            <div class="rule-defaults-type-grid u-hidden" id="rule-defaults-types"></div>
+                            <div class="form-help" data-i18n="custom_rules_editor_defaults_types_help"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rule-defaults-exceptions" data-i18n="custom_rules_editor_defaults_field_exceptions"></label>
+                            <textarea class="form-input" id="rule-defaults-exceptions" rows="3" spellcheck="false" aria-describedby="rule-defaults-exceptions-help"></textarea>
+                            <div class="form-help" id="rule-defaults-exceptions-help" data-i18n="custom_rules_editor_defaults_field_exceptions_help"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label" data-i18n="custom_rules_editor_defaults_field_preprocessors"></span>
+                            <div class="rule-defaults-preprocessor-list" id="rule-defaults-preprocessors"></div>
+                            <button type="button" class="btn btn-secondary btn-sm rule-defaults-add-btn" id="rule-defaults-add-preprocessor" data-i18n="custom_rules_editor_defaults_add_preprocessor"></button>
+                            <div class="form-help" data-i18n="custom_rules_editor_defaults_field_preprocessors_help"></div>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rule-defaults-history-off">
+                            <label for="rule-defaults-history-off" data-i18n="custom_rules_editor_defaults_field_history_off"></label>
+                        </div>
+
+                        <details class="rule-defaults-preview">
+                            <summary data-i18n="custom_rules_editor_defaults_preview"></summary>
+                            <pre id="rule-defaults-json"></pre>
+                        </details>
+                    </div>
+                </fieldset>
+
+                <div class="rule-defaults-errors" id="rule-defaults-errors" role="alert"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="rule-defaults-cancel" data-i18n="button_cancel"></button>
+                    <button type="submit" class="btn btn-primary" id="rule-defaults-save" data-i18n="custom_rules_editor_defaults_save"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="rule-defaults-merge-modal" role="dialog" aria-modal="true" aria-labelledby="rule-defaults-merge-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-defaults-merge-title" data-i18n="custom_rules_editor_defaults_merge_title"></h3>
+                <button type="button" class="modal-close" id="rule-defaults-merge-close" data-i18n-aria="button_close" aria-label="">&times;</button>
+            </div>
+
+            <div class="rule-defaults-merge-body">
+                <p class="form-help rule-defaults-intro" id="rule-defaults-merge-target"></p>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="custom_rules_editor_defaults_merge_sources"></legend>
+                    <div class="rule-defaults-merge-sources" id="rule-defaults-merge-sources"></div>
+                </fieldset>
+
+                <fieldset class="rule-defaults-section">
+                    <legend class="form-label" data-i18n="custom_rules_editor_defaults_merge_conflicts"></legend>
+                    <div class="rule-defaults-merge-conflicts" id="rule-defaults-merge-conflicts"></div>
+                </fieldset>
+
+                <details class="rule-defaults-preview" open>
+                    <summary data-i18n="custom_rules_editor_defaults_merge_result"></summary>
+                    <pre id="rule-defaults-merge-json"></pre>
+                </details>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="rule-defaults-merge-cancel" data-i18n="button_cancel"></button>
+                <button type="button" class="btn btn-primary" id="rule-defaults-merge-apply" data-i18n="custom_rules_editor_defaults_merge_apply"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rule-test-modal" role="dialog" aria-modal="true" aria-labelledby="rule-test-modal-title">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rule-test-modal-title" data-i18n="custom_rules_editor_rule_test_lab_title"></h3>
+                <button type="button" class="modal-close" id="rule-test-modal-close" data-i18n-aria="custom_rules_editor_rule_test_lab_close_aria" aria-label="">&times;</button>
+            </div>
+
+            <div class="rule-test-lab">
+                <p class="form-help" data-i18n="custom_rules_editor_rule_test_lab_description"></p>
+                <div class="rule-test-controls">
+                    <input id="rule-test-input" class="form-input" type="text" data-i18n-placeholder="custom_rules_editor_rule_test_lab_input_placeholder" data-i18n-aria="custom_rules_editor_rule_test_lab_input_placeholder">
+                    <input id="rule-test-param-input" class="form-input" type="text" data-i18n-placeholder="custom_rules_editor_rule_test_lab_param_placeholder" data-i18n-aria="custom_rules_editor_rule_test_lab_param_placeholder">
+                    <button id="rule-test-run-btn" class="btn btn-primary" type="button" data-i18n="custom_rules_editor_rule_test_lab_run"></button>
+                </div>
+                <div id="rule-test-status" class="form-help" role="status" aria-live="polite" aria-atomic="true"></div>
+                <pre id="rule-test-output" class="form-input rule-test-output"></pre>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="rule-test-modal-dismiss" type="button" data-i18n="button_close"></button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="import-file-input" class="u-hidden" accept=".json,application/json">
+
+  </section>
+
+  <section id="whitelist" aria-labelledby="whitelist-section-title" class="settings-whitelist-section">
+    <h2 id="whitelist-section-title" class="section-header" data-i18n="custom_rules_editor_nav_whitelist">Whitelist</h2>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label" for="customrules-whitelist-input" data-i18n="whitelist_section_title">Domain Whitelist</label>
+        <div class="whitelist-input-row">
+          <input id="customrules-whitelist-input" class="form-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="whitelist_input_placeholder" aria-describedby="whitelist-description whitelist-examples-text">
+          <label class="linkumori-a11y-visually-hidden" for="customrules-whitelist-mode" data-i18n="whitelist_mode_label">Whitelist scope</label>
+          <select id="customrules-whitelist-mode" class="form-input whitelist-mode">
+            <option value="general" data-i18n="whitelist_mode_general">General whitelist</option>
+            <option value="history" data-i18n="whitelist_history_api_only">History API only</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="customrules-whitelist-add-btn" data-i18n="whitelist_add_button"></button>
+        </div>
+        <p id="whitelist-description" class="field-description" data-i18n="whitelist_section_description"></p>
+        <div id="whitelist-examples-text" class="field-description whitelist-examples"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="whitelist-toolbar">
+        <input id="customrules-whitelist-search" class="form-input whitelist-search" type="search" data-i18n-placeholder="whitelist_search_placeholder" data-i18n-aria="whitelist_search_placeholder">
+        <button type="button" class="btn btn-secondary" id="customrules-whitelist-import-btn" data-i18n="button_import"></button>
+        <button type="button" class="btn btn-secondary" id="customrules-whitelist-export-btn" data-i18n="button_export"></button>
+        <input type="file" id="customrules-whitelist-import-input" class="u-hidden" accept=".json,application/json" hidden>
+      </div>
+      <ul id="customrules-whitelist-list" class="whitelist-list"></ul>
+      <div class="whitelist-footer">
+        <div id="customrules-whitelist-count" class="whitelist-count" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div id="customrules-whitelist-status" class="whitelist-status" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cleaner" aria-labelledby="cleaner-section-title" class="settings-cleaner-section" data-tab-tool>
+    <h2 id="cleaner-section-title" class="section-header" data-i18n="settings_tab_cleaner"></h2>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label" for="input-urls" data-i18n="input_urls_title"></label>
+        <textarea id="input-urls" class="form-input cleaner-textarea" spellcheck="false" autocomplete="off" aria-describedby="input-urls-description" data-i18n-placeholder="input_urls_placeholder"></textarea>
+        <p id="input-urls-description" class="field-description" data-i18n="input_urls_description"></p>
+      </div>
+      <div class="cleaner-actions">
+        <button type="button" id="clean-urls-button" class="btn btn-primary" data-i18n="clean_urls_button"></button>
+        <span class="field-description cleaner-shortcut">Ctrl/⌘ + Enter</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label" for="output-urls" data-i18n="cleaned_urls_title"></label>
+        <textarea id="output-urls" class="form-input cleaner-textarea" readonly spellcheck="false" data-i18n-placeholder="cleaned_urls_placeholder"></textarea>
+      </div>
+      <div class="cleaner-actions">
+        <button type="button" id="copy-urls-button" class="btn btn-secondary" data-i18n="copy_urls_button"></button>
+        <span id="copy-status" class="cleaner-status" role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit" aria-labelledby="audit-section-title" class="settings-audit-section" data-tab-tool>
+    <h2 id="audit-section-title" class="section-header" data-i18n="audit_section_title"></h2>
+    <div class="card">
+      <div class="audit-intro">
+        <div>
+          <div class="toggle-title" id="audit-viewer-title"></div>
+          <p class="field-description" id="audit-viewer-description"></p>
+        </div>
+        <div class="audit-toolbar">
+          <button id="audit-refresh-button" class="btn btn-primary" type="button"></button>
+          <button type="button" id="audit-faq-button" class="btn btn-secondary audit-faq-link" aria-haspopup="dialog" aria-controls="audit-faq">
+            <span data-linkumori-icon="help" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;}"></span>
+            <span id="audit-faq-button-text"></span>
+          </button>
+        </div>
+      </div>
+      <div id="audit-status-message" class="audit-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="card">
+      <div class="audit-view-controls" role="group" aria-labelledby="audit-viewer-title">
+        <button class="audit-view-btn active" id="audit-source-button-bundled" type="button" data-source="bundled" aria-pressed="true"></button>
+        <button class="audit-view-btn" id="audit-source-button-final" type="button" data-source="final" aria-pressed="false"></button>
+        <button class="audit-view-btn" id="audit-source-button-custom" type="button" data-source="custom" aria-pressed="false"></button>
+        <button class="audit-view-btn" id="audit-source-button-remote" type="button" data-source="remote" aria-pressed="false"></button>
+      </div>
+      <div class="audit-card-header">
+        <div>
+          <div class="toggle-title" id="audit-source-title"></div>
+          <div class="field-description" id="audit-source-description"></div>
+        </div>
+        <div id="audit-source-meta" class="audit-meta"></div>
+      </div>
+      <pre id="audit-source-json" class="audit-json" tabindex="0">{}</pre>
+    </div>
+
+    <dialog class="audit-faq-dialog" id="audit-faq" aria-labelledby="audit-faq-title">
+      <div class="audit-faq-header">
+        <h3 class="audit-faq-heading" id="audit-faq-title"></h3>
+        <button type="button" class="audit-faq-close" id="audit-faq-close"><span data-linkumori-icon="close-audit" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span></button>
+      </div>
+      <div class="audit-faq-body">
+        <p class="field-description" id="audit-faq-intro"></p>
+        <details class="audit-faq-item" open>
+          <summary id="audit-faq-audit-provider-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-audit-provider-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-override-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-override-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-regex-pattern-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-regex-pattern-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-domain-patterns-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-domain-patterns-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-rules-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-rules-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-exceptions-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-exceptions-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-redirections-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-redirections-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-methods-resources-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-methods-resources-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-block-redirect-tab-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-block-redirect-tab-body"></div>
+        </details>
+        <details class="audit-faq-item">
+          <summary id="audit-faq-fields-title"></summary>
+          <div class="audit-faq-answer" id="audit-faq-fields-body"></div>
+        </details>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="rules-information" aria-labelledby="bundled-rules-section-title" data-tab-hashes="#disabled-rules #disabled-rule">
+    <h2 id="bundled-rules-section-title" class="section-header"></h2>
+    <div class="card"><p id="bundled-rules-description"></p><div id="bundled-rules-status" class="rules-status" role="status"><strong></strong><br><strong id="settings-disabled-rules-fallback-label"></strong> <span id="settings-disabled-rules-fallback-count">0</span></div></div>
+    <div class="card cr-scope">
+        <div id="disabled-rules-view" class="disabled-rules-panel">
+            <div class="provider-list-page">
+                <div class="provider-list-page-header">
+                    <h3 class="modal-title" data-i18n="provider_import_disabled_title"></h3>
+                    <div class="provider-list-page-actions">
+                        <button type="button" class="btn btn-warning btn-sm" id="disabled-rules-page-clear-all-btn" data-i18n="provider_import_disabled_clear_all"></button>
+                    </div>
+                </div>
+                <div class="provider-list-modal-content" id="disabled-rules-page-content"></div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="legal" aria-labelledby="legal-tab-title" class="settings-legal-tab" data-tab-tool>
+    <h2 id="legal-tab-title" class="section-header" data-i18n="settings_tab_legal">Legal</h2>
+
+    <h2 id="welcome-section-header" class="section-header" data-i18n="welcome_heading"></h2>
+    <div id="welcome-section-card" class="card">
+        <p data-i18n="welcome_description"></p>
+        <ul class="features">
+            <li data-i18n="feature1"></li>
+            <li data-i18n="feature2"></li>
+            <li data-i18n="feature3"></li>
+            <li data-i18n="feature4"></li>
+        </ul>
+        <div class="button-group">
+            <a id="open-settings-btn" href="#general" class="btn btn-primary" data-i18n="open_settings"></a>
+            <button id="welcome-next-btn" class="btn btn-secondary" type="button" data-i18n="welcome_next_button"></button>
+        </div>
+    </div>
+
+    <h2 id="optional-features-section-header" class="section-header" data-i18n="legal_optional_features_heading">Disabled Features You May Want to Enable</h2>
+    <div id="optional-features-section-card" class="card">
+        <p class="optional-features-intro" data-i18n="legal_optional_features_description">
+            These optional protections start disabled by default. Turn on the ones you want, then save and reload Linkumori.
+        </p>
+
+        <div class="feature-toggle-list">
+            <div class="feature-toggle-row">
+                <button id="legal-search-link-fix-enabled-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-search-link-fix-enabled-title" aria-describedby="legal-search-link-fix-enabled-description"></button>
+                <div class="feature-toggle-meta">
+                    <h3 id="legal-search-link-fix-enabled-title" class="feature-toggle-title" data-i18n="search_link_fix_enabled">Search Link Fix</h3>
+                    <p id="legal-search-link-fix-enabled-description" class="feature-toggle-description" data-i18n="search_link_fix_enabled_description">Enable Linkumori's search-result link cleanup for supported search engines.</p>
+                </div>
+            </div>
+
+            <div class="feature-toggle-row">
+                <button id="legal-redirection-enabled-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-redirection-enabled-title" aria-describedby="legal-redirection-enabled-description"></button>
+                <div class="feature-toggle-meta">
+                    <h3 id="legal-redirection-enabled-title" class="feature-toggle-title" data-i18n="redirection_enabled">Redirection</h3>
+                    <p id="legal-redirection-enabled-description" class="feature-toggle-description" data-i18n="redirection_enabled_description">Allow advanced redirection cleaning for supported rules. This can change how some links behave.</p>
+                </div>
+            </div>
+
+            <div class="feature-toggle-row">
+                <button id="legal-etag-filtering-toggle" class="feature-toggle-switch" type="button" role="switch" aria-checked="false" aria-labelledby="legal-etag-filtering-title" aria-describedby="legal-etag-filtering-description"></button>
+                <div class="feature-toggle-meta">
+                    <h3 id="legal-etag-filtering-title" class="feature-toggle-title" data-i18n="etag_filtering_enabled">ETag Filtering</h3>
+                    <p id="legal-etag-filtering-description" class="feature-toggle-description" data-i18n="etag_filtering_enabled_description">Filter ETag-based tracking where supported so cached resources reveal less identifying information.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="optional-features-actions">
+            <p id="optional-features-note" class="optional-features-note" data-i18n="legal_optional_features_note">
+                Changes are saved only when you use the button on the right.
+            </p>
+            <button id="optional-feature-save-btn" class="btn btn-primary" type="button" disabled data-i18n="legal_optional_features_save_button">Save and reload Linkumori</button>
+        </div>
+    </div>
+
+    <h2 id="privacy-section-header" class="section-header" data-i18n="privacy_policy_title"></h2>
+    <div id="privacy-section-card" class="card">
+        <p data-i18n="privacy_description"></p>
+        <p id="legal-consent-notice" data-i18n="legal_consent_notice_default"></p>
+
+        <div class="privacy-status-container">
+            <div id="legal-consent-status" class="privacy-status not-accepted">
+                <span class="status-dot"></span>
+                <span id="legal-consent-status-text" data-i18n="legal_consent_status_required"></span>
+            </div>
+        </div>
+
+        <div class="privacy-version-row">
+            <label id="privacy-version-label" class="privacy-version-label" for="privacy-version-selector" data-i18n="privacy_version_label"></label>
+            <select id="privacy-version-selector" class="privacy-version-select"></select>
+            <div id="privacy-version-help" class="privacy-version-help" data-i18n="privacy_version_description"></div>
+        </div>
+
+        <div id="privacy-content" class="content-area loading">
+            <span data-i18n="loading_privacy_policy"></span>
+        </div>
+
+        <div class="controls-row">
+            <div class="button-group">
+                <button type="button" id="copy-privacy-btn" class="btn btn-secondary" disabled>
+                    <span data-i18n="button_copy"></span>
+                </button>
+                <button type="button" id="download-privacy-btn" class="btn btn-secondary" disabled>
+                    <span data-i18n="download_text"></span>
+                </button>
+                <button id="legal-adult-consent-open-btn" class="btn btn-secondary" type="button" data-i18n="legal_consent_confirm_age_button">Confirm age</button>
+                <button id="legal-consent-accept-btn" class="btn btn-secondary" type="button" disabled data-i18n="popup_consent_accept_button"></button>
+                <button id="legal-consent-withdraw-info-btn" class="btn btn-danger" type="button" data-i18n="legal_consent_withdraw_button"></button>
+            </div>
+        </div>
+        <p id="legal-consent-withdraw-note" class="info-note" data-i18n="legal_consent_withdraw_note"></p>
+    </div>
+
+    <h2 id="license-section-header" class="section-header" data-i18n="license_section_title"></h2>
+    <div id="license-section-card" class="card">
+        <p data-i18n="license_description"></p>
+
+        <div id="license-content" class="content-area loading">
+            <span data-i18n="loading_license"></span>
+        </div>
+
+        <div class="button-group">
+            <button type="button" id="copy-license-btn" class="btn btn-secondary" disabled>
+                <span data-i18n="button_copy"></span>
+            </button>
+            <button type="button" id="download-license-btn" class="btn btn-secondary" disabled>
+                <span data-i18n="download_text"></span>
+            </button>
+        </div>
+
+        <div class="button-group">
+            <a id="download-notice-btn" href="../../NOTICE.txt" download="NOTICE.txt" class="btn btn-secondary">
+                <span data-i18n="download_text"></span> NOTICE.txt
+            </a>
+            <button type="button" id="download-mpl-btn" class="btn btn-secondary">
+                <span data-i18n="download_text"></span> MPL-2.0
+            </button>
+            <button type="button" id="download-epl-btn" class="btn btn-secondary">
+                <span data-i18n="download_text"></span> Open Permissive License 1.0
+            </button>
+            <button type="button" id="download-cc0-btn" class="btn btn-secondary">
+                <span data-i18n="download_text"></span> CC0-1.0
+            </button>
+            <button type="button" id="download-psl-btn" class="btn btn-secondary">
+                <span data-i18n="download_text"></span> public_suffix_list.dat
+            </button>
+        </div>
+    </div>
+
+<div id="withdraw-consent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="withdraw-consent-modal-title" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="withdraw-consent-modal-title" class="modal-title" data-i18n="legal_consent_withdraw_modal_title"></h2>
+            <button id="withdraw-consent-modal-close" class="modal-close" type="button" data-i18n-aria="button_close" aria-label="">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="withdraw-consent-modal-intro" data-i18n="legal_consent_withdraw_modal_intro"></p>
+            <p id="withdraw-consent-modal-deletion" data-i18n="legal_consent_withdraw_modal_deletion"></p>
+            <p id="withdraw-consent-modal-remote" data-i18n="legal_consent_withdraw_modal_remote"></p>
+            <p id="withdraw-consent-modal-uninstall-self" data-i18n="legal_consent_withdraw_modal_uninstall_self"></p>
+        </div>
+        <div class="modal-actions">
+            <button id="withdraw-consent-modal-uninstall" class="btn btn-danger" type="button" data-i18n="button_uninstall"></button>
+            <button id="withdraw-consent-modal-acknowledge" class="btn btn-secondary" type="button" data-i18n="button_close"></button>
+        </div>
+    </div>
+</div>
+
+<div id="withdraw-uninstall-confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="withdraw-uninstall-confirm-modal-title" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="withdraw-uninstall-confirm-modal-title" class="modal-title" data-i18n="legal_consent_withdraw_uninstall_confirm_title"></h2>
+            <button id="withdraw-uninstall-confirm-modal-close" class="modal-close" type="button" data-i18n-aria="legal_consent_withdraw_uninstall_confirm_cancel" aria-label="">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="withdraw-uninstall-confirm-modal-intro" data-i18n="legal_consent_withdraw_uninstall_confirm_intro"></p>
+            <p id="withdraw-uninstall-confirm-modal-warning" data-i18n="legal_consent_withdraw_uninstall_confirm_warning"></p>
+        </div>
+        <div class="modal-actions">
+            <button id="withdraw-uninstall-confirm-modal-cancel" class="btn btn-secondary" type="button" data-i18n="legal_consent_withdraw_uninstall_confirm_cancel"></button>
+            <button id="withdraw-uninstall-confirm-modal-proceed" class="btn btn-danger" type="button" data-i18n="button_uninstall"></button>
+        </div>
+    </div>
+</div>
+
+<div id="legal-adult-consent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-adult-consent-modal-title" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="legal-adult-consent-modal-title" class="modal-title" data-i18n="legal_adult_consent_modal_title">Age confirmation required</h2>
+            <button id="legal-adult-consent-modal-close" class="modal-close" type="button" data-i18n-aria="legal_adult_consent_modal_cancel" aria-label="">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="legal-adult-consent-modal-intro" data-i18n="legal_adult_consent_modal_intro">Linkumori can only continue if you confirm that you are 18 years or older, or legally an adult in your jurisdiction. This age confirmation applies to Privacy Policy acceptance.</p>
+            <p id="legal-adult-consent-modal-stop" data-i18n="legal_adult_consent_modal_stop">If you cannot confirm this, Linkumori will remain paused and the Privacy Policy cannot be accepted.</p>
+        </div>
+        <div class="modal-actions">
+            <button id="legal-adult-consent-modal-cancel" class="btn btn-secondary" type="button" data-i18n="legal_adult_consent_modal_cancel">Cancel</button>
+            <button id="legal-adult-consent-modal-decline" class="btn btn-danger" type="button" data-i18n="legal_adult_consent_modal_decline">I am not an adult</button>
+            <button id="legal-adult-consent-modal-confirm" class="btn btn-secondary" type="button" data-i18n="legal_adult_consent_modal_confirm">Confirm age</button>
+        </div>
+    </div>
+</div>
+
+<div id="legal-document-review-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-document-review-modal-title" style="display: none;">
+    <div class="modal-card document-review-modal">
+        <div class="modal-header">
+            <h2 id="legal-document-review-modal-title" class="modal-title" data-i18n="legal_document_review_modal_title">Review document</h2>
+            <button id="legal-document-review-modal-close" class="modal-close" type="button" data-i18n-aria="legal_document_review_modal_cancel" aria-label="">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="legal-document-review-modal-intro" data-i18n="legal_document_review_modal_intro">Read the current document before accepting it.</p>
+            <div id="legal-document-review-privacy-version-row" class="privacy-version-row" style="display: none;">
+                <label id="legal-document-review-privacy-version-label" class="privacy-version-label" for="legal-document-review-privacy-version-selector" data-i18n="privacy_version_label"></label>
+                <select id="legal-document-review-privacy-version-selector" class="privacy-version-select"></select>
+                <div id="legal-document-review-privacy-version-help" class="privacy-version-help" data-i18n="privacy_version_description"></div>
+            </div>
+            <div id="legal-document-review-modal-content" class="content-area document-review-content"></div>
+        </div>
+        <div class="modal-actions">
+            <button id="legal-document-review-modal-cancel" class="btn btn-secondary" type="button" data-i18n="legal_document_review_modal_cancel">Cancel</button>
+            <button id="legal-document-review-modal-accept" class="btn btn-secondary" type="button" data-i18n="legal_document_review_modal_accept">Accept this document</button>
+        </div>
+    </div>
+</div>
+
+<div id="legal-redirection-warning-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-redirection-warning-modal-title" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="legal-redirection-warning-modal-title" class="modal-title" data-i18n="redirection_warning_modal_title"></h2>
+            <button id="legal-redirection-warning-modal-close" class="modal-close" type="button" data-i18n-aria="redirection_warning_modal_cancel" aria-label="">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="warning-inline-banner">
+                <strong data-i18n="redirection_warning_modal_advanced_warning"></strong>
+            </div>
+            <p data-i18n="redirection_warning_modal_main_warning"></p>
+            <p data-i18n="redirection_warning_modal_recommendation"></p>
+            <h3 class="feature-toggle-title" data-i18n="redirection_warning_modal_risks_title"></h3>
+            <ul>
+                <li data-i18n="redirection_warning_modal_risk_1"></li>
+                <li data-i18n="redirection_warning_modal_risk_2"></li>
+                <li data-i18n="redirection_warning_modal_risk_3"></li>
+                <li data-i18n="redirection_warning_modal_risk_4"></li>
+            </ul>
+            <p data-i18n="redirection_warning_modal_final_warning"></p>
+        </div>
+        <div class="modal-actions">
+            <button id="legal-redirection-warning-cancel" class="btn btn-secondary" type="button" data-i18n="redirection_warning_modal_cancel"></button>
+            <a href="#" id="legal-redirection-warning-audit" class="btn btn-secondary" role="button" target="_blank" rel="noopener" data-i18n="setting_html_audit_button"></a>
+            <button id="legal-redirection-warning-continue" class="btn btn-danger" type="button" data-i18n="redirection_warning_modal_continue"></button>
+        </div>
+    </div>
+</div>
+
+  </section>
+
+  <section class="card settings-actions" aria-label="Settings actions">
+    <div class="button-group">
+      <button type="button" id="save-settings-btn" class="btn btn-primary"><span data-linkumori-icon="settings-save" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="save-settings-btn-text"></span></button>
+      <button type="button" id="export-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="export" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="export-settings-btn-text"></span></button>
+      <div class="file-input-wrapper"><button type="button" id="import-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="upload" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="import-settings-btn-text"></span></button><input id="import-settings" type="file" accept=".json" hidden></div>
+      <button type="button" id="reset-settings-btn" class="btn btn-danger"><span data-linkumori-icon="reset" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="reset-settings-btn-text"></span></button>
+      <a href="#" id="audit-settings-btn" class="btn btn-secondary"><span data-linkumori-icon="description" data-linkumori-icon-attrs="{&quot;width&quot;:&quot;16&quot;,&quot;height&quot;:&quot;16&quot;,&quot;fill&quot;:&quot;currentColor&quot;,&quot;aria-hidden&quot;:&quot;true&quot;}"></span><span id="audit-settings-btn-text"></span></a>
+    </div>
+  </section>
+</main>
+
+<section id="security-disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="security-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="security-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="security-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="security-modal-main-warning"></p><p id="security-modal-recommendation"></p>
+        <section class="privacy-notice"><h3 id="security-modal-privacy-title"></h3><p id="security-modal-privacy-text" class="modal-rich-text"></p></section>
+        <section class="risks-notice"><h3 id="security-modal-risks-title"></h3><ul><li id="security-modal-risk-1"></li>
+<li id="security-modal-risk-2"></li>
+<li id="security-modal-risk-3"></li>
+<li id="security-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="security-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="security-modal-cancel-btn" class="btn btn-secondary"><span id="security-modal-cancel"></span></button><button type="button" id="security-modal-continue-btn" class="btn btn-danger"><span id="security-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="disable-gatekeeper-risk-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disable-gatekeeper-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="disable-gatekeeper-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="disable-gatekeeper-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="disable-gatekeeper-modal-main-warning"></p><p id="disable-gatekeeper-modal-gatekeeper-explanation"></p>
+<p id="disable-gatekeeper-modal-recommendation"></p>
+        <section class="privacy-notice"><h3 id="disable-gatekeeper-modal-privacy-title"></h3><p id="disable-gatekeeper-modal-privacy-text" class="modal-rich-text"></p></section>
+        <section class="risks-notice"><h3 id="disable-gatekeeper-modal-risks-title"></h3><ul><li id="disable-gatekeeper-modal-risk-1"></li>
+<li id="disable-gatekeeper-modal-risk-2"></li>
+<li id="disable-gatekeeper-modal-risk-3"></li>
+<li id="disable-gatekeeper-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="disable-gatekeeper-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="disable-gatekeeper-risk-cancel" class="btn btn-secondary"><span id="disable-gatekeeper-modal-cancel"></span></button><button type="button" id="disable-gatekeeper-risk-continue" class="btn btn-danger"><span id="disable-gatekeeper-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="redirection-warning-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="redirection-warning-modal-title" hidden>
+  <div class="modal-container">
+    <header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="redirection-warning-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content">
+      <div class="warning-banner"><strong id="redirection-warning-modal-advanced-warning"></strong></div>
+      <div class="disclaimer-text"><p id="redirection-warning-modal-main-warning"></p><p id="redirection-warning-modal-recommendation"></p>
+
+        <section class="risks-notice"><h3 id="redirection-warning-modal-risks-title"></h3><ul><li id="redirection-warning-modal-risk-1"></li>
+<li id="redirection-warning-modal-risk-2"></li>
+<li id="redirection-warning-modal-risk-3"></li>
+<li id="redirection-warning-modal-risk-4"></li></ul></section>
+        <div class="recommendation-banner"><p id="redirection-warning-modal-final-warning"></p></div>
+      </div>
+    </div>
+    <footer class="modal-actions"><button type="button" id="redirection-warning-cancel" class="btn btn-secondary"><span id="redirection-warning-modal-cancel"></span></button><a href="#" id="redirection-warning-audit" class="btn btn-secondary" target="_blank" rel="noopener"><span id="redirection-warning-modal-audit" data-i18n="setting_html_audit_button"></span></a><button type="button" id="redirection-warning-continue" class="btn btn-danger"><span id="redirection-warning-modal-continue"></span></button></footer>
+  </div>
+</section>
+<section id="confirmation-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmation-modal-title" hidden>
+  <div class="modal-container modal-container-small"><header class="modal-header"><img class="modal-confirm-icon" src="../img/ui/confirm-lock.svg" alt="" aria-hidden="true"><h2 id="confirmation-modal-title" class="modal-title"></h2></header>
+    <div class="modal-content"><p id="confirmation-modal-text"></p><div class="confirmation-phrase-display"><code id="confirmation-phrase-text"></code></div><div class="form-group"><label id="confirmation-input-label" class="form-label" for="confirmation-input"></label><input id="confirmation-input" class="form-input" type="text" autocomplete="off"><div id="confirmation-error" class="confirmation-error" hidden><span id="confirmation-error-text"></span></div></div><div class="final-warning"><p id="confirmation-final-text"></p></div></div>
+    <footer class="modal-actions"><button type="button" id="confirmation-modal-cancel-btn" class="btn btn-secondary"><span id="confirmation-modal-cancel"></span></button><button type="button" id="confirmation-modal-confirm-btn" class="btn btn-danger" disabled><span id="confirmation-modal-confirm"></span></button></footer>
+  </div>
+</section>
+<section id="settings-license-document-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-license-modal-title" hidden><div class="modal-container settings-document-modal-container"><header class="modal-header"><h2 id="settings-license-modal-title" class="modal-title"></h2></header><div class="modal-content"><article class="settings-legal-document"><h3 id="settings-license-modal-license-document-title"></h3><div id="settings-license-modal-license-document" class="settings-legal-document-content"></div></article></div><footer class="modal-actions"><button id="settings-license-document-close" class="btn btn-secondary" type="button" data-i18n="button_close">Close</button></footer></div></section>
+<section id="settings-privacy-document-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-privacy-modal-title" hidden><div class="modal-container settings-document-modal-container"><header class="modal-header"><h2 id="settings-privacy-modal-title" class="modal-title"></h2></header><div class="modal-content"><article class="settings-legal-document"><h3 id="settings-privacy-modal-privacy-document-title"></h3><div id="settings-privacy-modal-privacy-version-row" class="settings-privacy-version-row"><label id="settings-privacy-modal-privacy-version-label" for="settings-privacy-modal-privacy-version-selector"></label><select id="settings-privacy-modal-privacy-version-selector" aria-describedby="settings-privacy-modal-privacy-version-help"></select><div id="settings-privacy-modal-privacy-version-help" class="settings-privacy-version-help"></div></div><div id="settings-privacy-modal-privacy-document" class="settings-legal-document-content"></div></article></div><footer class="modal-actions"><button id="settings-privacy-document-close" class="btn btn-secondary" type="button" data-i18n="button_close">Close</button></footer></div></section>
+<section id="settings-import-prompt-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-import-prompt-title" hidden><div class="modal-container modal-container-small"><header class="modal-header"><span data-linkumori-icon="warning-triangle" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;modal-warning-icon linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span><h2 id="settings-import-prompt-title" class="modal-title"></h2></header><div class="modal-content"><p id="settings-import-prompt-message"></p></div><footer class="modal-actions"><button type="button" id="settings-import-prompt-cancel-btn" class="btn btn-secondary"><span id="settings-import-prompt-cancel"></span></button><button type="button" id="settings-import-prompt-confirm-btn" class="btn btn-danger"><span id="settings-import-prompt-confirm"></span></button></footer></div></section>
+
+<script src="../../src/pages/linkumori-color-picker.js"></script>
+
+    <script type="module" src="entries/settings.js"></script>
+</body>
+</html>

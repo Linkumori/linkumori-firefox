@@ -1,0 +1,486 @@
+                        Open Permissive License
+                         Version 1.0, December 2026
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution set out in Sections 1 through 13 and the Appendix
+      of this document. This License is not itself a sublicense and cannot
+      be treated as one.
+
+      "Licensor" shall mean the copyright owner, or any individual or
+      Legal Entity authorized by the copyright owner, that grants this
+      License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making
+      modifications, including but not limited to software source code,
+      documentation source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but not
+      limited to compiled object code, generated documentation, and
+      conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under this License, as indicated by a
+      copyright notice that is included in or attached to the work (an
+      example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other
+      modifications represent, as a whole, an original work of authorship.
+      For the purposes of this License, Derivative Works shall not include
+      works that remain separable from, or merely link (or bind by name)
+      to the interfaces of, the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including the
+      original version of the Work and any modifications or additions to
+      that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright
+      owner or by an individual or Legal Entity authorized to submit on
+      behalf of the copyright owner. For the purposes of this definition,
+      "submitted" means any form of electronic, verbal, or written
+      communication sent to the Licensor or its representatives, including
+      but not limited to communication on electronic mailing lists, source
+      code control systems, and issue tracking systems that are managed
+      by, or on behalf of, the Licensor for the purpose of discussing and
+      improving the Work, but excluding communication that is
+      conspicuously marked or otherwise designated in writing by the
+      copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+      "Licensable" (or "licensable") shall mean having the right to grant,
+      to the maximum extent possible, whether at the time of the initial
+      grant or subsequently, any and all of the rights conveyed by this
+      License.
+
+      "Recipient" shall mean any individual or Legal Entity that receives
+      the Work or Derivative Works, in any form and by any means, from a
+      Contributor or from anyone else.
+
+      "Successor" shall mean any individual or Legal Entity that, at any
+      time and by any means, becomes the holder or controller of any
+      copyright, patent, or Sui Generis Database Rights licensed under
+      this License, in whole or in part.
+
+      "Sui Generis Database Rights" shall mean rights other than copyright
+      resulting from Directive 96/9/EC of the European Parliament and of
+      the Council of 11 March 1996 on the legal protection of databases,
+      as amended and/or succeeded, as well as other essentially equivalent
+      rights anywhere in the world.
+
+      "Worldwide" (or "worldwide") includes every location on Earth, on or
+      within any other planet, anywhere else in the universe, and any
+      place beyond it, whether known now or discovered later.
+
+      "Including" (or "including", "includes", or "include") shall mean
+      including but not limited to. Any list that follows it gives
+      examples only and does not limit the words that come before it.
+
+   2. Grant of Copyright and Database License. Subject to the terms and
+      conditions of this License, each Contributor hereby grants to You a
+      perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+      irrevocable copyright license, together with a license under any Sui
+      Generis Database Rights in the Work, to reproduce, prepare
+      Derivative Works of, publicly display, publicly perform, sublicense,
+      and distribute the Work and such Derivative Works in Source or
+      Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of this
+      License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have
+      made, use, offer to sell, sell, import, and otherwise transfer the
+      Work, where such license applies only to those patent claims
+      licensable by such Contributor that are necessarily infringed by
+      their Contribution(s) alone or by combination of their
+      Contribution(s) with the Work to which such Contribution(s) were
+      submitted. If You institute patent litigation against any entity
+      (including a cross-claim or counterclaim in a lawsuit) alleging that
+      the Work or a Contribution incorporated within the Work constitutes
+      direct or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate as
+      of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the Work
+      or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You meet
+      the following conditions:
+
+      (a) You must give any other Recipients of the Work or Derivative
+          Works a copy of this License or, instead of or together with it,
+          a statement that what You distribute includes material licensed
+          under this License and where a copy can be obtained at no
+          charge. Either may have any name and be in any format or medium,
+          including in the documentation or other materials provided with
+          the distribution, or embedded in the Object form, such as in its
+          package or in a display it generates, for example wherever legal
+          notices normally appear. Recipients must be able to read it;
+          anything that is embedded, compressed, encoded, packaged, or
+          similarly processed qualifies if Recipients can read it when
+          the Object or Source form is run, accessed, opened, or used in
+          the ordinary way;
+
+      (b) You must retain, in the Source form of any Derivative Works that
+          You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work, except
+          notices that do not pertain to any part of the Derivative Works;
+
+      (c) A "NOTICE file" is a file named "NOTICE" or "NOTICE.txt", or one
+          with another name, such as "NOTICE.md", that the Work identifies
+          as its NOTICE file (see Appendix (c) for examples). Except as
+          point (iv) provides, its contents are for informational purposes
+          only and do not modify this License. In relation to NOTICE
+          files:
+
+          (i) If the Work includes a NOTICE file as part of its
+              distribution, any copy of the Work or Derivative Works that
+              You distribute must include a readable copy of the
+              attribution notices contained in that file, excluding those
+              that do not pertain to any part of what You distribute;
+
+          (ii) Instead of or together with that copy, You may give a
+               statement that what You distribute includes material from a
+               Work with a NOTICE file and where the attribution notices
+               that point (i) requires can be obtained at no charge. That
+               copy need not be a text file (see Appendix (d) for an
+               example) and need include only once any notice that appears
+               more than once. The copy or statement may be in any format
+               or medium and must be given in at least one of the
+               following: a NOTICE file, under any name, distributed with
+               what You distribute or embedded in its Object form, such as
+               in its package; its Source form, if provided along with it;
+               the documentation or other materials provided with the
+               distribution; or a display it generates, for example
+               wherever third-party notices normally appear. Recipients
+               must be able to read it; anything that is embedded,
+               compressed, encoded, packaged, or similarly processed
+               qualifies if Recipients can read it when the Object or
+               Source form is run, accessed, opened, or used in the
+               ordinary way;
+
+          (iii) You may add Your own attribution notices alongside or as
+                an addendum to that copy, provided that they cannot be
+                construed as modifying the License;
+
+          (iv) A Contributor may specify in its NOTICE file additional
+               permissions, beyond what this License already allows, as to
+               what may be corrected, altered, or removed in notices and
+               in the NOTICE file where they pertain to its own
+               Contributions. Doing so as it specifies complies with this
+               License. Such statements can only permit more than this
+               License does; and
+
+      (d) Correcting Inaccuracies. This subsection applies to any notice
+          that You must retain under subsection (b), any notice applying
+          this License (such as the full notice or the short notice in
+          Appendix (a) or (b)), and any NOTICE file. If any of them is
+          inaccurate, whether because of Your modifications or for any
+          other reason:
+
+          (i) You may correct, alter, or remove the inaccurate part, but
+              only as far as needed to fix a factual inaccuracy of which
+              You have sufficient knowledge;
+
+          (ii) You may do so whoever caused the inaccuracy, whether You,
+               the Contributor concerned, or any other individual or Legal
+               Entity;
+
+          (iii) If anyone other than You, including the Contributor
+                concerned, is at fault for the inaccuracy, You are excused
+                from any failure to comply with Section 4 that results
+                from it; and
+
+          (iv) A Contributor or Successor may request, but cannot compel,
+               You to make any such correction.
+
+      You may add Your own copyright statement to Your modifications. You
+      may also license Your modifications, or any Derivative Works as a
+      whole, under this License or under additional or different license
+      terms and conditions, as long as Your use, reproduction, and
+      distribution of the Work itself still comply with this License. If
+      they do not, Section 11(e) still protects any Recipient of them.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement You may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing
+      the origin of the Work and reproducing the content of the NOTICE
+      file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or agreed
+      to in writing, Licensor provides the Work (and each Contributor
+      provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES
+      OR CONDITIONS OF ANY KIND, either express or implied, including,
+      without limitation, any warranties or conditions of TITLE,
+      NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR
+      PURPOSE. No Contributor represents that it holds any patent rights.
+      Where a license under patents is not recognized or effective, only
+      that patent license is affected; the license in Section 2 and every
+      other right and permission under this License remain in full effect.
+      The patent license granted under Section 3 may not be fully
+      enforceable or recognized worldwide, including in Your jurisdiction.
+      You are solely responsible for determining the appropriateness of
+      using or redistributing the Work and for verifying whether any
+      license under patents has been granted to You, and assume any risks
+      associated with Your exercise of permissions under this License;
+      neither responsibility is a condition of this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License (including any license under patents not
+      being effective or granted) or out of the use or inability to use
+      the Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all other
+      commercial damages or losses), even if such Contributor has been
+      advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, as a condition of this License, You may choose to
+      offer, and charge a fee for, acceptance of support, warranty,
+      indemnity, or other liability obligations and/or rights consistent
+      with this License. However, in accepting such obligations, You may
+      act only on Your own behalf and on Your sole responsibility, not on
+      behalf of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability incurred
+      by, or claims asserted against, such Contributor by reason of Your
+      accepting any such warranty or additional liability. If You are not
+      able to fulfill this condition, it is a breach of this License.
+
+  10. Moral and Personality Rights. Each Contributor waives, to the
+      fullest extent applicable law permits, any moral rights, rights of
+      attribution or integrity, rights of publicity or privacy, or similar
+      personality rights held by it in the Work or a Contribution that
+      would otherwise be exercisable against You, and, where they cannot
+      be waived, agrees not to assert them against You while You exercise
+      Your rights under this License in compliance with it. This waiver
+      and agreement bind every Successor, and no Successor may assert
+      those rights against You where the Contributor could not. This
+      Section applies only to the Work and, for each Contributor, its own
+      Contribution; applies only in relation to You; and limits no
+      condition of this License.
+
+  11. Termination and Non-Compliance.
+
+      (a) No license granted under Section 2 or Section 3 terminates or
+          lapses, except that patent licenses terminate as stated in
+          Section 3. In particular, no such license terminates or lapses
+          on:
+
+          (i)   any failure to comply with this License (subsection (c)
+                states the effect of non-compliance);
+
+          (ii)  any failure to exercise the rights it grants, whatever
+                period has passed since it was granted; or
+
+          (iii) any transfer, acquisition, or change in control of the
+                rights licensed under it.
+
+      (b) Every Contributor and Successor must honor the licenses already
+          granted under this License and any waiver or consent given under
+          Section 12(d). No Contributor or Successor may terminate this
+          License or any license under it, or demand any royalty, payment,
+          or other consideration for it.
+
+      (c) Any act regarding the Work or Derivative Works that requires a
+          license under this License and does not comply with it is
+          unlicensed, and is treated as infringement of the applicable
+          Contributors' rights. Acts that comply remain licensed. No
+          license or other terms provided by anyone other than the
+          Contributor concerned can excuse such infringement, prevent the
+          termination of patent licenses stated in Section 3, or change
+          how this Section applies.
+
+      (d) If a Contributor notifies You, by reasonable means, of a failure
+          to comply, and it is that Contributor's first such notice to You
+          regarding the Work, and You cure that failure within thirty (30)
+          days of receiving the notice, the acts concerned are treated as
+          licensed under this License and not as infringement.
+
+      (e) Your failure to comply does not affect any Recipient that
+          received the Work or Derivative Works from You, whether under
+          this License alone or together with additional or different
+          terms You provided. Each such Recipient remains licensed and
+          protected as if You had complied, even where Your own acts are
+          unlicensed under subsection (c), and no Contributor or
+          Successor may assert Your infringement against it. A Recipient's
+          own acts that do not comply remain subject to subsection (c).
+          This subsection also applies to any Contribution You submit
+          under Section 5: the Licensor and every Recipient of that
+          Contribution remain licensed and protected in the same way.
+
+  12. Severability and Applicable Law.
+
+      (a) Each provision of this License applies to the extent applicable
+          law permits. Where applicable law limits a provision, the
+          provision applies to the fullest extent that law allows, and the
+          limit affects no other provision and no other jurisdiction.
+
+      (b) If any provision of this License is held unenforceable, it shall
+          be reformed only to the extent necessary to make it enforceable
+          or, only where that is absolutely necessary to preserve the rest
+          of this License, shall not be enforced, and the remaining
+          provisions shall continue in full force and effect.
+
+      (c) For the avoidance of doubt, this License does not, and shall not
+          be interpreted to, reduce, limit, restrict, or impose conditions
+          on any use of the Work or Derivative Works that could lawfully
+          be made without permission under this License.
+
+      (d) Except as Sections 4(d) and 11 provide, no term or condition of
+          this License will be waived and no failure to comply consented
+          to unless expressly agreed to by the Contributor concerned.
+
+      (e) Nothing in this License constitutes or may be interpreted as a
+          limitation upon, or waiver of, any privileges and immunities
+          that apply to any Contributor or You, including from the legal
+          processes of any jurisdiction or authority.
+
+  13. Name, Identifier, and Application.
+
+      (a) Name and Identifier. The name of this License is "Open Permissive
+          License, Version 1.0", its short name is "Open Permissive License
+          1.0", and its identifier is "Open-Permissive-1.0".
+
+      (b) Applying This License. A Contributor gives the licenses in this
+          License by attaching a notice applying it, by stating that
+          material is licensed under it, or by submitting a Contribution
+          under Section 5; nothing more is needed. A full notice in the
+          form of Appendix (a), or a short notice in the form of, and used
+          as permitted by, Appendix (b), is enough when it is completed
+          and attached as the Appendix describes. Where the law requires a
+          license to be in writing or signed, that notice, statement, or
+          submission, including any name or sign-off given with it, serves
+          as the writing and the signature. Where the law accepts conduct
+          instead, making the Work or a Contribution available under this
+          License has the same effect.
+
+      (c) No Lawyer-Client Relationship. Using, applying, or giving a copy
+          of this License creates no lawyer-client relationship with its
+          author, any Contributor, or anyone else.
+
+                                 APPENDIX
+        How to Apply the Open Permissive License to Your Work
+
+      A notice applies this License to the work it is attached to when it
+      names the copyright owner and gives this License's name, short name,
+      or identifier, as the full notice and the short notice below do. The
+      boxed notices and statements in parts (a) to (d) are examples; the
+      rest of this Appendix is part of this License.
+
+      To apply the Open Permissive License to your work, attach the
+      full notice or the short notice below in the comment syntax suited
+      to the work's format, replacing the bracketed fields with your own
+      details and leaving out the brackets. A notice may be given in any
+      medium or format reasonably accessible to Recipients. Where the
+      work, or a copy of it, cannot hold one, such as an image or a
+      binary file, it may be given, for example, in accompanying
+      documentation, a NOTICE file, or a display the work generates,
+      identifying the material concerned. We also recommend including a
+      file or class name and a description of its purpose on the same
+      "printed page" as the copyright notice, for easier identification
+      within third-party archives.
+
+      (a) Full Notice.
+
+          +------------------------------------------------------------+
+          | Copyright [yyyy] [name of copyright owner]                 |
+          |                                                            |
+          | Licensed under the Open Permissive License, Version   |
+          | 1.0 (the "License"); you may not use this file except in   |
+          | compliance with the License. You may obtain a copy of the  |
+          | License at                                                 |
+          |                                                            |
+          |     [location of the License]                              |
+          |                                                            |
+          | Unless required by applicable law or agreed to in writing, |
+          | software distributed under the License is distributed on   |
+          | an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY  |
+          | KIND, either express or implied. See the License for the   |
+          | specific language governing permissions and limitations    |
+          | under the License.                                         |
+          +------------------------------------------------------------+
+
+      (b) Short Notice. The following short notice may be used instead of
+          the full notice, provided that a copy of this License
+          accompanies the work, or a location where one can be obtained at
+          no charge is given with it. Either notice applies this License
+          to the work, and both have the same effect.
+
+          +------------------------------------------------------------+
+          | Copyright [yyyy] [name of copyright owner]                 |
+          | License-Identifier: Open-Permissive-1.0               |
+          +------------------------------------------------------------+
+
+      (c) Identifying a NOTICE File with Another Name. A NOTICE file that
+          is not named "NOTICE" or "NOTICE.txt" can be identified with a
+          statement such as one of the following:
+
+          (i)   In the NOTICE file itself, at its start:
+
+                +--------------------------------------------------------+
+                | This file is the NOTICE file of [name of the Work]     |
+                | under the Open Permissive License, Version 1.0.   |
+                +--------------------------------------------------------+
+
+          (ii)  In a notice given with the Work, such as a rights notice
+                or a README file:
+
+                +--------------------------------------------------------+
+                | The NOTICE file of [name of the Work] under the        |
+                | Open Permissive License, Version 1.0, is [file    |
+                | name, such as NOTICE.md][, at [location]].             |
+                +--------------------------------------------------------+
+
+          Complete the bracketed fields and delete the optional location
+          if it does not apply. No statement is needed for a file named
+          "NOTICE" or "NOTICE.txt". Anyone who gives a NOTICE file under
+          another name can identify it in the same way.
+
+      (d) NOTICE File in Another Format. The following is an example of
+          giving the content of a NOTICE file in another format or medium,
+          such as on an "About" screen or in a manual:
+
+          +------------------------------------------------------------+
+          | The following is the content of the NOTICE file of [name   |
+          | of the Work][, as it pertains to this product]:            |
+          |                                                            |
+          | [the complete text of the attribution notices in it that   |
+          | pertain to what is distributed, without changing their     |
+          | substance]                                                 |
+          +------------------------------------------------------------+
+
+          Give the statement and the text together, wherever such notices
+          normally appear. The text may be reformatted, but none of the
+          required notices may be left out.
+
+   END OF TERMS AND CONDITIONS

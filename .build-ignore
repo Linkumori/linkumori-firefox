@@ -1,0 +1,69 @@
+# Linkumori Extension Build Ignore File
+# Files and directories to ignore during web-ext operations
+
+# Development files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/**
+npm-debug.log*
+package-lock.json
+package.json
+
+# Version Control
+.git/**
+.svn/**
+
+# IDEs
+.vscode/**
+.idea/**
+*.swp
+*~
+
+# Build Output
+web-ext-artifacts/**
+build/**
+dist/**
+CHANGELOG.md
+docs
+docs/**
+
+# Data Files (keep the runtime LZ4 bundle, exclude source, JSON and config)
+# The extension reads the built-in rules only from data/linkumori-rules-min.json.lz4.
+data/linkumori-rules.yaml
+data/linkumori-rules.json
+data/url-config.json
+# Build Tools
+.build-ignore
+linkumori.js
+Makefile
+scripts
+scripts/**
+Template.txt
+COMMIT_HISTORY.md
+
+# Rules editor: a standalone developer tool (with its bundled yaml.js)
+# that is not part of the extension
+tools
+tools/**
+tools/rules-editor
+tools/rules-editor/**
+
+# Environment
+.env
+.env.local
+
+# Testing
+test
+test/**
+tests
+tests/**
+tests/regression-suite.json
+coverage/**
+.github/**
+bun.lock
+.prettierignore
+.prettierrc.json
