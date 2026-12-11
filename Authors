@@ -1,0 +1,52 @@
+================================================================================
+  LINKUMORI -- MV3 WEBREQUEST FIREFOX ADD-ON
+  Authors, Contributors & Attribution
+================================================================================
+
+Linkumori is written by its authors below, and bundles the third-party
+data and assets listed in License.txt, which has the license details. The
+built-in rules come from Linkumori-Rulesets; see NOTICE.txt for their
+license and provenance.
+
+
+--------------------------------------------------------------------------------
+  LINKUMORI FIRST-PARTY AUTHOR
+--------------------------------------------------------------------------------
+
+  Name    :  Subham Mahesh (subham8907 / linkumori)
+  GitHub  :  https://github.com/Linkumori
+  Role    :  Primary author and maintainer
+
+
+--------------------------------------------------------------------------------
+  THIRD-PARTY ACKNOWLEDGMENTS
+--------------------------------------------------------------------------------
+
+  The following individuals and organizations contributed code, data, or assets
+  included in Linkumori, unmodified. See License.txt for full license
+  details.
+
+  Mozilla Foundation    --  Public Suffix List data (MPL-2.0)
+  Daniel Benjamin Miller --  MFB Oldstyle font (CC0 1.0)
+  Eemeli Aro            --  yaml library, used by the rules editor and
+                            rules CLI; not part of the extension (ISC)
+
+
+--------------------------------------------------------------------------------
+  MODIFICATION HISTORY
+--------------------------------------------------------------------------------
+
+  Due to space constraints, later modifications are not tracked inline.
+  To view the full modification history, run:
+
+    node linkumori.js commit-history
+
+  This writes COMMIT_HISTORY.md, where you can browse who modified
+  which files and on what date.
+
+  Note: the commit-history command reads the git log, so it needs a
+  git clone with full history:
+
+    git clone https://github.com/Linkumori/linkumori-firefox.git
+
+================================================================================

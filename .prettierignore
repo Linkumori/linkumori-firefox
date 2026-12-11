@@ -1,0 +1,12 @@
+# Generated or bundled files: formatting them would be undone by the next build.
+tools/rules-editor/yaml.js
+data/
+node_modules/
+web-ext-artifacts/
+
+# Only JavaScript is formatted for now.
+*.md
+*.json
+*.yaml
+*.html
+*.css

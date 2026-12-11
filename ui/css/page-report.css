@@ -1,0 +1,519 @@
+/*
+ * Linkumori shared UI stylesheet.
+ * Copyright (c) 2026 Subham Mahesh
+ * License-Identifier: Open-Permissive-1.0
+ *
+ * Licensed under the Open Permissive License, Version 1.0
+ * (the "License"); you may not use this file except in compliance
+ * with the License. You may obtain a copy of the License in the
+ * license file accompanying this work.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+:root {
+            --logo-bg: #ffffff;
+            --logo-accent: #2f3648;
+            --button-primary-toogle: rgba(47, 54, 72, 0.45);
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+        :root[data-theme="light"] {
+            --logo-bg: #2563eb;
+            --logo-accent: #f1f5f9;
+            --button-primary-toogle: #71a7ff;
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        :root[data-theme="icecold"] {
+            --logo-bg: #ffffff;
+            --logo-accent: #8458b3;
+            --button-primary-toogle: rgba(132, 88, 179, 0.2);
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        :root[data-theme="midnight"] {
+            --logo-bg: #ffffff;
+            --logo-accent: #2563eb;
+            --button-primary-toogle: rgba(255, 255, 255, 0.2);
+            --theme-icon-filter: brightness(0) invert(1);
+        }
+
+        :root[data-theme="sunset"] {
+            --logo-bg: #ffffff;
+            --logo-accent: #f76f53;
+            --button-primary-toogle: rgba(247, 111, 83, 0.2);
+            --theme-icon-filter: brightness(0) saturate(100%);
+        }
+
+        body {
+            max-width: none;
+            margin: 0 auto;
+            font-family: "MFB Oldstyle";
+            background: var(--bg-primary);
+            transition: background-color 0.2s;
+            color: var(--text-secondary);
+            padding: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 3px var(--shadow-color);
+            position: relative;
+            justify-content: space-between;
+            border-radius: 0 0 6px 6px;
+            margin-bottom: 16px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 24px;
+            height: 24px;
+        }
+
+        .header h1 {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        section {
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .theme-toggle-btn {
+            background: var(--bg-primary-theme);
+            padding: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .sun-icon,
+        .moon-icon {
+            display: none;
+            width: 16px;
+            height: 16px;
+            filter: var(--theme-icon-filter);
+        }
+
+        :root:is([data-theme="light"], [data-theme="icecold"], [data-theme="sunset"]) .sun-icon {
+            display: block;
+        }
+
+        :root:is([data-theme="light"], [data-theme="icecold"], [data-theme="sunset"]) .moon-icon {
+            display: none;
+        }
+
+        :root:not([data-theme="light"], [data-theme="icecold"], [data-theme="sunset"]) .sun-icon {
+            display: none;
+        }
+
+        :root:not([data-theme="light"], [data-theme="icecold"], [data-theme="sunset"]) .moon-icon {
+            display: block;
+        }
+
+        select,
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: "MFB Oldstyle";
+            background: var(--input-bg);
+            color: var(--text-primary-domain);
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            box-sizing: border-box;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            max-height: 200px;
+            padding: 10px;
+            font-family: "MFB Oldstyle";
+            margin-top: 5px;
+            overflow-y: auto;
+        }
+
+        select:focus,
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 1px var(--input-focus);
+        }
+
+        input[type="text"]:disabled {
+            background-color: var(--input-bg);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.75;
+            border-color: var(--input-border);
+        }
+
+        button {
+            padding: 7px 12px;
+            background: var(--button-primary);
+            color: var(--text-primary);
+            border: none;
+            font-family: "MFB Oldstyle";
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            display: inline-flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkbox svg {
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 3px;
+            transition: all 0.2s;
+            background: var(--input-bg);
+        }
+
+        .checkbox input:checked~svg {
+            background: var(--button-primary);
+            border-color: var(--button-primary);
+        }
+
+        .checkbox svg path {
+            stroke: white;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            display: none;
+        }
+
+        .checkbox input:checked~svg path {
+            display: block;
+        }
+
+        label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .supportEntry {
+            margin-bottom: 16px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 1px 3px var(--shadow-color);
+        }
+
+        .url-input-container,
+        .nsfw-container {
+            margin-bottom: 12px;
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        details {
+            margin-top: 8px;
+        }
+
+        details summary {
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .config-share-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0 12px;
+        }
+
+        .config-share-options .checkbox-wrapper {
+            margin-bottom: 0;
+        }
+
+        .config-share-options label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        details pre {
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+        }
+
+        .error {
+            color: var(--button-danger);
+            padding: 10px;
+            border-radius: 4px;
+            background: rgba(220, 38, 38, 0.1);
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 12px 0;
+        }
+
+        .url-select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: "MFB Oldstyle";
+            background: var(--input-bg);
+            color: var(--text-primary-domain);
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+            cursor: pointer;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .url-select:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 1px var(--input-focus);
+        }
+
+        #custom-url-input {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .consent-container {
+            margin: 15px 0;
+        }
+
+        .consent-text {
+            display: inline-block;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-left: 5px;
+            margin-top: 1px;
+            vertical-align: top;
+        }
+
+        .consent-text a {
+            color: var(--button-primary);
+            text-decoration: none;
+        }
+
+        .consent-text a:hover {
+            text-decoration: underline;
+        }
+
+        .url-preview-modal {
+            font-family: "MFB Oldstyle";
+        }
+
+        .url-preview-modal button:focus {
+            outline: 2px solid var(--button-primary);
+            outline-offset: 2px;
+        }
+
+        .url-preview-modal [style*="user-select: all"]:focus {
+            outline: 2px solid var(--input-focus);
+            outline-offset: 2px;
+        }
+
+        .url-preview-privacy-notice {
+            background: color-mix(in srgb, var(--bg-primary) 88%, var(--button-danger) 12%);
+            border: 1px solid var(--button-danger);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .url-preview-privacy-notice h4 {
+            margin: 0 0 8px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .url-preview-privacy-notice ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .url-preview-privacy-notice li {
+            margin-bottom: 6px;
+        }
+
+        .url-preview-privacy-notice li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 12px;
+            }
+
+            .supportEntry {
+                padding: 14px;
+            }
+
+            body {
+                font-size: 13px;
+            }
+
+            .url-preview-modal {
+                margin: 10px !important;
+                padding: 16px !important;
+                max-height: 90vh !important;
+            }
+
+            .url-preview-modal [style*="display: flex"]:last-child {
+                flex-direction: column !important;
+                gap: 8px !important;
+            }
+
+            .url-preview-modal [style*="display: flex"]:last-child button {
+                width: 100% !important;
+                padding: 10px 16px !important;
+            }
+
+            .url-preview-modal [style*="font-family: monospace"] {
+                font-size: 11px !important;
+                max-height: 150px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .url-preview-modal button {
+                transition: none !important;
+            }
+
+            .url-preview-modal button:hover {
+                transform: none !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            .url-preview-modal>div {
+                border: 2px solid var(--text-secondary) !important;
+            }
+
+            .url-preview-modal [style*="font-family: monospace"] {
+                border: 2px solid var(--border-color) !important;
+            }
+
+            .url-preview-modal [style*="rgba(59, 130, 246"] {
+                border: 2px solid var(--button-primary) !important;
+            }
+        }

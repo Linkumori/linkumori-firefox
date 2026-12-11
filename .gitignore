@@ -1,0 +1,13 @@
+.DS_Store
+_metadata
+node_modules
+web-ext-artifacts
+tests/regression-results.json
+.env
+.env.template
+.amo-upload-uuid
+
+# Translation script
+translate.py
+__pycache__/
+*.pyc
