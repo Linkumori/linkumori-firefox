@@ -90,6 +90,7 @@ _Generated on 2026-12-11_
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-11 | [`ff54962`](https://github.com/Linkumori/linkumori-firefox/commit/ff54962) | github-actions[bot] | chore: update commit history |
 | 2026-12-11 | [`1e25ab6`](https://github.com/Linkumori/linkumori-firefox/commit/1e25ab6) | Linkumori | Initial commit |
 
 ## `CONTRIBUTING.md`
@@ -528,6 +529,7 @@ _Generated on 2026-12-11_
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-11 | [`03f5457`](https://github.com/Linkumori/linkumori-firefox/commit/03f5457) | github-actions[bot] | release 100.199.0 |
 | 2026-12-11 | [`1e25ab6`](https://github.com/Linkumori/linkumori-firefox/commit/1e25ab6) | Linkumori | Initial commit |
 
 ## `data/url-config.json`
@@ -606,6 +608,7 @@ _Generated on 2026-12-11_
 
 | Date | Hash | Author | Description |
 |------|------|--------|-------------|
+| 2026-12-11 | [`03f5457`](https://github.com/Linkumori/linkumori-firefox/commit/03f5457) | github-actions[bot] | release 100.199.0 |
 | 2026-12-11 | [`1e25ab6`](https://github.com/Linkumori/linkumori-firefox/commit/1e25ab6) | Linkumori | Initial commit |
 
 ## `package-lock.json`
