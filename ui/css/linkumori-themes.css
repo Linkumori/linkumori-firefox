@@ -1,0 +1,235 @@
+/*
+ * Linkumori — ui/css/linkumori-themes.css
+ * Copyright (c) 2025–2026 Subham Mahesh
+ * License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License. You may obtain a copy of the License at
+ *
+ *     licenses/Apache-2.0.txt
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on
+ * an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied. See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ *
+ * The two themes, light and dark. Their colours are those of the Apache
+ * License page (scripts/build-license-html.js). theme_bootstrap.js sets
+ * data-theme to "light" or "dark"; the System setting picks one from the
+ * browser's colour scheme.
+ */
+
+:root {
+    --logo-bg: #ffffff;
+    --logo-accent: #2e2d2a;
+    --button-primary-toogle: rgba(143, 184, 224, 0.25);
+    --theme-icon-filter: brightness(0) invert(1);
+}
+
+:root[data-theme="light"] {
+    --logo-bg: #1f4e79;
+    --logo-accent: #fbfaf7;
+    --button-primary-toogle: rgba(31, 78, 121, 0.35);
+    --theme-icon-filter: brightness(0) saturate(100%);
+}
+
+/* MFB Oldstyle (linkumori-fonts.css) on every page, including the form
+   controls and code, which browsers otherwise give their own fonts. The
+   accessibility font choices in wcag-aa.css still override it. */
+body,
+button,
+input,
+select,
+textarea,
+code,
+kbd,
+samp,
+pre {
+    font-family: "MFB Oldstyle", serif;
+}
+
+/* Colour tokens of each theme, and the shared page variables built on them. */
+
+:root,
+:root[data-theme="dark"] {
+    --lg-page: #161616;
+    --lg-surface: #1b1b1a;
+    --lg-raised: #1f1f1e;
+    --lg-hover: #262624;
+    --lg-line: #2e2d2a;
+    --lg-line-strong: #45433e;
+    --lg-text: #e8e5df;
+    --lg-text-2: #cfcbc3;
+    --lg-text-3: #9d988f;
+    --lg-accent: #8fb8e0;
+    --lg-accent-soft: #1f2a36;
+    --lg-on-accent: #161616;
+    --lg-modified: #8fb8e0;
+    --lg-redirected: #c4a5f5;
+    --lg-blocked: #f29191;
+    --lg-allowed: #7fd1a0;
+    --lg-info: #9d988f;
+    --lg-danger: #f29191;
+    --lg-warning: #e8b062;
+    --lg-warning-solid: #b45309;
+    --lg-warning-solid-hover: #9a4708;
+    --lg-removed-bg: color-mix(in srgb, var(--lg-blocked) 14%, transparent);
+    --lg-kept-bg: color-mix(in srgb, var(--lg-allowed) 12%, transparent);
+    --lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --lg-mono: "MFB Oldstyle", serif;
+    --lg-radius: 8px;
+    --lg-solid: #2f5f8f;
+    --lg-solid-hover: #386ca0;
+    --lg-danger-solid: #b91c1c;
+    --lg-danger-solid-hover: #a51a1a;
+    /* Text and marks drawn on the filled colours above. */
+    --lg-on-solid: #ffffff;
+    --lg-on-danger: #ffffff;
+    --lg-on-warning: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    --lg-page: #fbfaf7;
+    --lg-surface: #ffffff;
+    --lg-raised: #f3f1ec;
+    --lg-hover: #ece8e0;
+    --lg-line: #e4e0d8;
+    --lg-line-strong: #cfc9bd;
+    --lg-text: #1d1c1a;
+    --lg-text-2: #3d3a35;
+    --lg-text-3: #5f5b54;
+    --lg-accent: #1f4e79;
+    --lg-accent-soft: #e8eef5;
+    --lg-on-accent: #ffffff;
+    --lg-modified: #1f4e79;
+    --lg-redirected: #6d28d9;
+    --lg-blocked: #b91c1c;
+    --lg-allowed: #166534;
+    --lg-info: #5f5b54;
+    --lg-danger: #b91c1c;
+    --lg-warning: #92400e;
+    --lg-removed-bg: color-mix(in srgb, var(--lg-blocked) 9%, transparent);
+    --lg-kept-bg: color-mix(in srgb, var(--lg-allowed) 9%, transparent);
+    --lg-shadow: 0 1px 2px rgba(29, 28, 26, 0.06), 0 6px 20px rgba(29, 28, 26, 0.06);
+    --lg-solid: #1f4e79;
+    --lg-solid-hover: #183d5e;
+    --shadow-color: rgba(29, 28, 26, 0.08);
+    color-scheme: light;
+}
+
+:root {
+    --bg-primary: var(--lg-page);
+    --bg-secondary: var(--lg-surface);
+    --bg-tertiary: var(--lg-raised);
+    --bg-quaternary: var(--lg-hover);
+    --bg-primary-theme: var(--lg-surface);
+    --bg-tertiary-license: var(--lg-raised);
+    --text-primary: var(--lg-text);
+    --text-primary-domain: var(--lg-text);
+    --text-secondary: var(--lg-text-2);
+    --text-muted: var(--lg-text-3);
+    --border-color: var(--lg-line);
+    --input-bg: var(--lg-raised);
+    --input-border: var(--lg-line-strong);
+    --input-focus: var(--lg-accent);
+    --button-primary: var(--lg-solid);
+    --button-hover: var(--lg-solid-hover);
+    --button-success: var(--lg-solid);
+    --button-success-hover: var(--lg-solid-hover);
+    --button-danger: var(--lg-danger-solid);
+    --button-danger-hover: var(--lg-danger-solid-hover);
+    --button-text: var(--lg-on-solid);
+    --toggle-bg: var(--lg-line-strong);
+    --toggle-active: var(--lg-solid);
+    --st-accent: var(--lg-solid);
+    --stat-accent: var(--lg-accent);
+    --link-color: var(--lg-accent);
+    --link-color-hover: var(--lg-accent);
+    --nav-bg: var(--lg-surface);
+    --nav-item-hover: var(--lg-hover);
+    --nav-item-active: var(--lg-accent);
+    --nav-border: var(--lg-line);
+    --nav-text: var(--lg-text-2);
+    --nav-text-active: var(--lg-text);
+}
+
+
+
+/* A custom theme (theme_bootstrap.js sets its colours, --lg-*, on <html>
+   and marks it with data-custom-theme). Pages that keep colour variables of
+   their own for the light and dark themes take them from the custom theme
+   here instead. High contrast mode (wcag-aa.css) keeps its own colours. */
+:root[data-custom-theme]:not(.linkumori-a11y-high-contrast),
+:root[data-custom-theme]:not(.linkumori-a11y-high-contrast) .cr-scope {
+    --logo-bg: var(--lg-logo-bg);
+    --logo-accent: var(--lg-logo-accent);
+    --button-primary-toogle: var(--lg-toggle-tint);
+    --button-secondary: var(--lg-neutral-solid);
+    --button-secondary-hover: var(--lg-neutral-solid-hover);
+    --section-header-border: var(--lg-accent);
+    --button-info: var(--lg-solid);
+    --button-info-hover: var(--lg-solid-hover);
+    --button-warning: var(--lg-solid);
+    --button-warning-hover: var(--lg-solid-hover);
+    --accept-button: var(--lg-allowed);
+    --accept-button-hover: var(--lg-allowed);
+    --withdraw-button: var(--lg-danger);
+    --withdraw-button-hover: var(--lg-danger);
+    --editor-bg: var(--lg-surface);
+    --editor-border: var(--lg-line-strong);
+    --code-bg: var(--lg-page);
+    --code-text: var(--lg-text);
+    --code-keyword: var(--lg-accent);
+    --code-string: var(--lg-allowed);
+    --code-number: var(--lg-redirected);
+    --code-comment: var(--lg-text-3);
+    --accent-text: var(--lg-accent);
+    --table-head-bg: var(--lg-raised);
+    --table-stripe: color-mix(in srgb, var(--lg-text) 3%, transparent);
+}
+
+/* Rules shared by several pages. */
+
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+}
+
+.whitelist-status.success {
+    color: var(--lg-allowed);
+}
+
+.whitelist-status.error {
+    color: var(--lg-danger);
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.version-badge {
+    align-self: flex-start;
+}
+
+/* Selected text follows the theme's accent. */
+::selection {
+    background: color-mix(in srgb, var(--lg-accent) 35%, transparent);
+    color: var(--lg-text);
+}

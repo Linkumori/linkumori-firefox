@@ -1,0 +1,72 @@
+Linkumori Exception License
+===========================
+
+Optional Linkumori Exception to the Apache License, Version 2.0
+
+This file is an exception licence. It is not part of the License, is
+not licensed under it, and is not subject to it. It shall not be
+treated as a NOTICE file, and its contents shall not be treated as
+attribution notices, for the purposes of Section 4(d) of the License
+or otherwise.
+
+This Exception is granted by the Licensor for Linkumori as a final
+gift. It grants an additional, optional permission alongside the
+License, which itself is unchanged.
+
+Summary. Use of this Exception is entirely optional. You may at any
+time disregard it and rely on the License alone, and You may remove
+this Exception when You distribute the Work or any Derivative Works
+thereof. Neither choice limits any right granted to You by the
+License. Regardless of that choice, You must comply with the License;
+this Exception relieves You only of the condition in Section 4(b), and
+only for so long as You rely on it. This summary is provided for
+convenience only; the numbered terms below govern.
+
+1. Definitions.
+
+   "License" shall mean the Apache License, Version 2.0, January 2004,
+   as published by the Apache Software Foundation, without any
+   modification.
+
+   "Exception" (or "this Exception") shall mean the terms and
+   conditions set out in this document, under whatever file name, in
+   whatever format and in whatever medium it is reproduced or
+   distributed.
+
+   "Licensor" shall mean the copyright owner of the material in
+   Linkumori to which this Exception applies, or an entity authorized
+   by that copyright owner to grant this Exception.
+
+   "Work", "Derivative Works", "Source", "Object" and "You" (or
+   "Your") shall have the meanings given to them in the License.
+
+2. Additional Permission. As an exception to the License, the Licensor
+   grants You permission to reproduce and distribute modified files of
+   the Work, and of Derivative Works thereof, in Source or Object form,
+   without complying with Section 4(b) of the License. Modified files
+   need not carry prominent notices stating that You changed them.
+
+3. Scope. This Exception only removes the condition in Section 4(b) of
+   the License and imposes no additional restriction. All other terms
+   and conditions of the License remain in full force, including
+   Sections 4(a), 4(c) and 4(d). This Exception applies only to
+   material whose copyright is held by the Licensor; components
+   licensed by third parties remain under their own licences, as
+   identified in License.txt.
+
+4. Optional Use. This Exception is optional. You may rely on it, or
+   comply with the License without it. When You distribute the Work or
+   any Derivative Works thereof, You may keep this Exception, extending
+   it to recipients for material within its scope, or remove it, in
+   which case the License alone applies to that distribution. Removing
+   this Exception does not affect the permission granted to anyone who
+   received the Work with it.
+
+5. Form. You may reproduce and distribute this Exception under any file
+   name, in any format and in any medium, alone or together with the
+   Work or any Derivative Works thereof, provided its terms are not
+   changed.
+
+6. Duration. This Exception is granted on the same perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free and irrevocable
+   basis as the License.
